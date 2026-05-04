@@ -9,4 +9,6 @@ enum AppRoute: Hashable {
     case appointments
     case profile
     case settings
+    /// Interactive map screen (reusable UIComponents map).
+    case mapExplore
 }
