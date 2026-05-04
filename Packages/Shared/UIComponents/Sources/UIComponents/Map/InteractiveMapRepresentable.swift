@@ -18,8 +18,9 @@ struct InteractiveMapRepresentable: UIViewRepresentable {
     func makeUIView(context: Context) -> MKMapView {
         let mapView = MKMapView(frame: .zero)
         mapView.delegate = context.coordinator
+        mapView.mapType = .standard
         mapView.showsUserLocation = showsUserLocation
-        mapView.setRegion(initialRegion.region, animated: false)
+        mapView.pointOfInterestFilter = .includingAll
         mapView.register(MKMarkerAnnotationView.self, forAnnotationViewWithReuseIdentifier: Coordinator.annotationReuseID)
         mapView.register(MKMarkerAnnotationView.self, forAnnotationViewWithReuseIdentifier: Coordinator.clusterReuseID)
         context.coordinator.syncMarkers(on: mapView, markers: markers, style: style, shouldCluster: shouldCluster)
@@ -30,6 +31,8 @@ struct InteractiveMapRepresentable: UIViewRepresentable {
     func updateUIView(_ uiView: MKMapView, context: Context) {
         uiView.showsUserLocation = showsUserLocation
         context.coordinator.parent = self
+        // MKMapView often has zero bounds in makeUIView; applying the region here fixes blank maps after layout.
+        context.coordinator.applyInitialRegionIfNeeded(on: uiView, region: initialRegion.region)
         context.coordinator.syncMarkers(on: uiView, markers: markers, style: style, shouldCluster: shouldCluster)
     }
 }
@@ -41,9 +44,16 @@ extension InteractiveMapRepresentable {
 
         var parent: InteractiveMapRepresentable
         private var markersByID: [String: MapMarker] = [:]
+        private var didApplyInitialRegion = false
 
         init(parent: InteractiveMapRepresentable) {
             self.parent = parent
+        }
+
+        func applyInitialRegionIfNeeded(on mapView: MKMapView, region: MKCoordinateRegion) {
+            guard !didApplyInitialRegion, mapView.bounds.width > 1, mapView.bounds.height > 1 else { return }
+            mapView.setRegion(region, animated: false)
+            didApplyInitialRegion = true
         }
 
         func syncMarkers(
