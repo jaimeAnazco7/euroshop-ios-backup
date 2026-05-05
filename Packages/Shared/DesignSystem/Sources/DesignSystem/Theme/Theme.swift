@@ -1,0 +1,25 @@
+import SwiftUI
+
+/// Aggregates all design tokens for a single brand/theme variant.
+/// Create custom themes by providing different token sets.
+public struct Theme: Sendable {
+    public let id: String
+    public let colors: ColorTokens
+    public let typography: TypographyTokens
+    public let spacing: SpacingTokens
+    public let radius: RadiusTokens
+
+    public init(
+        id: String,
+        colors: ColorTokens,
+        typography: TypographyTokens,
+        spacing: SpacingTokens,
+        radius: RadiusTokens
+    ) {
+        self.id = id
+        self.colors = colors
+        self.typography = typography
+        self.spacing = spacing
+        self.radius = radius
+    }
+}

@@ -1,35 +1,39 @@
 import SwiftUI
+import DesignSystem
 
 struct RootView: View {
+    @State private var router = AppRouter()
+
     var body: some View {
-        ZStack {
-            Color(UIColor.systemBackground)
-                .ignoresSafeArea()
-
-            VStack(spacing: 24) {
-                Spacer()
-
-                VStack(spacing: 16) {
-                    Image(systemName: "car.fill")
-                        .font(.system(size: 64))
-                        .foregroundStyle(.blue)
-
-                    Text("EUROSHOP")
-                        .font(.system(size: 40, weight: .bold, design: .default))
-                        .tracking(2)
-
-                    Text("Automotive Solutions Platform")
-                        .font(.system(size: 16, weight: .regular))
-                        .foregroundStyle(.gray)
+        NavigationStack(path: $router.path) {
+            LoginView(viewModel: .make())
+                .navigationDestination(for: AppRoute.self) { route in
+                    routeDestination(for: route)
                 }
+        }
+        .environment(router)
+    }
 
-                Spacer()
-            }
-            .frame(maxWidth: .infinity)
+    @ViewBuilder
+    private func routeDestination(for route: AppRoute) -> some View {
+        switch route {
+        case .home:
+            Text("Home") // Replace with HomeView
+        case .garage:
+            Text("Garage") // Replace with GarageView
+        case .appointments:
+            Text("Appointments")
+        case .profile:
+            Text("Profile")
+        case .settings:
+            Text("Settings")
+        case .welcome, .login, .register:
+            EmptyView()
         }
     }
 }
 
 #Preview {
     RootView()
+        .applyTheme(.euroshop)
 }
