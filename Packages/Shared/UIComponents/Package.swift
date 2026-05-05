@@ -7,11 +7,9 @@ let package = Package(
     products: [
         .library(name: "UIComponents", targets: ["UIComponents"])
     ],
-    dependencies: [
-        .package(path: "../DesignSystem")
-    ],
+    dependencies: [],
     targets: [
-        .target(name: "UIComponents", dependencies: ["DesignSystem"]),
+        .target(name: "UIComponents", dependencies: []),
         .testTarget(name: "UIComponentsTests", dependencies: ["UIComponents"])
     ]
 )
