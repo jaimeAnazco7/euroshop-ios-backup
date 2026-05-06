@@ -9,12 +9,8 @@ struct LoginView: View {
 
     private let onSuccess: () -> Void
 
-    @State private var headerVisible = false
-    @State private var logoVisible   = false
-    @State private var titleVisible  = false
-    @State private var field1Visible = false
-    @State private var field2Visible = false
-    @State private var buttonVisible = false
+    @State private var headerAppeared = false
+    @State private var formAppeared = false
 
     init(viewModel: LoginViewModel, onSuccess: @escaping () -> Void) {
         _viewModel = State(initialValue: viewModel)
@@ -22,59 +18,84 @@ struct LoginView: View {
     }
 
     var body: some View {
-        ZStack() {
+        ZStack {
             theme.colors.background
                 .ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                headerBand
-                formView
+            ScrollView {
+                VStack(spacing: 0) {
+                    headerSection
+                    formCard
+                        .padding(.horizontal, theme.spacing.lg)
+                        .offset(y: -36)
+                }
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .ignoresSafeArea()
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .ignoresSafeArea()
         .onAppear(perform: startAnimations)
         .onChange(of: viewModel.isAuthenticated) { _, authenticated in
             if authenticated { onSuccess() }
         }
     }
 
-    // MARK: - Header Band
+    // MARK: - Header
 
-    private var headerBand: some View {
-        ZStack(alignment: .bottom) {
+    private var headerSection: some View {
+        ZStack {
             gradientBackground
-                .clipShape(WaveShape())
+                .clipShape(
+                    UnevenRoundedRectangle(
+                        bottomLeadingRadius: 32,
+                        bottomTrailingRadius: 32
+                    )
+                )
 
-            logoSection
-                .padding(.bottom, 52)
-                .opacity(logoVisible ? 1 : 0)
-                .offset(y: logoVisible ? 0 : -20)
+            VStack(spacing: 14) {
+                ZStack {
+                    Circle()
+                        .fill(.white.opacity(0.12))
+                        .frame(width: 80, height: 80)
+                    Circle()
+                        .stroke(.white.opacity(0.25), lineWidth: 1)
+                        .frame(width: 80, height: 80)
+                    Image(systemName: "car.fill")
+                        .font(.system(size: 32, weight: .medium))
+                        .foregroundStyle(.white)
+                }
+
+                VStack(spacing: 4) {
+                    Text("EUROSHOP")
+                        .font(.system(size: 20, weight: .bold))
+                        .tracking(3)
+                        .foregroundStyle(.white)
+                    Text("Automotive Solutions Platform")
+                        .font(theme.typography.bodySmall)
+                        .foregroundStyle(.white.opacity(0.65))
+                }
+            }
+            .padding(.bottom, 48)
         }
-        .frame(height: UIScreen.main.bounds.height * 0.43)
-        .opacity(headerVisible ? 1 : 0)
+        .frame(height: UIScreen.main.bounds.height * 0.38)
+        .opacity(headerAppeared ? 1 : 0)
+        .offset(y: headerAppeared ? 0 : -16)
     }
 
-    // MARK: - Form
+    // MARK: - Form Card
 
-    private var formView: some View {
+    private var formCard: some View {
+        VStack(spacing: theme.spacing.lg) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Welcome back")
+                    .font(theme.typography.headlineSmall)
+                    .foregroundStyle(theme.colors.textPrimary)
+                Text("Sign in to continue to your account")
+                    .font(theme.typography.bodyMedium)
+                    .foregroundStyle(theme.colors.textSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
 
-            VStack(spacing: theme.spacing.lg) {
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Welcome back")
-                        .font(theme.typography.headlineSmall)
-                        .foregroundStyle(theme.colors.textPrimary)
-                    Text("Sign in to continue to your account")
-                        .font(theme.typography.bodyMedium)
-                        .foregroundStyle(theme.colors.textSecondary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .opacity(titleVisible ? 1 : 0)
-                .offset(y: titleVisible ? 0 : 16)
-
+            VStack(spacing: theme.spacing.md) {
                 EuroshopTextField(
                     label: "Email",
                     placeholder: "name@example.com",
@@ -82,8 +103,6 @@ struct LoginView: View {
                     keyboardType: .emailAddress,
                     errorMessage: viewModel.emailError
                 )
-                .opacity(field1Visible ? 1 : 0)
-                .offset(y: field1Visible ? 0 : 16)
 
                 EuroshopTextField(
                     label: "Password",
@@ -91,32 +110,32 @@ struct LoginView: View {
                     text: $viewModel.password,
                     isSecure: true
                 )
-                .opacity(field2Visible ? 1 : 0)
-                .offset(y: field2Visible ? 0 : 16)
-
-                if let error = viewModel.errorMessage {
-                    errorBanner(message: error)
-                }
-
-                EuroshopButton(
-                    title: "Sign In",
-                    isLoading: viewModel.isLoading,
-                    isDisabled: !viewModel.isFormValid
-                ) {
-                    await viewModel.login()
-                }
-                .opacity(buttonVisible ? 1 : 0)
-                .offset(y: buttonVisible ? 0 : 16)
-
-                Text("Demo: demo@euroshop.com · password123")
-                    .font(theme.typography.labelSmall)
-                    .foregroundStyle(theme.colors.textDisabled)
-                    .multilineTextAlignment(.center)
-                    .opacity(buttonVisible ? 1 : 0)
             }
-            .padding(.horizontal, theme.spacing.lg)
-            .padding(.top, theme.spacing.xl)
-            .padding(.bottom, theme.spacing.xxxl)
+
+            if let error = viewModel.errorMessage {
+                errorBanner(message: error)
+            }
+
+            EuroshopButton(
+                title: "Sign In",
+                isLoading: viewModel.isLoading,
+                isDisabled: !viewModel.isFormValid
+            ) {
+                await viewModel.login()
+            }
+
+            Text("Demo: demo@euroshop.com \u{00B7} password123")
+                .font(theme.typography.labelSmall)
+                .foregroundStyle(theme.colors.textDisabled)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+        }
+        .padding(theme.spacing.lg)
+        .background(theme.colors.surface)
+        .clipShape(RoundedRectangle(cornerRadius: theme.radius.xl))
+        .shadow(color: .black.opacity(colorScheme == .dark ? 0.3 : 0.08), radius: 20, y: 10)
+        .opacity(formAppeared ? 1 : 0)
+        .offset(y: formAppeared ? 0 : 24)
     }
 
     // MARK: - Gradient
@@ -133,40 +152,13 @@ struct LoginView: View {
                 endPoint: .bottomTrailing
             )
             Circle()
-                .fill(Color.white.opacity(0.06))
-                .frame(width: 320)
-                .offset(x: 130, y: -180)
+                .fill(.white.opacity(0.05))
+                .frame(width: 280)
+                .offset(x: 120, y: -140)
             Circle()
-                .fill(Color.white.opacity(0.04))
+                .fill(.white.opacity(0.03))
                 .frame(width: 200)
-                .offset(x: -100, y: -100)
-        }
-    }
-
-    // MARK: - Logo
-
-    private var logoSection: some View {
-        VStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(Color.white.opacity(0.15))
-                    .frame(width: 88, height: 88)
-                Circle()
-                    .stroke(Color.white.opacity(0.3), lineWidth: 1)
-                    .frame(width: 88, height: 88)
-                Image(systemName: "car.fill")
-                    .font(.system(size: 36, weight: .medium))
-                    .foregroundStyle(Color.white)
-            }
-            VStack(spacing: 5) {
-                Text("EUROSHOP")
-                    .font(.system(size: 22, weight: .bold))
-                    .tracking(4)
-                    .foregroundStyle(Color.white)
-                Text("Automotive Solutions Platform")
-                    .font(theme.typography.bodySmall)
-                    .foregroundStyle(Color.white.opacity(0.7))
-            }
+                .offset(x: -110, y: -60)
         }
     }
 
@@ -191,29 +183,12 @@ struct LoginView: View {
     // MARK: - Animations
 
     private func startAnimations() {
-        withAnimation(.easeOut(duration: 0.45).delay(0.0))  { headerVisible = true }
-        withAnimation(.spring(response: 0.6, dampingFraction: 0.78).delay(0.1)) { logoVisible = true }
-        withAnimation(.easeOut(duration: 0.38).delay(0.32)) { titleVisible  = true }
-        withAnimation(.easeOut(duration: 0.38).delay(0.44)) { field1Visible = true }
-        withAnimation(.easeOut(duration: 0.38).delay(0.56)) { field2Visible = true }
-        withAnimation(.easeOut(duration: 0.38).delay(0.68)) { buttonVisible = true }
-    }
-}
-
-// MARK: - Wave Shape
-
-private struct WaveShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: .zero)
-        path.addLine(to: CGPoint(x: rect.maxX, y: 0))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - 44))
-        path.addQuadCurve(
-            to: CGPoint(x: 0, y: rect.maxY - 44),
-            control: CGPoint(x: rect.midX, y: rect.maxY + 48)
-        )
-        path.closeSubpath()
-        return path
+        withAnimation(.easeOut(duration: 0.5)) {
+            headerAppeared = true
+        }
+        withAnimation(.spring(response: 0.6, dampingFraction: 0.82).delay(0.2)) {
+            formAppeared = true
+        }
     }
 }
 
