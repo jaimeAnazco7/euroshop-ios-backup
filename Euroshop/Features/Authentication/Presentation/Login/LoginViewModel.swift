@@ -8,10 +8,13 @@ final class LoginViewModel {
     var isLoading: Bool = false
     var errorMessage: String? = nil
     var isAuthenticated: Bool = false
+    private(set) var failedAttempts: Int = 0
+
+    var isAccountLocked: Bool { failedAttempts >= 5 }
 
     var emailError: String? {
         guard !email.isEmpty else { return nil }
-        return isValidEmail(email) ? nil : "Enter a valid email address"
+        return isValidEmail(email) ? nil : "Ingresa un correo válido"
     }
 
     var isFormValid: Bool {
@@ -26,16 +29,23 @@ final class LoginViewModel {
 
     func login() async {
         guard isFormValid else { return }
+        guard !isAccountLocked else {
+            errorMessage = AuthError.accountLocked.errorDescription
+            return
+        }
         isLoading = true
         errorMessage = nil
 
         do {
             _ = try await loginUseCase.execute(email: email, password: password)
+            failedAttempts = 0
             isAuthenticated = true
         } catch let error as AuthError {
+            failedAttempts += 1
             errorMessage = error.errorDescription
         } catch {
-            errorMessage = "An unexpected error occurred. Please try again."
+            failedAttempts += 1
+            errorMessage = "Ocurrió un error inesperado. Intenta de nuevo."
         }
 
         isLoading = false
@@ -48,8 +58,6 @@ final class LoginViewModel {
 }
 
 extension LoginViewModel {
-    /// Builds a LoginViewModel with the real (simulated) dependencies.
-    /// Replace `AuthRemoteDataSource` with the real implementation when Networking is wired.
     static func make() -> LoginViewModel {
         let dataSource = AuthRemoteDataSource()
         let repository = AuthRepositoryImpl(remoteDataSource: dataSource)

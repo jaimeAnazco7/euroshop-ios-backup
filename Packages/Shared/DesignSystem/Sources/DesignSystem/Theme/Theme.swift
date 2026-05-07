@@ -8,18 +8,24 @@ public struct Theme: Sendable {
     public let typography: TypographyTokens
     public let spacing: SpacingTokens
     public let radius: RadiusTokens
+    public let shadows: ShadowTokens
+    public let icons: IconTokens
 
     public init(
         id: String,
         colors: ColorTokens,
         typography: TypographyTokens,
         spacing: SpacingTokens,
-        radius: RadiusTokens
+        radius: RadiusTokens,
+        shadows: ShadowTokens,
+        icons: IconTokens = .default
     ) {
         self.id = id
         self.colors = colors
         self.typography = typography
         self.spacing = spacing
         self.radius = radius
+        self.shadows = shadows
+        self.icons = icons
     }
 }

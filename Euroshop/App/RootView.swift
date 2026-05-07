@@ -4,26 +4,54 @@ import DesignSystem
 struct RootView: View {
     @State private var isAuthenticated = false
     @State private var router = AppRouter()
+    @State private var authRouter = AppRouter()
 
     var body: some View {
         if isAuthenticated {
             mainNavigationStack
         } else {
+            authNavigationStack
+        }
+    }
+
+    private var authNavigationStack: some View {
+        NavigationStack(path: $authRouter.path) {
             LoginView(viewModel: .make()) {
                 isAuthenticated = true
             }
+            .navigationDestination(for: AppRoute.self) { route in
+                authRouteDestination(for: route)
+            }
         }
+        .environment(authRouter)
     }
 
     private var mainNavigationStack: some View {
         NavigationStack(path: $router.path) {
-            Text("Home") // Replace with HomeView when it exists
+            Text("Home")
                 .navigationDestination(for: AppRoute.self) { route in
                     routeDestination(for: route)
                 }
         }
-        
         .environment(router)
+    }
+
+    @ViewBuilder
+    private func authRouteDestination(for route: AppRoute) -> some View {
+        switch route {
+        case .register:
+            RegisterView(viewModel: .make()) {
+                isAuthenticated = true
+            }
+        case .forgotPassword:
+            ForgotPasswordView(viewModel: .make())
+        case .forgotPasswordConfirmation(let email):
+            ForgotPasswordConfirmationView(email: email)
+        case .resetPassword(let token):
+            ResetPasswordView(viewModel: .make(token: token))
+        default:
+            EmptyView()
+        }
     }
 
     @ViewBuilder
@@ -34,7 +62,7 @@ struct RootView: View {
         case .appointments: Text("Appointments")
         case .profile:      Text("Profile")
         case .settings:     Text("Settings")
-        case .welcome, .login, .register: EmptyView()
+        default:            EmptyView()
         }
     }
 }

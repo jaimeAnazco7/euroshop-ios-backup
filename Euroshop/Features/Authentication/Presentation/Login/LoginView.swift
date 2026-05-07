@@ -1,16 +1,19 @@
 import SwiftUI
 import DesignSystem
-import UIComponents
 
 struct LoginView: View {
     @State private var viewModel: LoginViewModel
     @Environment(\.theme) private var theme
-    @Environment(\.colorScheme) private var colorScheme
-
+    @Environment(AppRouter.self) private var router
     private let onSuccess: () -> Void
 
-    @State private var headerAppeared = false
-    @State private var formAppeared = false
+    @State private var appeared = false
+
+    private enum Metrics {
+        static let hPad: CGFloat = 24
+        static let fieldHeight: CGFloat = 56
+        static let inputSpacing: CGFloat = 14
+    }
 
     init(viewModel: LoginViewModel, onSuccess: @escaping () -> Void) {
         _viewModel = State(initialValue: viewModel)
@@ -23,172 +26,223 @@ struct LoginView: View {
                 .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: 0) {
-                    headerSection
-                    formCard
-                        .padding(.horizontal, theme.spacing.lg)
-                        .offset(y: -36)
+                VStack(alignment: .leading, spacing: 0) {
+                    titleBlock
+                        .padding(.top, 56)
+
+                    inputFields
+                        .padding(.top, 36)
+
+                    forgotPasswordButton
+                        .padding(.top, 16)
+
+                    if viewModel.isAccountLocked {
+                        lockedBanner
+                            .padding(.top, 16)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    } else if let error = viewModel.errorMessage {
+                        errorBanner(error)
+                            .padding(.top, 16)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
+
+                    signInButton
+                        .padding(.top, 28)
+
+                    //loginDivider
+                    //    .padding(.vertical, 28)
+
+                    //socialRow
+
+                    footerLink
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 40)
                 }
+                .padding(.horizontal, Metrics.hPad)
+                .padding(.bottom, 40)
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
         }
-        .onAppear(perform: startAnimations)
-        .onChange(of: viewModel.isAuthenticated) { _, authenticated in
-            if authenticated { onSuccess() }
+        .opacity(appeared ? 1 : 0)
+        .onAppear {
+            withAnimation(.easeOut(duration: 0.35)) { appeared = true }
+        }
+        .animation(.easeInOut(duration: 0.2), value: viewModel.errorMessage)
+        .animation(.easeInOut(duration: 0.2), value: viewModel.isAccountLocked)
+        .onChange(of: viewModel.isAuthenticated) { _, isAuthenticated in
+            if isAuthenticated { onSuccess() }
         }
     }
 
-    // MARK: - Header
+    // MARK: - Subviews
 
-    private var headerSection: some View {
-        ZStack {
-            gradientBackground
-                .clipShape(
-                    UnevenRoundedRectangle(
-                        bottomLeadingRadius: 32,
-                        bottomTrailingRadius: 32
-                    )
-                )
-
-            VStack(spacing: 14) {
-                ZStack {
-                    Circle()
-                        .fill(.white.opacity(0.12))
-                        .frame(width: 80, height: 80)
-                    Circle()
-                        .stroke(.white.opacity(0.25), lineWidth: 1)
-                        .frame(width: 80, height: 80)
-                    Image(systemName: "car.fill")
-                        .font(.system(size: 32, weight: .medium))
-                        .foregroundStyle(.white)
-                }
-
-                VStack(spacing: 4) {
-                    Text("EUROSHOP")
-                        .font(.system(size: 20, weight: .bold))
-                        .tracking(3)
-                        .foregroundStyle(.white)
-                    Text("Automotive Solutions Platform")
-                        .font(theme.typography.bodySmall)
-                        .foregroundStyle(.white.opacity(0.65))
-                }
-            }
-            .padding(.bottom, 48)
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: -2) {
+            Text("Hey")
+            Text("Bienvenido")
+            Text("De Vuelta")
         }
-        .frame(height: UIScreen.main.bounds.height * 0.38)
-        .opacity(headerAppeared ? 1 : 0)
-        .offset(y: headerAppeared ? 0 : -16)
+        .font(theme.typography.title1)
+        .foregroundStyle(theme.colors.dark.base)
     }
 
-    // MARK: - Form Card
-
-    private var formCard: some View {
-        VStack(spacing: theme.spacing.lg) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Welcome back")
-                    .font(theme.typography.headlineSmall)
-                    .foregroundStyle(theme.colors.textPrimary)
-                Text("Sign in to continue to your account")
-                    .font(theme.typography.bodyMedium)
-                    .foregroundStyle(theme.colors.textSecondary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            VStack(spacing: theme.spacing.md) {
-                EuroshopTextField(
-                    label: "Email",
-                    placeholder: "name@example.com",
-                    text: $viewModel.email,
-                    keyboardType: .emailAddress,
-                    errorMessage: viewModel.emailError
-                )
-
-                EuroshopTextField(
-                    label: "Password",
-                    placeholder: "Your password",
-                    text: $viewModel.password,
-                    isSecure: true
-                )
-            }
-
-            if let error = viewModel.errorMessage {
-                errorBanner(message: error)
-            }
-
-            EuroshopButton(
-                title: "Sign In",
-                isLoading: viewModel.isLoading,
-                isDisabled: !viewModel.isFormValid
-            ) {
-                await viewModel.login()
-            }
-
-            Text("Demo: demo@euroshop.com \u{00B7} password123")
-                .font(theme.typography.labelSmall)
-                .foregroundStyle(theme.colors.textDisabled)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-        }
-        .padding(theme.spacing.lg)
-        .background(theme.colors.surface)
-        .clipShape(RoundedRectangle(cornerRadius: theme.radius.xl))
-        .shadow(color: .black.opacity(colorScheme == .dark ? 0.3 : 0.08), radius: 20, y: 10)
-        .opacity(formAppeared ? 1 : 0)
-        .offset(y: formAppeared ? 0 : 24)
-    }
-
-    // MARK: - Gradient
-
-    private var gradientBackground: some View {
-        ZStack {
-            LinearGradient(
-                colors: colorScheme == .dark
-                    ? [Color(red: 0.04, green: 0.09, blue: 0.20),
-                       Color(red: 0.11, green: 0.22, blue: 0.52)]
-                    : [Color(red: 0.06, green: 0.18, blue: 0.42),
-                       Color(red: 0.10, green: 0.34, blue: 0.86)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
+    private var inputFields: some View {
+        VStack(spacing: Metrics.inputSpacing) {
+            AuthTextField(
+                placeholder: "Correo",
+                text: $viewModel.email,
+                icon: theme.icons.auth.email,
+                keyboardType: .emailAddress
             )
-            Circle()
-                .fill(.white.opacity(0.05))
-                .frame(width: 280)
-                .offset(x: 120, y: -140)
-            Circle()
-                .fill(.white.opacity(0.03))
-                .frame(width: 200)
-                .offset(x: -110, y: -60)
+            AuthTextField(
+                placeholder: "Contraseña",
+                text: $viewModel.password,
+                icon: theme.icons.auth.lockCircle,
+                isSecure: true
+            )
         }
     }
 
-    // MARK: - Error Banner
+    private var forgotPasswordButton: some View {
+        Button("¿Olvidaste tu contraseña?") {
+            router.push(.forgotPassword)
+        }
+        .buttonStyle(.plain)
+        .font(theme.typography.bodyMedium)
+        .foregroundStyle(theme.colors.textPrimary)
+    }
 
-    private func errorBanner(message: String) -> some View {
-        HStack(spacing: theme.spacing.sm) {
-            Image(systemName: "exclamationmark.circle.fill")
-                .foregroundStyle(theme.colors.error)
-            Text(message)
+    private var lockedBanner: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "lock.fill")
+                .foregroundStyle(theme.colors.errorSemantic)
+            Text(AuthError.accountLocked.errorDescription ?? "")
                 .font(theme.typography.bodySmall)
-                .foregroundStyle(theme.colors.error)
+                .foregroundStyle(theme.colors.errorSemantic)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(theme.spacing.md)
         .background(theme.colors.errorContainer)
-        .clipShape(RoundedRectangle(cornerRadius: theme.radius.sm))
-        .transition(.opacity.combined(with: .move(edge: .top)))
-        .animation(.spring(response: 0.4), value: viewModel.errorMessage)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
-    // MARK: - Animations
+    private var signInButton: some View {
+        Button {
+            Task { await viewModel.login() }
+        } label: {
+            ZStack {
+                if viewModel.isLoading {
+                    ProgressView().tint(theme.colors.background)
+                } else {
+                    Text("Inscribirse")
+                        .font(theme.typography.button)
+                        .foregroundStyle(theme.colors.background)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: Metrics.fieldHeight)
+            .background(theme.colors.button.dark)
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+        }
+        .disabled(!viewModel.isFormValid || viewModel.isLoading || viewModel.isAccountLocked)
+        //.opacity((!viewModel.isFormValid || viewModel.isAccountLocked) ? 0.55 : 1)
+        .animation(.easeInOut(duration: 0.15), value: viewModel.isLoading)
+    }
 
-    private func startAnimations() {
-        withAnimation(.easeOut(duration: 0.5)) {
-            headerAppeared = true
+    private var loginDivider: some View {
+        HStack(spacing: 12) {
+            Rectangle()
+                .fill(theme.colors.border)
+                .frame(height: 1)
+            Text("o")
+                .font(theme.typography.bodySmall)
+                .foregroundStyle(theme.colors.grey.darkest)
+                .layoutPriority(1)
+            Rectangle()
+                .fill(theme.colors.border)
+                .frame(height: 1)
         }
-        withAnimation(.spring(response: 0.6, dampingFraction: 0.82).delay(0.2)) {
-            formAppeared = true
+    }
+
+    private var socialRow: some View {
+        HStack(spacing: 12) {
+            SocialLoginButton(.letter("f")) { }
+            SocialLoginButton(.letter("G")) { }
+            SocialLoginButton(.symbol("apple.logo")) { }
         }
+    }
+
+    private var footerLink: some View {
+        Button {
+            router.push(.register)
+        } label: {
+            (
+                Text("¿No tienes una cuenta? ")
+                    .foregroundStyle(theme.colors.grey.darkest)
+                    
+                + Text("Regístrate")
+                    .bold()
+                    .foregroundStyle(theme.colors.textPrimary)
+            )
+            .font(theme.typography.bodyMedium)
+            .multilineTextAlignment(.center)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func errorBanner(_ message: String) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "exclamationmark.circle.fill")
+                .foregroundStyle(theme.colors.errorSemantic)
+            Text(message)
+                .font(theme.typography.bodySmall)
+                .foregroundStyle(theme.colors.errorSemantic)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(theme.spacing.md)
+        .background(theme.colors.errorContainer)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+// MARK: - SocialLoginButton
+
+private struct SocialLoginButton: View {
+    enum Icon {
+        case letter(String)
+        case symbol(String)
+    }
+
+    let icon: Icon
+    let action: () -> Void
+
+    @Environment(\.theme) private var theme
+
+    init(_ icon: Icon, action: @escaping () -> Void) {
+        self.icon = icon
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            Group {
+                switch icon {
+                case .letter(let char):
+                    Text(char)
+                        .font(.system(size: 20, weight: .semibold))
+                case .symbol(let name):
+                    Image(systemName: name)
+                        .font(.system(size: 20, weight: .medium))
+                }
+            }
+            .foregroundStyle(theme.colors.grey.darkest)
+            .frame(maxWidth: .infinity)
+            .frame(height: 56)
+            .background(theme.colors.surfaceVariant)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+        }
+        .buttonStyle(.plain)
     }
 }
 

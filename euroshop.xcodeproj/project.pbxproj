@@ -18,15 +18,32 @@
 		22EA6C2E2FAA6C0400B810F0 /* AuthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C1F2FAA6C0400B810F0 /* AuthSession.swift */; };
 		22EA6C2F2FAA6C0400B810F0 /* LoginRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C162FAA6C0400B810F0 /* LoginRequestDTO.swift */; };
 		22EA6C302FAA6C0400B810F0 /* AuthError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C212FAA6C0400B810F0 /* AuthError.swift */; };
-		22EA6C312FAA6C0400B810F0 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C282FAA6C0400B810F0 /* LoginView.swift */; };
 		22EA6C322FAA6C0400B810F0 /* AuthRemoteDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C132FAA6C0400B810F0 /* AuthRemoteDataSource.swift */; };
 		22EA6C332FAA6C0400B810F0 /* AuthRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C1B2FAA6C0400B810F0 /* AuthRepositoryImpl.swift */; };
 		22EA6C342FAA6C0400B810F0 /* AuthRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C232FAA6C0400B810F0 /* AuthRepository.swift */; };
 		22EA6C352FAA6C0400B810F0 /* LoginUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C252FAA6C0400B810F0 /* LoginUseCase.swift */; };
-		22EA6C362FAA6C0400B810F0 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C292FAA6C0400B810F0 /* LoginViewModel.swift */; };
 		22EA6C372FAA6C0400B810F0 /* AuthMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C192FAA6C0400B810F0 /* AuthMapper.swift */; };
 		22EA6C382FAA6C0400B810F0 /* AuthCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C1E2FAA6C0400B810F0 /* AuthCredentials.swift */; };
 		22EA6C392FAA6C0400B810F0 /* LoginResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C172FAA6C0400B810F0 /* LoginResponseDTO.swift */; };
+		22EA6C6E2FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C602FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift */; };
+		22EA6C6F2FAC66BA00B810F0 /* ResetPasswordViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C692FAC66BA00B810F0 /* ResetPasswordViewModel.swift */; };
+		22EA6C702FAC66BA00B810F0 /* ForgotPasswordViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C5E2FAC66BA00B810F0 /* ForgotPasswordViewModel.swift */; };
+		22EA6C712FAC66BA00B810F0 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C622FAC66BA00B810F0 /* LoginView.swift */; };
+		22EA6C722FAC66BA00B810F0 /* ResetPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C682FAC66BA00B810F0 /* ResetPasswordView.swift */; };
+		22EA6C732FAC66BA00B810F0 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C652FAC66BA00B810F0 /* RegisterView.swift */; };
+		22EA6C742FAC66BA00B810F0 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C5D2FAC66BA00B810F0 /* ForgotPasswordView.swift */; };
+		22EA6C752FAC66BA00B810F0 /* AuthTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C5B2FAC66BA00B810F0 /* AuthTextField.swift */; };
+		22EA6C762FAC66BA00B810F0 /* TermsAndConditionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C6B2FAC66BA00B810F0 /* TermsAndConditionsView.swift */; };
+		22EA6C772FAC66BA00B810F0 /* RegisterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C662FAC66BA00B810F0 /* RegisterViewModel.swift */; };
+		22EA6C782FAC66BA00B810F0 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C632FAC66BA00B810F0 /* LoginViewModel.swift */; };
+		22EA6C7D2FAC673F00B810F0 /* RegisterResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C7B2FAC673F00B810F0 /* RegisterResponseDTO.swift */; };
+		22EA6C7E2FAC673F00B810F0 /* RegisterRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C7A2FAC673F00B810F0 /* RegisterRequestDTO.swift */; };
+		22EA6C7F2FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C792FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift */; };
+		22EA6C802FAC673F00B810F0 /* ResetPasswordRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C7C2FAC673F00B810F0 /* ResetPasswordRequestDTO.swift */; };
+		22EA6C842FAC67C000B810F0 /* ResetPasswordUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C832FAC67C000B810F0 /* ResetPasswordUseCase.swift */; };
+		22EA6C852FAC67C000B810F0 /* RegisterUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C812FAC67C000B810F0 /* RegisterUseCase.swift */; };
+		22EA6C862FAC67C000B810F0 /* RequestPasswordResetUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C822FAC67C000B810F0 /* RequestPasswordResetUseCase.swift */; };
+		22EA6C882FAC67D100B810F0 /* RegisterCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -47,8 +64,25 @@
 		22EA6C212FAA6C0400B810F0 /* AuthError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthError.swift; sourceTree = "<group>"; };
 		22EA6C232FAA6C0400B810F0 /* AuthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRepository.swift; sourceTree = "<group>"; };
 		22EA6C252FAA6C0400B810F0 /* LoginUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginUseCase.swift; sourceTree = "<group>"; };
-		22EA6C282FAA6C0400B810F0 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
-		22EA6C292FAA6C0400B810F0 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		22EA6C5B2FAC66BA00B810F0 /* AuthTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthTextField.swift; sourceTree = "<group>"; };
+		22EA6C5D2FAC66BA00B810F0 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
+		22EA6C5E2FAC66BA00B810F0 /* ForgotPasswordViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordViewModel.swift; sourceTree = "<group>"; };
+		22EA6C602FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordConfirmationView.swift; sourceTree = "<group>"; };
+		22EA6C622FAC66BA00B810F0 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		22EA6C632FAC66BA00B810F0 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		22EA6C652FAC66BA00B810F0 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		22EA6C662FAC66BA00B810F0 /* RegisterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterViewModel.swift; sourceTree = "<group>"; };
+		22EA6C682FAC66BA00B810F0 /* ResetPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordView.swift; sourceTree = "<group>"; };
+		22EA6C692FAC66BA00B810F0 /* ResetPasswordViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordViewModel.swift; sourceTree = "<group>"; };
+		22EA6C6B2FAC66BA00B810F0 /* TermsAndConditionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsAndConditionsView.swift; sourceTree = "<group>"; };
+		22EA6C792FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordRequestDTO.swift; sourceTree = "<group>"; };
+		22EA6C7A2FAC673F00B810F0 /* RegisterRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterRequestDTO.swift; sourceTree = "<group>"; };
+		22EA6C7B2FAC673F00B810F0 /* RegisterResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterResponseDTO.swift; sourceTree = "<group>"; };
+		22EA6C7C2FAC673F00B810F0 /* ResetPasswordRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordRequestDTO.swift; sourceTree = "<group>"; };
+		22EA6C812FAC67C000B810F0 /* RegisterUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterUseCase.swift; sourceTree = "<group>"; };
+		22EA6C822FAC67C000B810F0 /* RequestPasswordResetUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestPasswordResetUseCase.swift; sourceTree = "<group>"; };
+		22EA6C832FAC67C000B810F0 /* ResetPasswordUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordUseCase.swift; sourceTree = "<group>"; };
+		22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterCredentials.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -137,6 +171,10 @@
 		22EA6C182FAA6C0400B810F0 /* DTOs */ = {
 			isa = PBXGroup;
 			children = (
+				22EA6C792FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift */,
+				22EA6C7A2FAC673F00B810F0 /* RegisterRequestDTO.swift */,
+				22EA6C7B2FAC673F00B810F0 /* RegisterResponseDTO.swift */,
+				22EA6C7C2FAC673F00B810F0 /* ResetPasswordRequestDTO.swift */,
 				22EA6C162FAA6C0400B810F0 /* LoginRequestDTO.swift */,
 				22EA6C172FAA6C0400B810F0 /* LoginResponseDTO.swift */,
 			);
@@ -173,6 +211,7 @@
 		22EA6C202FAA6C0400B810F0 /* Entities */ = {
 			isa = PBXGroup;
 			children = (
+				22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */,
 				22EA6C1E2FAA6C0400B810F0 /* AuthCredentials.swift */,
 				22EA6C1F2FAA6C0400B810F0 /* AuthSession.swift */,
 			);
@@ -198,6 +237,9 @@
 		22EA6C262FAA6C0400B810F0 /* UseCases */ = {
 			isa = PBXGroup;
 			children = (
+				22EA6C812FAC67C000B810F0 /* RegisterUseCase.swift */,
+				22EA6C822FAC67C000B810F0 /* RequestPasswordResetUseCase.swift */,
+				22EA6C832FAC67C000B810F0 /* ResetPasswordUseCase.swift */,
 				22EA6C252FAA6C0400B810F0 /* LoginUseCase.swift */,
 			);
 			path = UseCases;
@@ -214,29 +256,12 @@
 			path = Domain;
 			sourceTree = "<group>";
 		};
-		22EA6C2A2FAA6C0400B810F0 /* Login */ = {
-			isa = PBXGroup;
-			children = (
-				22EA6C282FAA6C0400B810F0 /* LoginView.swift */,
-				22EA6C292FAA6C0400B810F0 /* LoginViewModel.swift */,
-			);
-			path = Login;
-			sourceTree = "<group>";
-		};
-		22EA6C2B2FAA6C0400B810F0 /* Presentation */ = {
-			isa = PBXGroup;
-			children = (
-				22EA6C2A2FAA6C0400B810F0 /* Login */,
-			);
-			path = Presentation;
-			sourceTree = "<group>";
-		};
 		22EA6C2C2FAA6C0400B810F0 /* Authentication */ = {
 			isa = PBXGroup;
 			children = (
+				22EA6C6D2FAC66BA00B810F0 /* Presentation */,
 				22EA6C1D2FAA6C0400B810F0 /* Data */,
 				22EA6C272FAA6C0400B810F0 /* Domain */,
-				22EA6C2B2FAA6C0400B810F0 /* Presentation */,
 			);
 			path = Authentication;
 			sourceTree = "<group>";
@@ -247,6 +272,80 @@
 				22EA6C2C2FAA6C0400B810F0 /* Authentication */,
 			);
 			path = Features;
+			sourceTree = "<group>";
+		};
+		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C5B2FAC66BA00B810F0 /* AuthTextField.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		22EA6C5F2FAC66BA00B810F0 /* ForgotPassword */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C5D2FAC66BA00B810F0 /* ForgotPasswordView.swift */,
+				22EA6C5E2FAC66BA00B810F0 /* ForgotPasswordViewModel.swift */,
+			);
+			path = ForgotPassword;
+			sourceTree = "<group>";
+		};
+		22EA6C612FAC66BA00B810F0 /* ForgotPasswordConfirmation */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C602FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift */,
+			);
+			path = ForgotPasswordConfirmation;
+			sourceTree = "<group>";
+		};
+		22EA6C642FAC66BA00B810F0 /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C622FAC66BA00B810F0 /* LoginView.swift */,
+				22EA6C632FAC66BA00B810F0 /* LoginViewModel.swift */,
+			);
+			path = Login;
+			sourceTree = "<group>";
+		};
+		22EA6C672FAC66BA00B810F0 /* Register */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C652FAC66BA00B810F0 /* RegisterView.swift */,
+				22EA6C662FAC66BA00B810F0 /* RegisterViewModel.swift */,
+			);
+			path = Register;
+			sourceTree = "<group>";
+		};
+		22EA6C6A2FAC66BA00B810F0 /* ResetPassword */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C682FAC66BA00B810F0 /* ResetPasswordView.swift */,
+				22EA6C692FAC66BA00B810F0 /* ResetPasswordViewModel.swift */,
+			);
+			path = ResetPassword;
+			sourceTree = "<group>";
+		};
+		22EA6C6C2FAC66BA00B810F0 /* TermsAndConditions */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C6B2FAC66BA00B810F0 /* TermsAndConditionsView.swift */,
+			);
+			path = TermsAndConditions;
+			sourceTree = "<group>";
+		};
+		22EA6C6D2FAC66BA00B810F0 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C5C2FAC66BA00B810F0 /* Components */,
+				22EA6C5F2FAC66BA00B810F0 /* ForgotPassword */,
+				22EA6C612FAC66BA00B810F0 /* ForgotPasswordConfirmation */,
+				22EA6C642FAC66BA00B810F0 /* Login */,
+				22EA6C672FAC66BA00B810F0 /* Register */,
+				22EA6C6A2FAC66BA00B810F0 /* ResetPassword */,
+				22EA6C6C2FAC66BA00B810F0 /* TermsAndConditions */,
+			);
+			path = Presentation;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -327,17 +426,34 @@
 				22EA6C2E2FAA6C0400B810F0 /* AuthSession.swift in Sources */,
 				22EA6C2F2FAA6C0400B810F0 /* LoginRequestDTO.swift in Sources */,
 				22EA6C302FAA6C0400B810F0 /* AuthError.swift in Sources */,
-				22EA6C312FAA6C0400B810F0 /* LoginView.swift in Sources */,
+				22EA6C7D2FAC673F00B810F0 /* RegisterResponseDTO.swift in Sources */,
+				22EA6C7E2FAC673F00B810F0 /* RegisterRequestDTO.swift in Sources */,
+				22EA6C7F2FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift in Sources */,
+				22EA6C802FAC673F00B810F0 /* ResetPasswordRequestDTO.swift in Sources */,
+				22EA6C6E2FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift in Sources */,
+				22EA6C6F2FAC66BA00B810F0 /* ResetPasswordViewModel.swift in Sources */,
+				22EA6C702FAC66BA00B810F0 /* ForgotPasswordViewModel.swift in Sources */,
+				22EA6C712FAC66BA00B810F0 /* LoginView.swift in Sources */,
+				22EA6C722FAC66BA00B810F0 /* ResetPasswordView.swift in Sources */,
+				22EA6C732FAC66BA00B810F0 /* RegisterView.swift in Sources */,
+				22EA6C742FAC66BA00B810F0 /* ForgotPasswordView.swift in Sources */,
+				22EA6C752FAC66BA00B810F0 /* AuthTextField.swift in Sources */,
+				22EA6C762FAC66BA00B810F0 /* TermsAndConditionsView.swift in Sources */,
+				22EA6C772FAC66BA00B810F0 /* RegisterViewModel.swift in Sources */,
+				22EA6C782FAC66BA00B810F0 /* LoginViewModel.swift in Sources */,
 				22EA6C322FAA6C0400B810F0 /* AuthRemoteDataSource.swift in Sources */,
 				22EA6C332FAA6C0400B810F0 /* AuthRepositoryImpl.swift in Sources */,
 				22EA6C342FAA6C0400B810F0 /* AuthRepository.swift in Sources */,
+				22EA6C882FAC67D100B810F0 /* RegisterCredentials.swift in Sources */,
 				22EA6C352FAA6C0400B810F0 /* LoginUseCase.swift in Sources */,
-				22EA6C362FAA6C0400B810F0 /* LoginViewModel.swift in Sources */,
 				22EA6C372FAA6C0400B810F0 /* AuthMapper.swift in Sources */,
 				22EA6C382FAA6C0400B810F0 /* AuthCredentials.swift in Sources */,
 				22EA6C392FAA6C0400B810F0 /* LoginResponseDTO.swift in Sources */,
 				1FA0000000000000000000000000AA04 /* Euroshop/App/AppEnvironment.swift in Sources */,
 				1FA0000000000000000000000000AA05 /* Euroshop/Navigation/AppRoute.swift in Sources */,
+				22EA6C842FAC67C000B810F0 /* ResetPasswordUseCase.swift in Sources */,
+				22EA6C852FAC67C000B810F0 /* RegisterUseCase.swift in Sources */,
+				22EA6C862FAC67C000B810F0 /* RequestPasswordResetUseCase.swift in Sources */,
 				1FA0000000000000000000000000AA06 /* Euroshop/Navigation/AppRouter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

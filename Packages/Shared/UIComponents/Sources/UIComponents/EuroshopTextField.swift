@@ -32,7 +32,7 @@ public struct EuroshopTextField: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: theme.spacing.xs) {
             Text(label)
-                .font(theme.typography.labelMedium)
+                .font(theme.typography.input)
                 .foregroundStyle(theme.colors.textSecondary)
 
             HStack(spacing: theme.spacing.sm) {
@@ -63,8 +63,8 @@ public struct EuroshopTextField: View {
 
             if let error = errorMessage {
                 Text(error)
-                    .font(theme.typography.labelSmall)
-                    .foregroundStyle(theme.colors.error)
+                    .font(theme.typography.paragraphSmall)
+                    .foregroundStyle(theme.colors.errorSemantic)
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
@@ -84,7 +84,7 @@ public struct EuroshopTextField: View {
     }
 
     private var borderColor: Color {
-        if let _ = errorMessage { return theme.colors.error }
-        return isFocused ? theme.colors.primary : theme.colors.border
+        if let _ = errorMessage { return theme.colors.errorSemantic }
+        return isFocused ? theme.colors.brand : theme.colors.border
     }
 }

@@ -40,17 +40,24 @@ public struct EuroshopButton: View {
                         .tint(foregroundColor)
                         .scaleEffect(0.9)
                 } else {
-                    Text(title)
-                        .font(theme.typography.labelLarge)
-                        .foregroundStyle(foregroundColor)
+                    HStack(spacing: theme.spacing.sm) {
+                        Text(title)
+                            .font(theme.typography.button)
+                            .foregroundStyle(foregroundColor)
+                        if style == .primary {
+                            Image(systemName: "arrow.right")
+                                .font(theme.typography.button)
+                                .foregroundStyle(foregroundColor)
+                        }
+                    }
                 }
             }
             .frame(maxWidth: .infinity)
             .frame(height: 52)
             .background(backgroundColor)
-            .clipShape(RoundedRectangle(cornerRadius: theme.radius.md))
+            .clipShape(Capsule())
             .overlay(
-                RoundedRectangle(cornerRadius: theme.radius.md)
+                Capsule()
                     .stroke(borderColor, lineWidth: style == .secondary ? 1.5 : 0)
             )
             .opacity(isDisabled && !isLoading ? 0.5 : 1)
@@ -61,7 +68,7 @@ public struct EuroshopButton: View {
 
     private var backgroundColor: Color {
         switch style {
-        case .primary:   return theme.colors.primary
+        case .primary:   return theme.colors.brand
         case .secondary: return .clear
         case .ghost:     return .clear
         }
@@ -70,12 +77,12 @@ public struct EuroshopButton: View {
     private var foregroundColor: Color {
         switch style {
         case .primary:   return theme.colors.textOnPrimary
-        case .secondary: return theme.colors.primary
-        case .ghost:     return theme.colors.primary
+        case .secondary: return theme.colors.brand
+        case .ghost:     return theme.colors.brand
         }
     }
 
     private var borderColor: Color {
-        style == .secondary ? theme.colors.primary : .clear
+        style == .secondary ? theme.colors.brand : .clear
     }
 }
