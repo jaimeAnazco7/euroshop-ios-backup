@@ -11,6 +11,8 @@
 		1FA0000000000000000000000000AA04 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB04 /* AppEnvironment.swift */; };
 		1FA0000000000000000000000000AA05 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB05 /* AppRoute.swift */; };
 		1FA0000000000000000000000000AA06 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB06 /* AppRouter.swift */; };
+		1FA0000000000000000000000000AA10 /* LoadingSplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB10 /* LoadingSplashView.swift */; };
+		1FA0000000000000000000000000AA12 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB12 /* OnboardingView.swift */; };
 
 		1FA0000000000000000000000000BB01 /* EuroshopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/EuroshopApp.swift; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000BB02 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/RootView.swift; sourceTree = SOURCE_ROOT; };
@@ -19,16 +21,21 @@
 		1FA0000000000000000000000000BB05 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRoute.swift; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000BB06 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRouter.swift; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000BB07 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Euroshop/SupportingFiles/Info.plist; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB10 /* LoadingSplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingSplashView.swift; sourceTree = "<group>"; };
+		1FA0000000000000000000000000BB12 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		1FA0000000000000000000000000CC01 /* Euroshop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Euroshop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 
 		1FA0000000000000000000000000DD01 /* PBXGroup */ = {isa = PBXGroup; children = (1FA0000000000000000000000000EE01, 1FA0000000000000000000000000FF01); sourceTree = "<group>"; };
-		1FA0000000000000000000000000EE01 /* Euroshop */ = {isa = PBXGroup; children = (1FA0000000000000000000000000EE02, 1FA0000000000000000000000000EE03); name = Euroshop; path = Euroshop; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000EE01 /* Euroshop */ = {isa = PBXGroup; children = (1FA0000000000000000000000000EE02, 1FA0000000000000000000000000EE03, 1FA0000000000000000000000000EE04); name = Euroshop; path = Euroshop; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000EE02 /* App */ = {isa = PBXGroup; children = (1FA0000000000000000000000000BB01, 1FA0000000000000000000000000BB02, 1FA0000000000000000000000000BB03, 1FA0000000000000000000000000BB04); path = App; sourceTree = "<group>"; };
 		1FA0000000000000000000000000EE03 /* Navigation */ = {isa = PBXGroup; children = (1FA0000000000000000000000000BB05, 1FA0000000000000000000000000BB06); path = Navigation; sourceTree = "<group>"; };
+		1FA0000000000000000000000000EE04 /* Features */ = {isa = PBXGroup; children = (1FA0000000000000000000000000EE07); path = Features; sourceTree = "<group>"; };
+		1FA0000000000000000000000000EE07 /* Onboarding */ = {isa = PBXGroup; children = (1FA0000000000000000000000000EE08); path = Onboarding; sourceTree = "<group>"; };
+		1FA0000000000000000000000000EE08 /* Presentation */ = {isa = PBXGroup; children = (1FA0000000000000000000000000BB10, 1FA0000000000000000000000000BB12); path = Presentation; sourceTree = "<group>"; };
 		1FA0000000000000000000000000FF01 /* Products */ = {isa = PBXGroup; children = (1FA0000000000000000000000000CC01); name = Products; sourceTree = "<group>"; };
 
 		1FA0000000000000000000000000XX01 /* PBXFrameworksBuildPhase */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		1FA0000000000000000000000000XX02 /* PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (1FA0000000000000000000000000AA01, 1FA0000000000000000000000000AA02, 1FA0000000000000000000000000AA03, 1FA0000000000000000000000000AA04, 1FA0000000000000000000000000AA05, 1FA0000000000000000000000000AA06); runOnlyForDeploymentPostprocessing = 0; };
+		1FA0000000000000000000000000XX02 /* PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (1FA0000000000000000000000000AA01, 1FA0000000000000000000000000AA02, 1FA0000000000000000000000000AA03, 1FA0000000000000000000000000AA04, 1FA0000000000000000000000000AA05, 1FA0000000000000000000000000AA06, 1FA0000000000000000000000000AA10, 1FA0000000000000000000000000AA12); runOnlyForDeploymentPostprocessing = 0; };
 		1FA0000000000000000000000000XX03 /* PBXResourcesBuildPhase */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 
 		1FA0000000000000000000000000GG01 /* PBXNativeTarget */ = {isa = PBXNativeTarget; buildConfigurationList = 1FA0000000000000000000000000HH01; buildPhases = (1FA0000000000000000000000000XX02, 1FA0000000000000000000000000XX01, 1FA0000000000000000000000000XX03); buildRules = (); dependencies = (); name = Euroshop; productName = Euroshop; productReference = 1FA0000000000000000000000000CC01; productType = "com.apple.product-type.application"; };
