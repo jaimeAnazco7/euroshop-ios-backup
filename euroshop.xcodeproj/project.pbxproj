@@ -3,45 +3,752 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 60;
 	objects = {
-		1FA0000000000000000000000000AA01 /* EuroshopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB01 /* EuroshopApp.swift */; };
-		1FA0000000000000000000000000AA02 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB02 /* RootView.swift */; };
-		1FA0000000000000000000000000AA03 /* DependencyContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB03 /* DependencyContainer.swift */; };
-		1FA0000000000000000000000000AA04 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB04 /* AppEnvironment.swift */; };
-		1FA0000000000000000000000000AA05 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB05 /* AppRoute.swift */; };
-		1FA0000000000000000000000000AA06 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB06 /* AppRouter.swift */; };
 
-		1FA0000000000000000000000000BB01 /* EuroshopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/EuroshopApp.swift; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000BB02 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/RootView.swift; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000BB03 /* DependencyContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/DependencyContainer.swift; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000BB04 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/AppEnvironment.swift; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000BB05 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRoute.swift; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000BB06 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRouter.swift; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000BB07 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Euroshop/SupportingFiles/Info.plist; sourceTree = SOURCE_ROOT; };
+/* Begin PBXBuildFile section */
+		1FA0000000000000000000000000AA01 /* Euroshop/App/EuroshopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB01 /* Euroshop/App/EuroshopApp.swift */; };
+		1FA0000000000000000000000000AA02 /* Euroshop/App/RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB02 /* Euroshop/App/RootView.swift */; };
+		1FA0000000000000000000000000AA03 /* Euroshop/App/DependencyContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB03 /* Euroshop/App/DependencyContainer.swift */; };
+		1FA0000000000000000000000000AA04 /* Euroshop/App/AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB04 /* Euroshop/App/AppEnvironment.swift */; };
+		1FA0000000000000000000000000AA05 /* Euroshop/Navigation/AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB05 /* Euroshop/Navigation/AppRoute.swift */; };
+		1FA0000000000000000000000000AA06 /* Euroshop/Navigation/AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB06 /* Euroshop/Navigation/AppRouter.swift */; };
+		22B173092FAA6A4D00DBB781 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 22B173082FAA6A4D00DBB781 /* DesignSystem */; };
+		22B1730C2FAA6A7100DBB781 /* UIComponents in Frameworks */ = {isa = PBXBuildFile; productRef = 22B1730B2FAA6A7100DBB781 /* UIComponents */; };
+		22EA6C2E2FAA6C0400B810F0 /* AuthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C1F2FAA6C0400B810F0 /* AuthSession.swift */; };
+		22EA6C2F2FAA6C0400B810F0 /* LoginRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C162FAA6C0400B810F0 /* LoginRequestDTO.swift */; };
+		22EA6C302FAA6C0400B810F0 /* AuthError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C212FAA6C0400B810F0 /* AuthError.swift */; };
+		22EA6C322FAA6C0400B810F0 /* AuthRemoteDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C132FAA6C0400B810F0 /* AuthRemoteDataSource.swift */; };
+		22EA6C332FAA6C0400B810F0 /* AuthRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C1B2FAA6C0400B810F0 /* AuthRepositoryImpl.swift */; };
+		22EA6C342FAA6C0400B810F0 /* AuthRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C232FAA6C0400B810F0 /* AuthRepository.swift */; };
+		22EA6C352FAA6C0400B810F0 /* LoginUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C252FAA6C0400B810F0 /* LoginUseCase.swift */; };
+		22EA6C372FAA6C0400B810F0 /* AuthMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C192FAA6C0400B810F0 /* AuthMapper.swift */; };
+		22EA6C382FAA6C0400B810F0 /* AuthCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C1E2FAA6C0400B810F0 /* AuthCredentials.swift */; };
+		22EA6C392FAA6C0400B810F0 /* LoginResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C172FAA6C0400B810F0 /* LoginResponseDTO.swift */; };
+		22EA6C6E2FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C602FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift */; };
+		22EA6C6F2FAC66BA00B810F0 /* ResetPasswordViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C692FAC66BA00B810F0 /* ResetPasswordViewModel.swift */; };
+		22EA6C702FAC66BA00B810F0 /* ForgotPasswordViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C5E2FAC66BA00B810F0 /* ForgotPasswordViewModel.swift */; };
+		22EA6C712FAC66BA00B810F0 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C622FAC66BA00B810F0 /* LoginView.swift */; };
+		22EA6C722FAC66BA00B810F0 /* ResetPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C682FAC66BA00B810F0 /* ResetPasswordView.swift */; };
+		22EA6C732FAC66BA00B810F0 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C652FAC66BA00B810F0 /* RegisterView.swift */; };
+		22EA6C742FAC66BA00B810F0 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C5D2FAC66BA00B810F0 /* ForgotPasswordView.swift */; };
+		22EA6C752FAC66BA00B810F0 /* AuthTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C5B2FAC66BA00B810F0 /* AuthTextField.swift */; };
+		22EA6C762FAC66BA00B810F0 /* TermsAndConditionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C6B2FAC66BA00B810F0 /* TermsAndConditionsView.swift */; };
+		22EA6C772FAC66BA00B810F0 /* RegisterViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C662FAC66BA00B810F0 /* RegisterViewModel.swift */; };
+		22EA6C782FAC66BA00B810F0 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C632FAC66BA00B810F0 /* LoginViewModel.swift */; };
+		22EA6C7D2FAC673F00B810F0 /* RegisterResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C7B2FAC673F00B810F0 /* RegisterResponseDTO.swift */; };
+		22EA6C7E2FAC673F00B810F0 /* RegisterRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C7A2FAC673F00B810F0 /* RegisterRequestDTO.swift */; };
+		22EA6C7F2FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C792FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift */; };
+		22EA6C802FAC673F00B810F0 /* ResetPasswordRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C7C2FAC673F00B810F0 /* ResetPasswordRequestDTO.swift */; };
+		22EA6C842FAC67C000B810F0 /* ResetPasswordUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C832FAC67C000B810F0 /* ResetPasswordUseCase.swift */; };
+		22EA6C852FAC67C000B810F0 /* RegisterUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C812FAC67C000B810F0 /* RegisterUseCase.swift */; };
+		22EA6C862FAC67C000B810F0 /* RequestPasswordResetUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C822FAC67C000B810F0 /* RequestPasswordResetUseCase.swift */; };
+		22EA6C882FAC67D100B810F0 /* RegisterCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */; };
+		BA0002000000000000000001 /* Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000001 /* Vehicle.swift */; };
+		BA0002000000000000000002 /* VehicleRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000002 /* VehicleRepository.swift */; };
+		BA0002000000000000000003 /* GetVehiclesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000003 /* GetVehiclesUseCase.swift */; };
+		BA0002000000000000000004 /* VehicleMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000004 /* VehicleMockDataSource.swift */; };
+		BA0002000000000000000005 /* VehicleRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000005 /* VehicleRepositoryImpl.swift */; };
+		BA0002000000000000000006 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000006 /* HomeView.swift */; };
+		BA0002000000000000000007 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000007 /* HomeViewModel.swift */; };
+		BA0002000000000000000008 /* VehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000008 /* VehiclePickerSheet.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1FA0000000000000000000000000BB01 /* Euroshop/App/EuroshopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/EuroshopApp.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB02 /* Euroshop/App/RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/RootView.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB03 /* Euroshop/App/DependencyContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/DependencyContainer.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB04 /* Euroshop/App/AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/AppEnvironment.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB05 /* Euroshop/Navigation/AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRoute.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB06 /* Euroshop/Navigation/AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRouter.swift; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000CC01 /* Euroshop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Euroshop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		22EA6C132FAA6C0400B810F0 /* AuthRemoteDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRemoteDataSource.swift; sourceTree = "<group>"; };
+		22EA6C162FAA6C0400B810F0 /* LoginRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginRequestDTO.swift; sourceTree = "<group>"; };
+		22EA6C172FAA6C0400B810F0 /* LoginResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginResponseDTO.swift; sourceTree = "<group>"; };
+		22EA6C192FAA6C0400B810F0 /* AuthMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthMapper.swift; sourceTree = "<group>"; };
+		22EA6C1B2FAA6C0400B810F0 /* AuthRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRepositoryImpl.swift; sourceTree = "<group>"; };
+		22EA6C1E2FAA6C0400B810F0 /* AuthCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthCredentials.swift; sourceTree = "<group>"; };
+		22EA6C1F2FAA6C0400B810F0 /* AuthSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSession.swift; sourceTree = "<group>"; };
+		22EA6C212FAA6C0400B810F0 /* AuthError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthError.swift; sourceTree = "<group>"; };
+		22EA6C232FAA6C0400B810F0 /* AuthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRepository.swift; sourceTree = "<group>"; };
+		22EA6C252FAA6C0400B810F0 /* LoginUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginUseCase.swift; sourceTree = "<group>"; };
+		22EA6C5B2FAC66BA00B810F0 /* AuthTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthTextField.swift; sourceTree = "<group>"; };
+		22EA6C5D2FAC66BA00B810F0 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
+		22EA6C5E2FAC66BA00B810F0 /* ForgotPasswordViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordViewModel.swift; sourceTree = "<group>"; };
+		22EA6C602FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordConfirmationView.swift; sourceTree = "<group>"; };
+		22EA6C622FAC66BA00B810F0 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		22EA6C632FAC66BA00B810F0 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
+		22EA6C652FAC66BA00B810F0 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		22EA6C662FAC66BA00B810F0 /* RegisterViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterViewModel.swift; sourceTree = "<group>"; };
+		22EA6C682FAC66BA00B810F0 /* ResetPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordView.swift; sourceTree = "<group>"; };
+		22EA6C692FAC66BA00B810F0 /* ResetPasswordViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordViewModel.swift; sourceTree = "<group>"; };
+		22EA6C6B2FAC66BA00B810F0 /* TermsAndConditionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsAndConditionsView.swift; sourceTree = "<group>"; };
+		22EA6C792FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordRequestDTO.swift; sourceTree = "<group>"; };
+		22EA6C7A2FAC673F00B810F0 /* RegisterRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterRequestDTO.swift; sourceTree = "<group>"; };
+		22EA6C7B2FAC673F00B810F0 /* RegisterResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterResponseDTO.swift; sourceTree = "<group>"; };
+		22EA6C7C2FAC673F00B810F0 /* ResetPasswordRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordRequestDTO.swift; sourceTree = "<group>"; };
+		22EA6C812FAC67C000B810F0 /* RegisterUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterUseCase.swift; sourceTree = "<group>"; };
+		22EA6C822FAC67C000B810F0 /* RequestPasswordResetUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestPasswordResetUseCase.swift; sourceTree = "<group>"; };
+		22EA6C832FAC67C000B810F0 /* ResetPasswordUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordUseCase.swift; sourceTree = "<group>"; };
+		22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterCredentials.swift; sourceTree = "<group>"; };
+		BA0001000000000000000001 /* Vehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vehicle.swift; sourceTree = "<group>"; };
+		BA0001000000000000000002 /* VehicleRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleRepository.swift; sourceTree = "<group>"; };
+		BA0001000000000000000003 /* GetVehiclesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetVehiclesUseCase.swift; sourceTree = "<group>"; };
+		BA0001000000000000000004 /* VehicleMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleMockDataSource.swift; sourceTree = "<group>"; };
+		BA0001000000000000000005 /* VehicleRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleRepositoryImpl.swift; sourceTree = "<group>"; };
+		BA0001000000000000000006 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000007 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		BA0001000000000000000008 /* VehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclePickerSheet.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
 
-		1FA0000000000000000000000000DD01 /* PBXGroup */ = {isa = PBXGroup; children = (1FA0000000000000000000000000EE01, 1FA0000000000000000000000000FF01); sourceTree = "<group>"; };
-		1FA0000000000000000000000000EE01 /* Euroshop */ = {isa = PBXGroup; children = (1FA0000000000000000000000000EE02, 1FA0000000000000000000000000EE03); name = Euroshop; path = Euroshop; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000EE02 /* App */ = {isa = PBXGroup; children = (1FA0000000000000000000000000BB01, 1FA0000000000000000000000000BB02, 1FA0000000000000000000000000BB03, 1FA0000000000000000000000000BB04); path = App; sourceTree = "<group>"; };
-		1FA0000000000000000000000000EE03 /* Navigation */ = {isa = PBXGroup; children = (1FA0000000000000000000000000BB05, 1FA0000000000000000000000000BB06); path = Navigation; sourceTree = "<group>"; };
-		1FA0000000000000000000000000FF01 /* Products */ = {isa = PBXGroup; children = (1FA0000000000000000000000000CC01); name = Products; sourceTree = "<group>"; };
+/* Begin PBXFrameworksBuildPhase section */
+		1FA0000000000000000000000000XX01 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22B1730C2FAA6A7100DBB781 /* UIComponents in Frameworks */,
+				22B173092FAA6A4D00DBB781 /* DesignSystem in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
-		1FA0000000000000000000000000XX01 /* PBXFrameworksBuildPhase */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		1FA0000000000000000000000000XX02 /* PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (1FA0000000000000000000000000AA01, 1FA0000000000000000000000000AA02, 1FA0000000000000000000000000AA03, 1FA0000000000000000000000000AA04, 1FA0000000000000000000000000AA05, 1FA0000000000000000000000000AA06); runOnlyForDeploymentPostprocessing = 0; };
-		1FA0000000000000000000000000XX03 /* PBXResourcesBuildPhase */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* Begin PBXGroup section */
+		1FA0000000000000000000000000DD01 = {
+			isa = PBXGroup;
+			children = (
+				1FA0000000000000000000000000EE01 /* Euroshop */,
+				22B173072FAA6A4D00DBB781 /* Frameworks */,
+				1FA0000000000000000000000000FF01 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1FA0000000000000000000000000EE01 /* Euroshop */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C2D2FAA6C0400B810F0 /* Features */,
+				1FA0000000000000000000000000EE02 /* App */,
+				1FA0000000000000000000000000EE03 /* Navigation */,
+			);
+			path = Euroshop;
+			sourceTree = SOURCE_ROOT;
+		};
+		1FA0000000000000000000000000EE02 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1FA0000000000000000000000000BB01 /* Euroshop/App/EuroshopApp.swift */,
+				1FA0000000000000000000000000BB02 /* Euroshop/App/RootView.swift */,
+				1FA0000000000000000000000000BB03 /* Euroshop/App/DependencyContainer.swift */,
+				1FA0000000000000000000000000BB04 /* Euroshop/App/AppEnvironment.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1FA0000000000000000000000000EE03 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				1FA0000000000000000000000000BB05 /* Euroshop/Navigation/AppRoute.swift */,
+				1FA0000000000000000000000000BB06 /* Euroshop/Navigation/AppRouter.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		1FA0000000000000000000000000FF01 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1FA0000000000000000000000000CC01 /* Euroshop.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		22B173072FAA6A4D00DBB781 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		22EA6C142FAA6C0400B810F0 /* Remote */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C132FAA6C0400B810F0 /* AuthRemoteDataSource.swift */,
+			);
+			path = Remote;
+			sourceTree = "<group>";
+		};
+		22EA6C152FAA6C0400B810F0 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C142FAA6C0400B810F0 /* Remote */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		22EA6C182FAA6C0400B810F0 /* DTOs */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C792FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift */,
+				22EA6C7A2FAC673F00B810F0 /* RegisterRequestDTO.swift */,
+				22EA6C7B2FAC673F00B810F0 /* RegisterResponseDTO.swift */,
+				22EA6C7C2FAC673F00B810F0 /* ResetPasswordRequestDTO.swift */,
+				22EA6C162FAA6C0400B810F0 /* LoginRequestDTO.swift */,
+				22EA6C172FAA6C0400B810F0 /* LoginResponseDTO.swift */,
+			);
+			path = DTOs;
+			sourceTree = "<group>";
+		};
+		22EA6C1A2FAA6C0400B810F0 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C192FAA6C0400B810F0 /* AuthMapper.swift */,
+			);
+			path = Mappers;
+			sourceTree = "<group>";
+		};
+		22EA6C1C2FAA6C0400B810F0 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C1B2FAA6C0400B810F0 /* AuthRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		22EA6C1D2FAA6C0400B810F0 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C152FAA6C0400B810F0 /* DataSources */,
+				22EA6C182FAA6C0400B810F0 /* DTOs */,
+				22EA6C1A2FAA6C0400B810F0 /* Mappers */,
+				22EA6C1C2FAA6C0400B810F0 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		22EA6C202FAA6C0400B810F0 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */,
+				22EA6C1E2FAA6C0400B810F0 /* AuthCredentials.swift */,
+				22EA6C1F2FAA6C0400B810F0 /* AuthSession.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		22EA6C222FAA6C0400B810F0 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C212FAA6C0400B810F0 /* AuthError.swift */,
+			);
+			path = Errors;
+			sourceTree = "<group>";
+		};
+		22EA6C242FAA6C0400B810F0 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C232FAA6C0400B810F0 /* AuthRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		22EA6C262FAA6C0400B810F0 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C812FAC67C000B810F0 /* RegisterUseCase.swift */,
+				22EA6C822FAC67C000B810F0 /* RequestPasswordResetUseCase.swift */,
+				22EA6C832FAC67C000B810F0 /* ResetPasswordUseCase.swift */,
+				22EA6C252FAA6C0400B810F0 /* LoginUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		22EA6C272FAA6C0400B810F0 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C202FAA6C0400B810F0 /* Entities */,
+				22EA6C222FAA6C0400B810F0 /* Errors */,
+				22EA6C242FAA6C0400B810F0 /* Repositories */,
+				22EA6C262FAA6C0400B810F0 /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		22EA6C2C2FAA6C0400B810F0 /* Authentication */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C6D2FAC66BA00B810F0 /* Presentation */,
+				22EA6C1D2FAA6C0400B810F0 /* Data */,
+				22EA6C272FAA6C0400B810F0 /* Domain */,
+			);
+			path = Authentication;
+			sourceTree = "<group>";
+		};
+		22EA6C2D2FAA6C0400B810F0 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C2C2FAA6C0400B810F0 /* Authentication */,
+				BA0003000000000000000001 /* Garage */,
+				BA0003000000000000000009 /* Home */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000001 /* Garage */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000002 /* Data */,
+				BA0003000000000000000005 /* Domain */,
+			);
+			path = Garage;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000002 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000003 /* DataSources */,
+				BA0003000000000000000004 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000003 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000004 /* VehicleMockDataSource.swift */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000004 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000005 /* VehicleRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000005 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000006 /* Entities */,
+				BA0003000000000000000007 /* Repositories */,
+				BA0003000000000000000008 /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000006 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000001 /* Vehicle.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000007 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000002 /* VehicleRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000008 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000003 /* GetVehiclesUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000009 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000010 /* Presentation */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000010 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000011 /* Components */,
+				BA0001000000000000000006 /* HomeView.swift */,
+				BA0001000000000000000007 /* HomeViewModel.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000011 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000008 /* VehiclePickerSheet.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C5B2FAC66BA00B810F0 /* AuthTextField.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		22EA6C5F2FAC66BA00B810F0 /* ForgotPassword */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C5D2FAC66BA00B810F0 /* ForgotPasswordView.swift */,
+				22EA6C5E2FAC66BA00B810F0 /* ForgotPasswordViewModel.swift */,
+			);
+			path = ForgotPassword;
+			sourceTree = "<group>";
+		};
+		22EA6C612FAC66BA00B810F0 /* ForgotPasswordConfirmation */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C602FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift */,
+			);
+			path = ForgotPasswordConfirmation;
+			sourceTree = "<group>";
+		};
+		22EA6C642FAC66BA00B810F0 /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C622FAC66BA00B810F0 /* LoginView.swift */,
+				22EA6C632FAC66BA00B810F0 /* LoginViewModel.swift */,
+			);
+			path = Login;
+			sourceTree = "<group>";
+		};
+		22EA6C672FAC66BA00B810F0 /* Register */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C652FAC66BA00B810F0 /* RegisterView.swift */,
+				22EA6C662FAC66BA00B810F0 /* RegisterViewModel.swift */,
+			);
+			path = Register;
+			sourceTree = "<group>";
+		};
+		22EA6C6A2FAC66BA00B810F0 /* ResetPassword */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C682FAC66BA00B810F0 /* ResetPasswordView.swift */,
+				22EA6C692FAC66BA00B810F0 /* ResetPasswordViewModel.swift */,
+			);
+			path = ResetPassword;
+			sourceTree = "<group>";
+		};
+		22EA6C6C2FAC66BA00B810F0 /* TermsAndConditions */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C6B2FAC66BA00B810F0 /* TermsAndConditionsView.swift */,
+			);
+			path = TermsAndConditions;
+			sourceTree = "<group>";
+		};
+		22EA6C6D2FAC66BA00B810F0 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C5C2FAC66BA00B810F0 /* Components */,
+				22EA6C5F2FAC66BA00B810F0 /* ForgotPassword */,
+				22EA6C612FAC66BA00B810F0 /* ForgotPasswordConfirmation */,
+				22EA6C642FAC66BA00B810F0 /* Login */,
+				22EA6C672FAC66BA00B810F0 /* Register */,
+				22EA6C6A2FAC66BA00B810F0 /* ResetPassword */,
+				22EA6C6C2FAC66BA00B810F0 /* TermsAndConditions */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
 
-		1FA0000000000000000000000000GG01 /* PBXNativeTarget */ = {isa = PBXNativeTarget; buildConfigurationList = 1FA0000000000000000000000000HH01; buildPhases = (1FA0000000000000000000000000XX02, 1FA0000000000000000000000000XX01, 1FA0000000000000000000000000XX03); buildRules = (); dependencies = (); name = Euroshop; productName = Euroshop; productReference = 1FA0000000000000000000000000CC01; productType = "com.apple.product-type.application"; };
+/* Begin PBXNativeTarget section */
+		1FA0000000000000000000000000GG01 /* Euroshop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1FA0000000000000000000000000HH01 /* Build configuration list for PBXNativeTarget "Euroshop" */;
+			buildPhases = (
+				1FA0000000000000000000000000XX02 /* Sources */,
+				1FA0000000000000000000000000XX01 /* Frameworks */,
+				1FA0000000000000000000000000XX03 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Euroshop;
+			productName = Euroshop;
+			productReference = 1FA0000000000000000000000000CC01 /* Euroshop.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
 
-		1FA0000000000000000000000000JJ01 /* PBXProject */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {1FA0000000000000000000000000GG01 = {CreatedOnToolsVersion = 16.0;};};}; buildConfigurationList = 1FA0000000000000000000000000KK01; compatibilityVersion = "Xcode 14.0"; developmentRegion = es; hasScannedForEncodings = 0; knownRegions = (en, es); mainGroup = 1FA0000000000000000000000000DD01; productRefGroup = 1FA0000000000000000000000000FF01; projectDirPath = ""; projectRoot = ""; targets = (1FA0000000000000000000000000GG01); };
+/* Begin PBXProject section */
+		1FA0000000000000000000000000JJ01 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1FA0000000000000000000000000GG01 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 1FA0000000000000000000000000KK01 /* Build configuration list for PBXProject "euroshop" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				es,
+			);
+			mainGroup = 1FA0000000000000000000000000DD01;
+			packageReferences = (
+				22B173042FAA688400DBB781 /* XCLocalSwiftPackageReference "Packages/Shared/DesignSystem" */,
+				22B1730A2FAA6A7100DBB781 /* XCLocalSwiftPackageReference "Packages/Shared/UIComponents" */,
+			);
+			productRefGroup = 1FA0000000000000000000000000FF01 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1FA0000000000000000000000000GG01 /* Euroshop */,
+			);
+		};
+/* End PBXProject section */
 
-		1FA0000000000000000000000000KK01 /* Build configuration list for PBXProject */ = {isa = XCConfigurationList; buildConfigurations = (1FA0000000000000000000000000LL01, 1FA0000000000000000000000000LL02); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		1FA0000000000000000000000000HH01 /* Build configuration list for PBXNativeTarget */ = {isa = XCConfigurationList; buildConfigurations = (1FA0000000000000000000000000LL03, 1FA0000000000000000000000000LL04); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* Begin PBXResourcesBuildPhase section */
+		1FA0000000000000000000000000XX03 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
-		1FA0000000000000000000000000LL01 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ANALYZER_NONNULL = YES; CLANG_ENABLE_OBJC_ARC = YES; CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES; CLANG_WARN_BOOL_CONVERSION = YES; CLANG_WARN_COMMA = YES; CLANG_WARN_CONSTANT_CONVERSION = YES; CLANG_WARN_EMPTY_BODY = YES; CLANG_WARN_ENUM_CONVERSION = YES; CLANG_WARN_INFINITE_RECURSION = YES; CLANG_WARN_INT_CONVERSION = YES; CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_STRICT_OBJC_MSGSEND = YES; ENABLE_TESTABILITY = YES; GCC_DYNAMIC_NO_PIC = NO; GCC_OPTIMIZATION_LEVEL = 0; GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)"); GCC_WARN_64_TO_32_BIT_CONVERSION = YES; GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR; GCC_WARN_UNDECLARED_SELECTOR = YES; GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE; MTL_FAST_MATH = YES; ONLY_ACTIVE_ARCH = YES; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 6.0; }; name = Debug; };
-		1FA0000000000000000000000000LL02 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ANALYZER_NONNULL = YES; CLANG_ENABLE_OBJC_ARC = YES; CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES; CLANG_WARN_BOOL_CONVERSION = YES; CLANG_WARN_COMMA = YES; CLANG_WARN_CONSTANT_CONVERSION = YES; CLANG_WARN_EMPTY_BODY = YES; CLANG_WARN_ENUM_CONVERSION = YES; CLANG_WARN_INFINITE_RECURSION = YES; CLANG_WARN_INT_CONVERSION = YES; CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_NS_ASSERTIONS = NO; ENABLE_STRICT_OBJC_MSGSEND = YES; GCC_OPTIMIZE_FOR_SIZE = YES; GCC_WARN_64_TO_32_BIT_CONVERSION = YES; GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR; GCC_WARN_UNDECLARED_SELECTOR = YES; GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MTL_ENABLE_DEBUG_INFO = NO; MTL_FAST_MATH = YES; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_VERSION = 6.0; VALIDATE_PRODUCT = YES; }; name = Release; };
-		1FA0000000000000000000000000LL03 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.euromotors.euroshop; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
-		1FA0000000000000000000000000LL04 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.euromotors.euroshop; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 6.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+/* Begin PBXSourcesBuildPhase section */
+		1FA0000000000000000000000000XX02 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1FA0000000000000000000000000AA01 /* Euroshop/App/EuroshopApp.swift in Sources */,
+				1FA0000000000000000000000000AA02 /* Euroshop/App/RootView.swift in Sources */,
+				1FA0000000000000000000000000AA03 /* Euroshop/App/DependencyContainer.swift in Sources */,
+				22EA6C2E2FAA6C0400B810F0 /* AuthSession.swift in Sources */,
+				22EA6C2F2FAA6C0400B810F0 /* LoginRequestDTO.swift in Sources */,
+				22EA6C302FAA6C0400B810F0 /* AuthError.swift in Sources */,
+				22EA6C7D2FAC673F00B810F0 /* RegisterResponseDTO.swift in Sources */,
+				22EA6C7E2FAC673F00B810F0 /* RegisterRequestDTO.swift in Sources */,
+				22EA6C7F2FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift in Sources */,
+				22EA6C802FAC673F00B810F0 /* ResetPasswordRequestDTO.swift in Sources */,
+				22EA6C6E2FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift in Sources */,
+				22EA6C6F2FAC66BA00B810F0 /* ResetPasswordViewModel.swift in Sources */,
+				22EA6C702FAC66BA00B810F0 /* ForgotPasswordViewModel.swift in Sources */,
+				22EA6C712FAC66BA00B810F0 /* LoginView.swift in Sources */,
+				22EA6C722FAC66BA00B810F0 /* ResetPasswordView.swift in Sources */,
+				22EA6C732FAC66BA00B810F0 /* RegisterView.swift in Sources */,
+				22EA6C742FAC66BA00B810F0 /* ForgotPasswordView.swift in Sources */,
+				22EA6C752FAC66BA00B810F0 /* AuthTextField.swift in Sources */,
+				22EA6C762FAC66BA00B810F0 /* TermsAndConditionsView.swift in Sources */,
+				22EA6C772FAC66BA00B810F0 /* RegisterViewModel.swift in Sources */,
+				22EA6C782FAC66BA00B810F0 /* LoginViewModel.swift in Sources */,
+				22EA6C322FAA6C0400B810F0 /* AuthRemoteDataSource.swift in Sources */,
+				22EA6C332FAA6C0400B810F0 /* AuthRepositoryImpl.swift in Sources */,
+				22EA6C342FAA6C0400B810F0 /* AuthRepository.swift in Sources */,
+				22EA6C882FAC67D100B810F0 /* RegisterCredentials.swift in Sources */,
+				22EA6C352FAA6C0400B810F0 /* LoginUseCase.swift in Sources */,
+				22EA6C372FAA6C0400B810F0 /* AuthMapper.swift in Sources */,
+				22EA6C382FAA6C0400B810F0 /* AuthCredentials.swift in Sources */,
+				22EA6C392FAA6C0400B810F0 /* LoginResponseDTO.swift in Sources */,
+				1FA0000000000000000000000000AA04 /* Euroshop/App/AppEnvironment.swift in Sources */,
+				1FA0000000000000000000000000AA05 /* Euroshop/Navigation/AppRoute.swift in Sources */,
+				22EA6C842FAC67C000B810F0 /* ResetPasswordUseCase.swift in Sources */,
+				22EA6C852FAC67C000B810F0 /* RegisterUseCase.swift in Sources */,
+				22EA6C862FAC67C000B810F0 /* RequestPasswordResetUseCase.swift in Sources */,
+				1FA0000000000000000000000000AA06 /* Euroshop/Navigation/AppRouter.swift in Sources */,
+				BA0002000000000000000001 /* Vehicle.swift in Sources */,
+				BA0002000000000000000002 /* VehicleRepository.swift in Sources */,
+				BA0002000000000000000003 /* GetVehiclesUseCase.swift in Sources */,
+				BA0002000000000000000004 /* VehicleMockDataSource.swift in Sources */,
+				BA0002000000000000000005 /* VehicleRepositoryImpl.swift in Sources */,
+				BA0002000000000000000006 /* HomeView.swift in Sources */,
+				BA0002000000000000000007 /* HomeViewModel.swift in Sources */,
+				BA0002000000000000000008 /* VehiclePickerSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1FA0000000000000000000000000LL01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		1FA0000000000000000000000000LL02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_OPTIMIZE_FOR_SIZE = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		1FA0000000000000000000000000LL03 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = CV92N5KLZR;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.euromotors.euroshop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1FA0000000000000000000000000LL04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = CV92N5KLZR;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.euromotors.euroshop;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1FA0000000000000000000000000HH01 /* Build configuration list for PBXNativeTarget "Euroshop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1FA0000000000000000000000000LL03 /* Debug */,
+				1FA0000000000000000000000000LL04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1FA0000000000000000000000000KK01 /* Build configuration list for PBXProject "euroshop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1FA0000000000000000000000000LL01 /* Debug */,
+				1FA0000000000000000000000000LL02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		22B173042FAA688400DBB781 /* XCLocalSwiftPackageReference "Packages/Shared/DesignSystem" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Shared/DesignSystem;
+		};
+		22B1730A2FAA6A7100DBB781 /* XCLocalSwiftPackageReference "Packages/Shared/UIComponents" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Shared/UIComponents;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		22B173082FAA6A4D00DBB781 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22B173042FAA688400DBB781 /* XCLocalSwiftPackageReference "Packages/Shared/DesignSystem" */;
+			productName = DesignSystem;
+		};
+		22B1730B2FAA6A7100DBB781 /* UIComponents */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UIComponents;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1FA0000000000000000000000000JJ01 /* Project object */;
 }
