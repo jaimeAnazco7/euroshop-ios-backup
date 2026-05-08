@@ -135,7 +135,7 @@ struct RegisterView: View {
                     .bold()
                     .foregroundStyle(theme.colors.textPrimary)
             )
-            .font(theme.typography.bodyMedium)
+            .font(theme.typography.link)
             .onTapGesture {
                 showingTerms = true
             }
@@ -177,7 +177,7 @@ struct RegisterView: View {
                     .bold()
                     .foregroundStyle(theme.colors.textPrimary)
             )
-            .font(theme.typography.bodyMedium)
+            .font(theme.typography.link)
             .multilineTextAlignment(.center)
         }
         .buttonStyle(.plain)

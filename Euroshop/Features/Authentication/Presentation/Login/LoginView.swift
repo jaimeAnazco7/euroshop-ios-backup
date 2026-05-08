@@ -49,10 +49,10 @@ struct LoginView: View {
                     signInButton
                         .padding(.top, 28)
 
-                    //loginDivider
-                    //    .padding(.vertical, 28)
+                    loginDivider
+                        .padding(.vertical, 28)
 
-                    //socialRow
+                    socialRow
 
                     footerLink
                         .frame(maxWidth: .infinity)
@@ -109,7 +109,8 @@ struct LoginView: View {
             router.push(.forgotPassword)
         }
         .buttonStyle(.plain)
-        .font(theme.typography.bodyMedium)
+        .font(theme.typography.link)
+        .fontWeight(.semibold)
         .foregroundStyle(theme.colors.textPrimary)
     }
 
@@ -167,9 +168,9 @@ struct LoginView: View {
 
     private var socialRow: some View {
         HStack(spacing: 12) {
-            SocialLoginButton(.letter("f")) { }
-            SocialLoginButton(.letter("G")) { }
-            SocialLoginButton(.symbol("apple.logo")) { }
+            SocialLoginButton(image: theme.icons.social.facebook) { }
+            SocialLoginButton(image: theme.icons.social.google) { }
+            SocialLoginButton(image: Image(systemName: "apple.logo")) { }
         }
     }
 
@@ -180,12 +181,11 @@ struct LoginView: View {
             (
                 Text("¿No tienes una cuenta? ")
                     .foregroundStyle(theme.colors.grey.darkest)
-                    
                 + Text("Regístrate")
                     .bold()
                     .foregroundStyle(theme.colors.textPrimary)
             )
-            .font(theme.typography.bodyMedium)
+            .font(theme.typography.link)
             .multilineTextAlignment(.center)
         }
         .buttonStyle(.plain)
@@ -209,38 +209,23 @@ struct LoginView: View {
 // MARK: - SocialLoginButton
 
 private struct SocialLoginButton: View {
-    enum Icon {
-        case letter(String)
-        case symbol(String)
-    }
-
-    let icon: Icon
+    let image: Image
     let action: () -> Void
 
     @Environment(\.theme) private var theme
 
-    init(_ icon: Icon, action: @escaping () -> Void) {
-        self.icon = icon
-        self.action = action
-    }
-
     var body: some View {
         Button(action: action) {
-            Group {
-                switch icon {
-                case .letter(let char):
-                    Text(char)
-                        .font(.system(size: 20, weight: .semibold))
-                case .symbol(let name):
-                    Image(systemName: name)
-                        .font(.system(size: 20, weight: .medium))
-                }
-            }
-            .foregroundStyle(theme.colors.grey.darkest)
-            .frame(maxWidth: .infinity)
-            .frame(height: 56)
-            .background(theme.colors.surfaceVariant)
-            .clipShape(RoundedRectangle(cornerRadius: 14))
+            image
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 22, height: 22)
+                .foregroundStyle(theme.colors.grey.darkest)
+                .frame(maxWidth: .infinity)
+                .frame(height: 56)
+                .background(theme.colors.surfaceVariant)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
         }
         .buttonStyle(.plain)
     }

@@ -29,3 +29,10 @@ public struct Theme: Sendable {
         self.icons = icons
     }
 }
+
+public extension Theme {
+    /// Returns a copy of this theme with only the typography replaced.
+    func withTypography(_ typography: TypographyTokens) -> Theme {
+        Theme(id: id, colors: colors, typography: typography, spacing: spacing, radius: radius, shadows: shadows, icons: icons)
+    }
+}

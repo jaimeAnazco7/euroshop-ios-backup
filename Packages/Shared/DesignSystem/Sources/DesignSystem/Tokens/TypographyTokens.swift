@@ -44,14 +44,22 @@ public struct TypographyTokens: Sendable {
 public extension TypographyTokens {
     // PostScript names extracted from the actual font files via Core Text.
     enum FontName {
-        static let poppinsBold    = "Poppins-Bold"
+        static let poppinsBold     = "Poppins-Bold"
         static let poppinsSemiBold = "Poppins-SemiBold"
-        static let interRegular   = "Inter18pt-Regular"
-        static let din2014Regular = "DIN2014-Regular"   // update when DIN 2014 file is added
+        static let poppinsMedium   = "Poppins-Medium"
+        static let poppinsRegular  = "Poppins-Regular"
+        static let interBold       = "Inter18pt-Bold"
+        static let interSemiBold   = "Inter18pt-SemiBold"
+        static let interRegular    = "Inter18pt-Regular"
+        static let playfairRegular = "PlayfairDisplay-Regular"
+        static let cossetteRegular = "CossetteTexte-Regular"
+        static let cossetteBlod    = "CossetteTexte-Bold"
+        static let din2014Regular  = "DIN2014-Regular"
     }
 
+    // App default: Poppins titles · Inter body
     static let `default` = TypographyTokens(
-        title1: .custom(FontName.poppinsBold, size: 48),
+        title1: .custom(FontName.poppinsBold,    size: 48),
         title2: .custom(FontName.poppinsSemiBold, size: 32),
         paragraphLarge:  .custom(FontName.interRegular, size: 16),
         paragraphMedium: .custom(FontName.interRegular, size: 14),
@@ -61,10 +69,54 @@ public extension TypographyTokens {
         bodyMedium: .custom(FontName.interRegular, size: 14),
         bodySmall:  .custom(FontName.interRegular, size: 12),
         bodyXSmall: .custom(FontName.interRegular, size: 10),
-        // DIN 2014 not yet available — falls back to system until font file is added
         button: .custom(FontName.poppinsSemiBold, size: 16),
         chips:  .custom(FontName.interRegular, size: 16),
-        input:  .custom(FontName.interRegular, size: 16),                   
-        link:   .custom(FontName.interRegular, size: 16)                     
+        input:  .custom(FontName.interRegular, size: 16),
+        link:   .custom(FontName.interRegular, size: 16)
     )
+
+    // Playfair Display: serif elegante para títulos, Inter para cuerpo
+    static let playfair = TypographyTokens(
+        title1: .custom(FontName.playfairRegular, size: 48),
+        title2: .custom(FontName.playfairRegular, size: 32),
+        paragraphLarge:  .custom(FontName.interRegular, size: 16),
+        paragraphMedium: .custom(FontName.interRegular, size: 14),
+        paragraphSmall:  .custom(FontName.interRegular, size: 12),
+        paragraphXSmall: .custom(FontName.interRegular, size: 10),
+        bodyLarge:  .custom(FontName.interRegular, size: 16),
+        bodyMedium: .custom(FontName.interRegular, size: 14),
+        bodySmall:  .custom(FontName.interRegular, size: 12),
+        bodyXSmall: .custom(FontName.interRegular, size: 10),
+        button: .custom(FontName.interSemiBold, size: 16),
+        chips:  .custom(FontName.interRegular,  size: 16),
+        input:  .custom(FontName.interRegular,  size: 16),
+        link:   .custom(FontName.interRegular,  size: 16)
+    )
+
+    // Cossette Texte: tipografía editorial en todo el sistema
+    static let cossette = TypographyTokens(
+        title1: .custom(FontName.cossetteBlod,    size: 48),
+        title2: .custom(FontName.cossetteBlod,    size: 32),
+        paragraphLarge:  .custom(FontName.cossetteRegular, size: 16),
+        paragraphMedium: .custom(FontName.cossetteRegular, size: 14),
+        paragraphSmall:  .custom(FontName.cossetteRegular, size: 12),
+        paragraphXSmall: .custom(FontName.cossetteRegular, size: 10),
+        bodyLarge:  .custom(FontName.cossetteRegular, size: 16),
+        bodyMedium: .custom(FontName.cossetteRegular, size: 14),
+        bodySmall:  .custom(FontName.cossetteRegular, size: 12),
+        bodyXSmall: .custom(FontName.cossetteRegular, size: 10),
+        button: .custom(FontName.cossetteBlod,    size: 16),
+        chips:  .custom(FontName.cossetteRegular, size: 16),
+        input:  .custom(FontName.cossetteRegular, size: 16),
+        link:   .custom(FontName.cossetteRegular, size: 16)
+    )
+
+    /// Returns the named typography preset, or nil if unknown (caller should fall back to .default).
+    static func named(_ name: String) -> TypographyTokens? {
+        switch name.lowercased() {
+        case "playfair": return .playfair
+        case "cossette":  return .cossette
+        default:          return nil
+        }
+    }
 }

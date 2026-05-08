@@ -28,12 +28,13 @@ struct RootView: View {
 
     private var mainNavigationStack: some View {
         NavigationStack(path: $router.path) {
-            Text("Home")
+            HomeView(viewModel: .make())
                 .navigationDestination(for: AppRoute.self) { route in
                     routeDestination(for: route)
                 }
         }
         .environment(router)
+        .applyTheme(.euroshop)
     }
 
     @ViewBuilder
