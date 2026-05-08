@@ -8,7 +8,6 @@ struct Vehicle: Identifiable, Hashable, Sendable {
     let color: String
     let plate: String
     let description: String
-    /// Optional PostScript name of a TypographyTokens preset (e.g. "mazda", "toyota").
-    /// Nil means the app default typography is used.
-    let typographyTheme: String?
+    /// Key that maps to a Theme variant (e.g. "playfair", "cossette"). Nil uses the app default theme.
+    let themeVariant: String?
 }

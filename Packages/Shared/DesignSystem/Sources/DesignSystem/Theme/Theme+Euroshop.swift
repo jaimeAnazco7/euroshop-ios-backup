@@ -3,7 +3,7 @@ import SwiftUI
 // MARK: - Default Euroshop theme
 
 public extension Theme {
-    /// Default Euroshop brand theme. Colors adapt automatically to light/dark mode.
+    /// Tema base de la app. Colores adaptables a light/dark mode.
     static let euroshop = Theme(
         id: "euroshop",
         colors: .euroshop,

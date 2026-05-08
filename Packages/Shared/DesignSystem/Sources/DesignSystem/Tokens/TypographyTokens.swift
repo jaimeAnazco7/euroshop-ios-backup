@@ -111,12 +111,4 @@ public extension TypographyTokens {
         link:   .custom(FontName.cossetteRegular, size: 16)
     )
 
-    /// Returns the named typography preset, or nil if unknown (caller should fall back to .default).
-    static func named(_ name: String) -> TypographyTokens? {
-        switch name.lowercased() {
-        case "playfair": return .playfair
-        case "cossette":  return .cossette
-        default:          return nil
-        }
-    }
 }

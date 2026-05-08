@@ -9,13 +9,13 @@ struct HomeView: View {
         _viewModel = State(initialValue: viewModel)
     }
 
-    /// Resolves the active theme: base colors/spacing + vehicle's typography (or default).
+    /// Returns the vehicle's full theme variant, or the app's global theme if none is configured.
     private var activeTheme: Theme {
-        guard let name = viewModel.selectedVehicle?.typographyTheme,
-              let typography = TypographyTokens.named(name) else {
+        guard let key = viewModel.selectedVehicle?.themeVariant,
+              let vehicleTheme = Theme.named(key) else {
             return theme
         }
-        return theme.withTypography(typography)
+        return vehicleTheme
     }
 
     var body: some View {
