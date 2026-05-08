@@ -1,9 +1,7 @@
 import SwiftUI
 
 struct RootView: View {
-    @State private var didFinishSplash = false
-    @State private var didFinishOnboarding = false
-    @State private var hasActiveSession = false
+    @State private var viewModel = DependencyContainer.shared.makeRootViewModel()
 
     var body: some View {
         NavigationStack {
@@ -12,17 +10,18 @@ struct RootView: View {
                     .ignoresSafeArea()
 
                 Group {
-                    if !didFinishSplash {
+                    switch viewModel.flow {
+                    case .loading:
                         LoadingSplashView {
-                            didFinishSplash = true
+                            viewModel.handleSplashFinished()
                         }
-                    } else if !didFinishOnboarding {
+                    case .onboarding:
                         OnboardingView {
-                            didFinishOnboarding = true
+                            viewModel.handleOnboardingFinished()
                         }
-                    } else if hasActiveSession {
+                    case .home:
                         HomePlaceholderView()
-                    } else {
+                    case .login:
                         LoginPlaceholderView()
                     }
                 }
