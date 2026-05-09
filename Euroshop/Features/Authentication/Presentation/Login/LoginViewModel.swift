@@ -5,6 +5,7 @@ import Observation
 final class LoginViewModel {
     var email: String = ""
     var password: String = ""
+    var rememberPassword: Bool = false
     var isLoading: Bool = false
     var errorMessage: String? = nil
     var isAuthenticated: Bool = false
