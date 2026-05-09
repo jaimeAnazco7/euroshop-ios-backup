@@ -33,7 +33,7 @@ struct LoginView: View {
                     inputFields
                         .padding(.top, 36)
 
-                    rememberRow
+                    forgotPasswordButton
                         .padding(.top, 16)
 
                     if viewModel.isAccountLocked {
@@ -101,29 +101,6 @@ struct LoginView: View {
                 icon: theme.icons.auth.lockCircle,
                 isSecure: true
             )
-        }
-    }
-
-    private var rememberRow: some View {
-        HStack {
-            Button {
-                viewModel.rememberPassword.toggle()
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: viewModel.rememberPassword ? "checkmark.square.fill" : "square")
-                        .font(.system(size: 20))
-                        .foregroundStyle(viewModel.rememberPassword ? theme.colors.textPrimary : theme.colors.grey.darkest)
-                    Text("Recordar")
-                        .font(theme.typography.link)
-                        .foregroundStyle(theme.colors.grey.darkest)
-                }
-            }
-            .buttonStyle(.plain)
-            .animation(.easeInOut(duration: 0.15), value: viewModel.rememberPassword)
-
-            Spacer()
-
-            forgotPasswordButton
         }
     }
 

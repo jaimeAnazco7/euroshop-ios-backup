@@ -10,7 +10,7 @@ final class VehicleMockDataSource: Sendable {
                 color: "Gris Metálico",
                 plate: "ABC-1234",
                 description: "Diseño sofisticado, tecnología innovadora y una experiencia de conducción única.",
-                themeVariant: "mazda"
+                typographyTheme: "playfair"
             ),
             Vehicle(
                 id: "2",
@@ -20,7 +20,7 @@ final class VehicleMockDataSource: Sendable {
                 color: "Blanco Perla",
                 plate: "XYZ-5678",
                 description: "Confiabilidad y versatilidad para cada aventura que la vida te presente.",
-                themeVariant: "toyota"
+                typographyTheme: "cossette"
             ),
             Vehicle(
                 id: "3",
@@ -30,7 +30,7 @@ final class VehicleMockDataSource: Sendable {
                 color: "Azul Marino",
                 plate: "DEF-9012",
                 description: "Espacioso, eficiente y pensado para toda la familia.",
-                themeVariant: nil
+                typographyTheme: nil
             ),
         ]
     }
