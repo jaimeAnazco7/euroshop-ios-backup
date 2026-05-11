@@ -24,4 +24,9 @@ final class RootViewModel {
     func handleOnboardingFinished() {
         flow = sessionManager.isAuthenticated ? .home : .login
     }
+
+    func userDidAuthenticate() {
+        sessionManager.isAuthenticated = true
+        flow = .home
+    }
 }

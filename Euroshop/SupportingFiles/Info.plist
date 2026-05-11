@@ -51,5 +51,7 @@
 	<array>
 		<string>_euroshop._tcp</string>
 	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
 </dict>
 </plist>

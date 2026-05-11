@@ -9,4 +9,7 @@ enum AppRoute: Hashable {
     case appointments
     case profile
     case settings
+    case forgotPassword
+    case forgotPasswordConfirmation(email: String)
+    case resetPassword(token: String)
 }

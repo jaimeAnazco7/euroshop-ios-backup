@@ -1,67 +1,104 @@
 import SwiftUI
+import DesignSystem
+import UIKit
 
 struct RootView: View {
     @State private var viewModel = DependencyContainer.shared.makeRootViewModel()
+    @State private var router = AppRouter()
+    @State private var authRouter = AppRouter()
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                Color(UIColor.systemBackground)
-                    .ignoresSafeArea()
-
-                Group {
-                    switch viewModel.flow {
-                    case .loading:
+        Group {
+            switch viewModel.flow {
+            case .loading:
+                NavigationStack {
+                    ZStack {
+                        Color(UIColor.systemBackground)
+                            .ignoresSafeArea()
                         LoadingSplashView {
                             viewModel.handleSplashFinished()
                         }
-                    case .onboarding:
+                    }
+                }
+            case .onboarding:
+                NavigationStack {
+                    ZStack {
+                        Color(UIColor.systemBackground)
+                            .ignoresSafeArea()
                         OnboardingView {
                             viewModel.handleOnboardingFinished()
                         }
-                    case .home:
-                        HomePlaceholderView()
-                    case .login:
-                        LoginPlaceholderView()
                     }
                 }
+            case .login:
+                authNavigationStack
+            case .home:
+                mainNavigationStack
+            }
+        }
+    }
+
+    private var authNavigationStack: some View {
+        NavigationStack(path: $authRouter.path) {
+            LoginView(viewModel: .make()) {
+                viewModel.userDidAuthenticate()
             }
             .navigationDestination(for: AppRoute.self) { route in
-                switch route {
-                case .welcome, .login, .register, .home, .garage, .appointments, .profile, .settings:
-                    Text("Coming soon")
-                        .navigationTitle(String(describing: route))
-                }
+                authRouteDestination(for: route)
             }
         }
+        .environment(authRouter)
     }
-}
 
-private struct HomePlaceholderView: View {
-    var body: some View {
-        ZStack {
-            Color(UIColor.systemBackground)
-                .ignoresSafeArea()
+    private var mainNavigationStack: some View {
+        NavigationStack(path: $router.path) {
+            HomeView(viewModel: .make())
+                .navigationDestination(for: AppRoute.self) { route in
+                    routeDestination(for: route)
+                }
+        }
+        .environment(router)
+        .applyTheme(.euroshop)
+    }
 
+    @ViewBuilder
+    private func authRouteDestination(for route: AppRoute) -> some View {
+        switch route {
+        case .register:
+            RegisterView(viewModel: .make()) {
+                viewModel.userDidAuthenticate()
+            }
+        case .forgotPassword:
+            ForgotPasswordView(viewModel: .make())
+        case .forgotPasswordConfirmation(let email):
+            ForgotPasswordConfirmationView(email: email)
+        case .resetPassword(let token):
+            ResetPasswordView(viewModel: .make(token: token))
+        default:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private func routeDestination(for route: AppRoute) -> some View {
+        switch route {
+        case .home:
             Text("Home")
-                .font(.title2.bold())
+        case .garage:
+            Text("Garage")
+        case .appointments:
+            Text("Appointments")
+        case .profile:
+            Text("Profile")
+        case .settings:
+            Text("Settings")
+        default:
+            EmptyView()
         }
-    }
-}
-
-private struct LoginPlaceholderView: View {
-    var body: some View {
-        ZStack {
-            Color(UIColor.systemBackground)
-                .ignoresSafeArea()
-
-            Text("Coming soon")
-                .font(.title3.weight(.semibold))
-        }
-        .navigationTitle("login")
     }
 }
 
 #Preview {
     RootView()
+        .applyTheme(.euroshop)
 }
