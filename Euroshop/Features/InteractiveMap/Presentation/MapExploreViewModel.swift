@@ -33,9 +33,10 @@ final class MapExploreViewModel {
             latitudeDelta: 0.12,
             longitudeDelta: 0.12
         )
+        // Pin tint matches default Euroshop brand (light) from `Theme+Euroshop`.
         self.mapStyle = MapMarkerStyle(
             iconSystemName: "mappin.circle.fill",
-            tintColorHex: "#0A84FF"
+            tintColorHex: "#06B6D4"
         )
         self.mapViewState = .loading
     }
@@ -43,11 +44,12 @@ final class MapExploreViewModel {
     func loadContent() {
         mapViewState = .loading
         let center = initialRegion.center
+        // Spanish strings: user-visible mock labels (L-05 product copy).
         markers = [
             MapMarker(
                 id: "store-downtown",
                 coordinate: center,
-                title: "Downtown store",
+                title: "Tienda centro",
                 subtitle: "Lima",
                 metadata: ["type": "store"]
             ),
@@ -57,7 +59,7 @@ final class MapExploreViewModel {
                     latitude: center.latitude + 0.02,
                     longitude: center.longitude + 0.02
                 ),
-                title: "North store",
+                title: "Tienda norte",
                 subtitle: "Showroom",
                 metadata: [:]
             )
