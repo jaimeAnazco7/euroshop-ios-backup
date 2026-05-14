@@ -10,3 +10,6 @@ DerivedData/
 *.xcworkspace
 xcuserdata/
 .xcode-version
+
+# Personal / internal notes / docs kept only on this machine (do not commit).
+documentacion/

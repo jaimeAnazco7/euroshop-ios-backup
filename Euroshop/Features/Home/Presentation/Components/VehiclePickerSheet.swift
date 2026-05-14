@@ -12,21 +12,36 @@ struct VehiclePickerSheet: View {
                 .padding(.top, 28)
                 .padding(.bottom, 20)
 
+            searchBar
+                .padding(.horizontal, 24)
+                .padding(.bottom, 16)
+
             ScrollView {
-                VStack(spacing: 12) {
-                    ForEach(viewModel.vehicles) { vehicle in
-                        VehicleRow(
-                            vehicle: vehicle,
-                            isSelected: viewModel.pendingSelection?.id == vehicle.id
-                        ) {
-                            viewModel.pendingSelection = vehicle
+                Group {
+                    if viewModel.filteredVehiclesForPicker.isEmpty {
+                        emptySearchState
+                            .padding(.top, 32)
+                    } else {
+                        VStack(spacing: 12) {
+                            ForEach(viewModel.filteredVehiclesForPicker) { vehicle in
+                                VehicleRow(
+                                    vehicle: vehicle,
+                                    isSelected: viewModel.pendingSelection?.id == vehicle.id
+                                ) {
+                                    viewModel.pendingSelection = vehicle
+                                }
+                            }
                         }
                     }
                 }
                 .padding(.horizontal, 24)
-                .padding(.bottom, 24)
+                .padding(.bottom, 16)
             }
             .scrollBounceBehavior(.basedOnSize)
+
+            addVehicleButton
+                .padding(.horizontal, 24)
+                .padding(.top, 8)
 
             confirmButton
                 .padding(.horizontal, 24)
@@ -34,6 +49,9 @@ struct VehiclePickerSheet: View {
                 .padding(.top, 8)
         }
         .background(theme.colors.background)
+        .onAppear {
+            viewModel.resetVehiclePickerSearch()
+        }
     }
 
     private var header: some View {
@@ -58,7 +76,64 @@ struct VehiclePickerSheet: View {
                     .clipShape(Circle())
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Cerrar")
         }
+    }
+
+    private var searchBar: some View {
+        HStack(spacing: 12) {
+            Image("VehiclePickerSearchIcon")
+                .renderingMode(.template)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 20, height: 20)
+                .foregroundStyle(theme.colors.grey.darkest)
+                .accessibilityHidden(true)
+
+            TextField("Buscar vehículo…", text: $viewModel.vehiclePickerSearchQuery)
+                .font(theme.typography.bodyMedium)
+                .foregroundStyle(theme.colors.textPrimary)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .background(theme.colors.surface)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(theme.colors.border, lineWidth: 1)
+        )
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Buscar vehículo")
+    }
+
+    private var emptySearchState: some View {
+        Text("No hay vehículos que coincidan")
+            .font(theme.typography.bodyMedium)
+            .foregroundStyle(theme.colors.grey.darkest)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+    }
+
+    private var addVehicleButton: some View {
+        Button {
+            viewModel.tapAddVehiclePlaceholder()
+        } label: {
+            Text("Agregar vehículo")
+                .font(theme.typography.button)
+                .foregroundStyle(theme.colors.textPrimary)
+                .frame(maxWidth: .infinity)
+                .frame(height: 52)
+                .background(theme.colors.surface)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16)
+                        .stroke(theme.colors.border, lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Próximamente disponible")
     }
 
     private var confirmButton: some View {
@@ -89,14 +164,7 @@ private struct VehicleRow: View {
     var body: some View {
         Button(action: onTap) {
             HStack(spacing: 16) {
-                // Vehicle thumbnail placeholder
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(theme.colors.surfaceVariant)
-                    .frame(width: 72, height: 56)
-                    .overlay(
-                        Image(systemName: "car.side.fill")
-                            .foregroundStyle(theme.colors.grey.darkest)
-                    )
+                vehicleThumbnail
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(vehicle.name)
@@ -134,5 +202,23 @@ private struct VehicleRow: View {
         }
         .buttonStyle(.plain)
         .animation(.easeInOut(duration: 0.15), value: isSelected)
+    }
+
+    @ViewBuilder
+    private var vehicleThumbnail: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 8)
+                .fill(theme.colors.surfaceVariant)
+            if let name = vehicle.thumbnailAssetName, !name.isEmpty {
+                Image(name)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                Image(systemName: "car.side.fill")
+                    .foregroundStyle(theme.colors.grey.darkest)
+            }
+        }
+        .frame(width: 72, height: 56)
+        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
