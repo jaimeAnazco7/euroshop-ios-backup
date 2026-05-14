@@ -2,22 +2,46 @@ import SwiftUI
 import DesignSystem
 
 struct RootView: View {
-    @State private var isAuthenticated = false
+    @Environment(\.theme) private var theme
+    @State private var viewModel = DependencyContainer.shared.makeRootViewModel()
     @State private var router = AppRouter()
     @State private var authRouter = AppRouter()
 
     var body: some View {
-        if isAuthenticated {
-            mainNavigationStack
-        } else {
-            authNavigationStack
+        Group {
+            switch viewModel.flow {
+            case .loading:
+                NavigationStack {
+                    ZStack {
+                        theme.colors.background
+                            .ignoresSafeArea()
+                        LoadingSplashView {
+                            viewModel.handleSplashFinished()
+                        }
+                    }
+                }
+            case .onboarding:
+                NavigationStack {
+                    ZStack {
+                        theme.colors.background
+                            .ignoresSafeArea()
+                        OnboardingView {
+                            viewModel.handleOnboardingFinished()
+                        }
+                    }
+                }
+            case .login:
+                authNavigationStack
+            case .home:
+                mainNavigationStack
+            }
         }
     }
 
     private var authNavigationStack: some View {
         NavigationStack(path: $authRouter.path) {
             LoginView(viewModel: .make()) {
-                isAuthenticated = true
+                viewModel.userDidAuthenticate()
             }
             .navigationDestination(for: AppRoute.self) { route in
                 authRouteDestination(for: route)
@@ -42,7 +66,7 @@ struct RootView: View {
         switch route {
         case .register:
             RegisterView(viewModel: .make()) {
-                isAuthenticated = true
+                viewModel.userDidAuthenticate()
             }
         case .forgotPassword:
             ForgotPasswordView(viewModel: .make())
@@ -58,12 +82,18 @@ struct RootView: View {
     @ViewBuilder
     private func routeDestination(for route: AppRoute) -> some View {
         switch route {
-        case .home:         Text("Home")
-        case .garage:       Text("Garage")
-        case .appointments: Text("Appointments")
-        case .profile:      Text("Profile")
-        case .settings:     Text("Settings")
-        default:            EmptyView()
+        case .home:
+            Text("Home")
+        case .garage:
+            Text("Garage")
+        case .appointments:
+            Text("Appointments")
+        case .profile:
+            Text("Profile")
+        case .settings:
+            Text("Settings")
+        default:
+            EmptyView()
         }
     }
 }
