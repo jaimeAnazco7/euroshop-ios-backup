@@ -5,7 +5,6 @@
 	};
 	objectVersion = 60;
 	objects = {
-
 /* Begin PBXBuildFile section */
 		1FA0000000000000000000000000AA01 /* Euroshop/App/EuroshopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB01 /* Euroshop/App/EuroshopApp.swift */; };
 		1FA0000000000000000000000000AA02 /* Euroshop/App/RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB02 /* Euroshop/App/RootView.swift */; };
@@ -13,6 +12,11 @@
 		1FA0000000000000000000000000AA04 /* Euroshop/App/AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB04 /* Euroshop/App/AppEnvironment.swift */; };
 		1FA0000000000000000000000000AA05 /* Euroshop/Navigation/AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB05 /* Euroshop/Navigation/AppRoute.swift */; };
 		1FA0000000000000000000000000AA06 /* Euroshop/Navigation/AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB06 /* Euroshop/Navigation/AppRouter.swift */; };
+		1FA0000000000000000000000000AA10 /* LoadingSplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB10 /* LoadingSplashView.swift */; };
+		1FA0000000000000000000000000AA12 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB12 /* OnboardingView.swift */; };
+		1FA0000000000000000000000000AA13 /* RootViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB13 /* RootViewModel.swift */; };
+		1FA0000000000000000000000000AA14 /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB14 /* SessionManager.swift */; };
+		1FA0000000000000000000000000AA20 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB20 /* Assets.xcassets */; };
 		22B173092FAA6A4D00DBB781 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 22B173082FAA6A4D00DBB781 /* DesignSystem */; };
 		22B1730C2FAA6A7100DBB781 /* UIComponents in Frameworks */ = {isa = PBXBuildFile; productRef = 22B1730B2FAA6A7100DBB781 /* UIComponents */; };
 		22EA6C2E2FAA6C0400B810F0 /* AuthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C1F2FAA6C0400B810F0 /* AuthSession.swift */; };
@@ -61,6 +65,12 @@
 		1FA0000000000000000000000000BB04 /* Euroshop/App/AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/AppEnvironment.swift; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000BB05 /* Euroshop/Navigation/AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRoute.swift; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000BB06 /* Euroshop/Navigation/AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRouter.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB07 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Euroshop/SupportingFiles/Info.plist; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB10 /* LoadingSplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingSplashView.swift; sourceTree = "<group>"; };
+		1FA0000000000000000000000000BB12 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		1FA0000000000000000000000000BB13 /* RootViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/RootViewModel.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB14 /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/SessionManager.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB20 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Euroshop/Resources/Assets.xcassets; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000CC01 /* Euroshop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Euroshop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		22EA6C132FAA6C0400B810F0 /* AuthRemoteDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRemoteDataSource.swift; sourceTree = "<group>"; };
 		22EA6C162FAA6C0400B810F0 /* LoginRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginRequestDTO.swift; sourceTree = "<group>"; };
@@ -129,6 +139,7 @@
 				22EA6C2D2FAA6C0400B810F0 /* Features */,
 				1FA0000000000000000000000000EE02 /* App */,
 				1FA0000000000000000000000000EE03 /* Navigation */,
+				1FA0000000000000000000000000EE12 /* Resources */,
 			);
 			path = Euroshop;
 			sourceTree = SOURCE_ROOT;
@@ -140,6 +151,8 @@
 				1FA0000000000000000000000000BB02 /* Euroshop/App/RootView.swift */,
 				1FA0000000000000000000000000BB03 /* Euroshop/App/DependencyContainer.swift */,
 				1FA0000000000000000000000000BB04 /* Euroshop/App/AppEnvironment.swift */,
+				1FA0000000000000000000000000BB13 /* RootViewModel.swift */,
+				1FA0000000000000000000000000BB14 /* SessionManager.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -151,6 +164,31 @@
 				1FA0000000000000000000000000BB06 /* Euroshop/Navigation/AppRouter.swift */,
 			);
 			path = Navigation;
+			sourceTree = "<group>";
+		};
+		1FA0000000000000000000000000EE10 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				1FA0000000000000000000000000EE11 /* Presentation */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		1FA0000000000000000000000000EE11 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				1FA0000000000000000000000000BB10 /* LoadingSplashView.swift */,
+				1FA0000000000000000000000000BB12 /* OnboardingView.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		1FA0000000000000000000000000EE12 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1FA0000000000000000000000000BB20 /* Assets.xcassets */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		1FA0000000000000000000000000FF01 /* Products */ = {
@@ -285,6 +323,7 @@
 		22EA6C2D2FAA6C0400B810F0 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				1FA0000000000000000000000000EE10 /* Onboarding */,
 				22EA6C2C2FAA6C0400B810F0 /* Authentication */,
 				BA0003000000000000000001 /* Garage */,
 				BA0003000000000000000009 /* Home */,
@@ -522,6 +561,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1FA0000000000000000000000000AA20 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -535,6 +575,10 @@
 				1FA0000000000000000000000000AA01 /* Euroshop/App/EuroshopApp.swift in Sources */,
 				1FA0000000000000000000000000AA02 /* Euroshop/App/RootView.swift in Sources */,
 				1FA0000000000000000000000000AA03 /* Euroshop/App/DependencyContainer.swift in Sources */,
+				1FA0000000000000000000000000AA10 /* LoadingSplashView.swift in Sources */,
+				1FA0000000000000000000000000AA12 /* OnboardingView.swift in Sources */,
+				1FA0000000000000000000000000AA13 /* RootViewModel.swift in Sources */,
+				1FA0000000000000000000000000AA14 /* SessionManager.swift in Sources */,
 				22EA6C2E2FAA6C0400B810F0 /* AuthSession.swift in Sources */,
 				22EA6C2F2FAA6C0400B810F0 /* LoginRequestDTO.swift in Sources */,
 				22EA6C302FAA6C0400B810F0 /* AuthError.swift in Sources */,
