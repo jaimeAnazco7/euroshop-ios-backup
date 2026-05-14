@@ -56,8 +56,10 @@
 		BA0002000000000000000006 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000006 /* HomeView.swift */; };
 		BA0002000000000000000007 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000007 /* HomeViewModel.swift */; };
 		BA0002000000000000000008 /* VehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000008 /* VehiclePickerSheet.swift */; };
-		BA0002000000000000000009 /* MapExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000009 /* MapExploreView.swift */; };
-		BA000200000000000000000A /* MapExploreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000000A /* MapExploreViewModel.swift */; };
+		BA000200000000000000000B /* MapExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000000B /* MapExploreView.swift */; };
+		BA000200000000000000000C /* MapExploreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000000C /* MapExploreViewModel.swift */; };
+		BA0002000000000000000009 /* HomeStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000009 /* HomeStartView.swift */; };
+		BA0002000000000000000010 /* HomeInicioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000010 /* HomeInicioView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -111,8 +113,10 @@
 		BA0001000000000000000006 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		BA0001000000000000000007 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		BA0001000000000000000008 /* VehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclePickerSheet.swift; sourceTree = "<group>"; };
-		BA0001000000000000000009 /* MapExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreView.swift; sourceTree = "<group>"; };
-		BA000100000000000000000A /* MapExploreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreViewModel.swift; sourceTree = "<group>"; };
+		BA000100000000000000000B /* MapExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreView.swift; sourceTree = "<group>"; };
+		BA000100000000000000000C /* MapExploreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreViewModel.swift; sourceTree = "<group>"; };
+		BA0001000000000000000009 /* HomeStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStartView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000010 /* HomeInicioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeInicioView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -416,6 +420,8 @@
 			isa = PBXGroup;
 			children = (
 				BA0003000000000000000011 /* Components */,
+				BA0003000000000000000014 /* HomeStart */,
+				BA0003000000000000000015 /* HomeInicio */,
 				BA0001000000000000000006 /* HomeView.swift */,
 				BA0001000000000000000007 /* HomeViewModel.swift */,
 			);
@@ -441,10 +447,26 @@
 		BA0003000000000000000013 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
-				BA0001000000000000000009 /* MapExploreView.swift */,
-				BA000100000000000000000A /* MapExploreViewModel.swift */,
+				BA000100000000000000000B /* MapExploreView.swift */,
+				BA000100000000000000000C /* MapExploreViewModel.swift */,
 			);
 			path = Presentation;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000014 /* HomeStart */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000009 /* HomeStartView.swift */,
+			);
+			path = HomeStart;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000015 /* HomeInicio */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000010 /* HomeInicioView.swift */,
+			);
+			path = HomeInicio;
 			sourceTree = "<group>";
 		};
 		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
@@ -641,8 +663,10 @@
 				BA0002000000000000000006 /* HomeView.swift in Sources */,
 				BA0002000000000000000007 /* HomeViewModel.swift in Sources */,
 				BA0002000000000000000008 /* VehiclePickerSheet.swift in Sources */,
-				BA0002000000000000000009 /* MapExploreView.swift in Sources */,
-				BA000200000000000000000A /* MapExploreViewModel.swift in Sources */,
+				BA000200000000000000000B /* MapExploreView.swift in Sources */,
+				BA000200000000000000000C /* MapExploreViewModel.swift in Sources */,
+				BA0002000000000000000009 /* HomeStartView.swift in Sources */,
+				BA0002000000000000000010 /* HomeInicioView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
