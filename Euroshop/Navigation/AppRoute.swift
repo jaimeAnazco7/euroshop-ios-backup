@@ -9,6 +9,9 @@ enum AppRoute: Hashable {
     case appointments
     case profile
     case settings
-    /// Interactive map screen (reusable UIComponents map).
+    case forgotPassword
+    case forgotPasswordConfirmation(email: String)
+    case resetPassword(token: String)
+    /// Pushed map exploration (UIComponents map host).
     case mapExplore
 }

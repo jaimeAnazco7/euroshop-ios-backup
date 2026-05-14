@@ -8,6 +8,14 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"])
     ],
     targets: [
-        .target(name: "DesignSystem", dependencies: [])
+        .target(
+            name: "DesignSystem",
+            dependencies: [],
+            resources: [
+                .process("Resources/Fonts"),
+                .process("Resources/Icons.xcassets"),
+            ]
+        ),
+        .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem"])
     ]
 )

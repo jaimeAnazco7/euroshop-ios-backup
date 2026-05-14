@@ -1,0 +1,37 @@
+final class VehicleMockDataSource: Sendable {
+    func getVehicles() async -> [Vehicle] {
+        try? await Task.sleep(for: .milliseconds(300))
+        return [
+            Vehicle(
+                id: "1",
+                name: "Mazda CX-5",
+                brand: "Mazda",
+                year: 2023,
+                color: "Gris Metálico",
+                plate: "ABC-1234",
+                description: "Diseño sofisticado, tecnología innovadora y una experiencia de conducción única.",
+                typographyTheme: "playfair"
+            ),
+            Vehicle(
+                id: "2",
+                name: "Toyota RAV4",
+                brand: "Toyota",
+                year: 2022,
+                color: "Blanco Perla",
+                plate: "XYZ-5678",
+                description: "Confiabilidad y versatilidad para cada aventura que la vida te presente.",
+                typographyTheme: "cossette"
+            ),
+            Vehicle(
+                id: "3",
+                name: "Honda CR-V",
+                brand: "Honda",
+                year: 2021,
+                color: "Azul Marino",
+                plate: "DEF-9012",
+                description: "Espacioso, eficiente y pensado para toda la familia.",
+                typographyTheme: nil
+            ),
+        ]
+    }
+}
