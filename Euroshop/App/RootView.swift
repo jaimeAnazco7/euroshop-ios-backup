@@ -1,8 +1,8 @@
 import SwiftUI
 import DesignSystem
-import UIKit
 
 struct RootView: View {
+    @Environment(\.theme) private var theme
     @State private var viewModel = DependencyContainer.shared.makeRootViewModel()
     @State private var router = AppRouter()
     @State private var authRouter = AppRouter()
@@ -13,7 +13,7 @@ struct RootView: View {
             case .loading:
                 NavigationStack {
                     ZStack {
-                        Color(UIColor.systemBackground)
+                        theme.colors.background
                             .ignoresSafeArea()
                         LoadingSplashView {
                             viewModel.handleSplashFinished()
@@ -23,7 +23,7 @@ struct RootView: View {
             case .onboarding:
                 NavigationStack {
                     ZStack {
-                        Color(UIColor.systemBackground)
+                        theme.colors.background
                             .ignoresSafeArea()
                         OnboardingView {
                             viewModel.handleOnboardingFinished()

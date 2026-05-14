@@ -1,4 +1,5 @@
 import SwiftUI
+import DesignSystem
 
 struct LoadingSplashView: View {
     private let onFinished: () -> Void
@@ -6,6 +7,12 @@ struct LoadingSplashView: View {
 
     init(onFinished: @escaping () -> Void) {
         self.onFinished = onFinished
+    }
+
+    private enum Metrics {
+        static let logoWidth: CGFloat = 197
+        static let logoHeight: CGFloat = 107
+        static let transitionDelaySeconds: Double = 1.5
     }
 
     var body: some View {
@@ -16,29 +23,19 @@ struct LoadingSplashView: View {
             Image("euroshop_logo")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 197, height: 107)
+                .frame(width: Metrics.logoWidth, height: Metrics.logoHeight)
         }
         .onAppear {
             guard !didScheduleTransition else { return }
             didScheduleTransition = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Metrics.transitionDelaySeconds) {
                 onFinished()
             }
         }
     }
 }
 
-private extension Color {
-    init(hex: String) {
-        let sanitizedHex = hex.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "#", with: "")
-        let value = UInt64(sanitizedHex, radix: 16) ?? 0
-        let red = Double((value >> 16) & 0xFF) / 255.0
-        let green = Double((value >> 8) & 0xFF) / 255.0
-        let blue = Double(value & 0xFF) / 255.0
-        self.init(.sRGB, red: red, green: green, blue: blue, opacity: 1)
-    }
-}
-
 #Preview {
     LoadingSplashView {}
+        .applyTheme(.euroshop)
 }

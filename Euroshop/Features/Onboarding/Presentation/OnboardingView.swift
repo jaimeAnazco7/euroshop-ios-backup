@@ -1,69 +1,100 @@
 import SwiftUI
+import DesignSystem
 
 struct OnboardingView: View {
+    @Environment(\.theme) private var theme
     private let onContinue: () -> Void
 
     init(onContinue: @escaping () -> Void) {
         self.onContinue = onContinue
     }
 
+    private enum Metrics {
+        static let titleBlockSpacing: CGFloat = 8
+        static let headlineWidth: CGFloat = 318
+        static let headlineHeight: CGFloat = 96
+        static let subheadlineHeight: CGFloat = 54
+        static let copyLeadingInset: CGFloat = 27
+        static let copyTopInset: CGFloat = 110
+        static let bottomSectionSpacing: CGFloat = 20
+        static let primaryButtonWidth: CGFloat = 131
+        static let primaryButtonHeight: CGFloat = 56
+        static let buttonRowHorizontalInset: CGFloat = 20
+        static let chevronFontSize: CGFloat = 16
+        static let chevronFrameWidth: CGFloat = 23
+        static let chevronFrameHeight: CGFloat = 28
+        static let chevronRowWidth: CGFloat = 92
+        static let actionBarWidth: CGFloat = 359
+        static let actionBarHeight: CGFloat = 70
+        static let actionBarCornerRadius: CGFloat = 32
+        static let actionBarLeadingOutset: CGFloat = 15
+        static let bottomInset: CGFloat = 44
+        static let titleLineSpacing: CGFloat = 0
+        static let buttonLineSpacing: CGFloat = 9
+        static let subheadlineTracking: CGFloat = -0.4
+        static let buttonTracking: CGFloat = -0.18
+        static let gradientTopOpacity: Double = 0.10
+        static let gradientMidOpacity: Double = 0.35
+        static let gradientBottomOpacity: Double = 0.70
+    }
+
     var body: some View {
         ZStack {
             onboardingBackground
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Metrics.titleBlockSpacing) {
                 Text("Servicios a tu alcance")
-                    .font(.system(size: 48, weight: .bold))
-                    .lineSpacing(0)
+                    .font(theme.typography.title1)
+                    .lineSpacing(Metrics.titleLineSpacing)
                     .foregroundStyle(.white)
-                    .frame(width: 318, height: 96, alignment: .topLeading)
+                    .frame(width: Metrics.headlineWidth, height: Metrics.headlineHeight, alignment: .topLeading)
 
                 Text("Encuentra talleres cercanos según lo que necesites.")
-                    .font(.system(size: 20, weight: .regular))
-                    .tracking(-0.4)
+                    .font(theme.typography.bodyLarge)
+                    .tracking(Metrics.subheadlineTracking)
                     .foregroundStyle(.white)
-                    .frame(width: 318, height: 54, alignment: .topLeading)
+                    .frame(width: Metrics.headlineWidth, height: Metrics.subheadlineHeight, alignment: .topLeading)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(.leading, 27)
-            .padding(.top, 110)
+            .padding(.leading, Metrics.copyLeadingInset)
+            .padding(.top, Metrics.copyTopInset)
 
-            VStack(spacing: 20) {
+            VStack(spacing: Metrics.bottomSectionSpacing) {
                 Spacer()
                 HStack(spacing: 0) {
                     Button(action: onContinue) {
                         Text("Entendido")
-                            .font(.system(size: 18, weight: .semibold))
-                            .lineSpacing(9)
-                            .tracking(-0.18)
+                            .font(theme.typography.button)
+                            .lineSpacing(Metrics.buttonLineSpacing)
+                            .tracking(Metrics.buttonTracking)
                             .foregroundStyle(.white)
-                            .frame(width: 131, height: 56)
-                            .background(Color(hex: "191C21"))
+                            .frame(width: Metrics.primaryButtonWidth, height: Metrics.primaryButtonHeight)
+                            .background(theme.colors.button.dark)
                             .clipShape(Capsule())
                     }
                     .buttonStyle(.plain)
-                    .padding(.leading, 20)
+                    .padding(.leading, Metrics.buttonRowHorizontalInset)
 
                     Spacer(minLength: 0)
 
                     HStack(spacing: 0) {
                         ForEach(Array([0.23, 0.45, 0.80, 1.0].enumerated()), id: \.offset) { _, opacity in
                             Image(systemName: "chevron.right")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(Color(hex: "D9D9D9"))
+                                .font(.system(size: Metrics.chevronFontSize, weight: .semibold))
+                                .foregroundStyle(theme.colors.grey.light)
                                 .opacity(opacity)
-                                .frame(width: 23, height: 28)
+                                .frame(width: Metrics.chevronFrameWidth, height: Metrics.chevronFrameHeight)
                         }
                     }
-                    .frame(width: 92, height: 28, alignment: .leading)
-                    .padding(.trailing, 20)
+                    .frame(width: Metrics.chevronRowWidth, height: Metrics.chevronFrameHeight, alignment: .leading)
+                    .padding(.trailing, Metrics.buttonRowHorizontalInset)
                 }
-                .frame(width: 359, height: 70)
-                .background(.white)
-                .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-                .padding(.leading, 15)
+                .frame(width: Metrics.actionBarWidth, height: Metrics.actionBarHeight)
+                .background(theme.colors.surface)
+                .clipShape(RoundedRectangle(cornerRadius: Metrics.actionBarCornerRadius, style: .continuous))
+                .padding(.leading, Metrics.actionBarLeadingOutset)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.bottom, 44)
+                .padding(.bottom, Metrics.bottomInset)
             }
         }
     }
@@ -80,9 +111,9 @@ struct OnboardingView: View {
 
                 LinearGradient(
                     colors: [
-                        .black.opacity(0.10),
-                        .black.opacity(0.35),
-                        .black.opacity(0.70),
+                        .black.opacity(Metrics.gradientTopOpacity),
+                        .black.opacity(Metrics.gradientMidOpacity),
+                        .black.opacity(Metrics.gradientBottomOpacity),
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -93,17 +124,7 @@ struct OnboardingView: View {
     }
 }
 
-private extension Color {
-    init(hex: String) {
-        let sanitizedHex = hex.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "#", with: "")
-        let value = UInt64(sanitizedHex, radix: 16) ?? 0
-        let red = Double((value >> 16) & 0xFF) / 255.0
-        let green = Double((value >> 8) & 0xFF) / 255.0
-        let blue = Double(value & 0xFF) / 255.0
-        self.init(.sRGB, red: red, green: green, blue: blue, opacity: 1)
-    }
-}
-
 #Preview {
     OnboardingView {}
+        .applyTheme(.euroshop)
 }
