@@ -94,6 +94,8 @@ struct RootView: View {
             Text("Profile")
         case .settings:
             Text("Settings")
+        case .workshopsNearby:
+            WorkshopsNearbyView(viewModel: DependencyContainer.shared.makeWorkshopsNearbyViewModel())
         default:
             EmptyView()
         }
