@@ -75,8 +75,9 @@ struct HomeStartView: View {
                 .frame(minHeight: Metrics.heroMinHeight)
                 .overlay {
                     Group {
-                        if UIImage(named: HomeStartAsset.heroVehicle) != nil {
-                            Image(HomeStartAsset.heroVehicle)
+                        let heroAsset = viewModel.heroAssetName(for: viewModel.selectedVehicle)
+                        if UIImage(named: heroAsset) != nil {
+                            Image(heroAsset)
                                 .resizable()
                                 .scaledToFit()
                                 .padding(.horizontal, activeTheme.spacing.sm)

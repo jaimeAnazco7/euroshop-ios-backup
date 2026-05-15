@@ -79,7 +79,7 @@ struct VehiclePickerSheet: View {
 
     private var confirmButton: some View {
         Button {
-            viewModel.confirmSelection()
+            Task { await viewModel.confirmSelection() }
         } label: {
             Text("Confirmar cambio")
                 .font(theme.typography.button)

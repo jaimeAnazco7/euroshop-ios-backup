@@ -11,7 +11,9 @@ final class VehicleMockDataSource: Sendable {
                 plate: "ABC-1234",
                 description: "Diseño sofisticado, tecnología innovadora y una experiencia de conducción",
                 typographyTheme: "playfair",
-                thumbnailAssetName: "VehiclePickerThumbMazdaCX5"
+                thumbnailAssetName: "VehiclePickerThumbMazdaCX5",
+                heroAssetName: "HomeStartHeroVehicle",
+                odometerKm: 210
             ),
             Vehicle(
                 id: "2",
@@ -22,7 +24,9 @@ final class VehicleMockDataSource: Sendable {
                 plate: "XYZ-5678",
                 description: "Confiabilidad y versatilidad para cada aventura que la vida te presente.",
                 typographyTheme: "cossette",
-                thumbnailAssetName: "VehiclePickerThumbAudiQ6"
+                thumbnailAssetName: "VehiclePickerThumbAudiQ6",
+                heroAssetName: "HomeHeroAudiQ6",
+                odometerKm: 1233
             ),
             Vehicle(
                 id: "3",
@@ -33,7 +37,9 @@ final class VehicleMockDataSource: Sendable {
                 plate: "DEF-9012",
                 description: "Espacioso, eficiente y pensado para toda la familia.",
                 typographyTheme: nil,
-                thumbnailAssetName: "VehiclePickerThumbHondaCRV"
+                thumbnailAssetName: "VehiclePickerThumbHondaCRV",
+                heroAssetName: "HomeHeroHondaCRV",
+                odometerKm: 873
             ),
         ]
     }

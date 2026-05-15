@@ -33,7 +33,15 @@ struct HomeView: View {
             }
             .opacity(viewModel.isLoaded ? 1 : 0)
             .animation(.easeOut(duration: 0.2), value: viewModel.isLoaded)
+
+            if viewModel.isChangingVehicle {
+                VehicleChangeLoadingOverlay()
+                    .applyTheme(activeTheme)
+                    .transition(.opacity)
+                    .zIndex(10)
+            }
         }
+        .animation(.easeInOut(duration: 0.25), value: viewModel.isChangingVehicle)
         .animation(.easeInOut(duration: 0.35), value: viewModel.selectedVehicle?.id)
         .animation(.easeInOut(duration: 0.28), value: viewModel.homePhase)
         .sheet(isPresented: $viewModel.showingPicker) {

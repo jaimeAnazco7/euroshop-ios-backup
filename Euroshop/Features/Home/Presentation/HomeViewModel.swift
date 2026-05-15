@@ -29,6 +29,8 @@ final class HomeViewModel {
     private(set) var homePhase: HomeFlowPhase = .startHero
     var showingPicker = false
     var pendingSelection: Vehicle?
+    /// Shown over home while mock vehicle switch completes (Figma loading state).
+    private(set) var isChangingVehicle = false
     /// Local filter string for the vehicle picker list (mock data).
     var vehiclePickerSearchQuery: String = ""
     /// Until profile/session exists; replace with user entity.
@@ -53,10 +55,16 @@ final class HomeViewModel {
         isLoaded = true
     }
 
-    func confirmSelection() {
+    func confirmSelection() async {
         guard let pending = pendingSelection else { return }
-        selectedVehicle = pending
         showingPicker = false
+
+        if pending.id == selectedVehicle?.id { return }
+
+        isChangingVehicle = true
+        try? await Task.sleep(for: .milliseconds(1_200))
+        selectedVehicle = pending
+        isChangingVehicle = false
     }
 
     /// Clears picker search when the sheet is presented.
@@ -91,10 +99,15 @@ final class HomeViewModel {
         selectedMainTabIndex = 0
     }
 
-    /// Mock odometer until garage/API exposes it.
+    /// Odometer label for dashboard / hero (mock until garage/API exposes it).
     func odometerLabel(for vehicle: Vehicle?) -> String {
-        guard vehicle != nil else { return "—" }
-        return "210 km"
+        guard let vehicle else { return "—" }
+        return "\(vehicle.odometerKm) km"
+    }
+
+    /// Asset catalog name for the large vehicle image on start / dashboard.
+    func heroAssetName(for vehicle: Vehicle?) -> String {
+        vehicle?.heroAssetName ?? "HomeStartHeroVehicle"
     }
 }
 

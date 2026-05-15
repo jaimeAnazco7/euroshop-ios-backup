@@ -6,6 +6,7 @@ import DesignSystem
 struct HomeInicioView: View {
     @Bindable var viewModel: HomeViewModel
     @Environment(\.theme) private var theme
+    @Environment(AppRouter.self) private var router
 
     private enum Metrics {
         static let hPad: CGFloat = 24
@@ -170,8 +171,9 @@ struct HomeInicioView: View {
 
     @ViewBuilder
     private var dashboardHeroImageContent: some View {
-        if UIImage(named: HomeStartAsset.heroVehicle) != nil {
-            Image(HomeStartAsset.heroVehicle)
+        let heroAsset = viewModel.heroAssetName(for: viewModel.selectedVehicle)
+        if UIImage(named: heroAsset) != nil {
+            Image(heroAsset)
                 .resizable()
                 .scaledToFit()
                 .padding(.horizontal, activeTheme.spacing.sm)
@@ -260,7 +262,7 @@ struct HomeInicioView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
                 Button {
-                    // TODO: HU-010 map / list navigation
+                    openWorkshopsNearby()
                 } label: {
                     Image(HomeInicioAsset.iconWorkshopArrow)
                         .resizable()
@@ -276,13 +278,18 @@ struct HomeInicioView: View {
                 .accessibilityLabel("Ver talleres en mapa")
             }
 
-            ZStack {
-                RoundedRectangle(cornerRadius: activeTheme.radius.md, style: .continuous)
-                    .fill(activeTheme.colors.grey.lighter)
-                mapPlaceholderContent
+            Button {
+                openWorkshopsNearby()
+            } label: {
+                ZStack {
+                    RoundedRectangle(cornerRadius: activeTheme.radius.md, style: .continuous)
+                        .fill(activeTheme.colors.grey.lighter)
+                    mapPlaceholderContent
+                }
+                .frame(height: 160)
+                .clipShape(RoundedRectangle(cornerRadius: activeTheme.radius.md, style: .continuous))
             }
-            .frame(height: 160)
-            .clipShape(RoundedRectangle(cornerRadius: activeTheme.radius.md, style: .continuous))
+            .buttonStyle(.plain)
         }
         .padding(activeTheme.spacing.lg)
         .background(activeTheme.colors.surface)
@@ -401,5 +408,9 @@ struct HomeInicioView: View {
 
     private var sideMenuItems: [String] {
         ["Mi perfil", "Garaje", "Citas (Historial)", "Promociones y beneficios", "Descuentos", "Ayuda"]
+    }
+
+    private func openWorkshopsNearby() {
+        router.push(.workshopsNearby)
     }
 }
