@@ -4,8 +4,15 @@ import UIComponents
 @MainActor
 final class DependencyContainer: Sendable {
     static let shared = DependencyContainer()
+    let sessionManager: SessionManager
 
-    private init() {}
+    private init() {
+        sessionManager = SessionManager()
+    }
+
+    func makeRootViewModel() -> RootViewModel {
+        RootViewModel(sessionManager: sessionManager)
+    }
 
     func makeMapExploreViewModel() -> MapExploreViewModel {
         MapExploreViewModel()
