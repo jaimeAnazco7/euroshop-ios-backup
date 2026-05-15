@@ -12,4 +12,5 @@ enum AppRoute: Hashable {
     case forgotPassword
     case forgotPasswordConfirmation(email: String)
     case resetPassword(token: String)
+    case workshopsNearby
 }

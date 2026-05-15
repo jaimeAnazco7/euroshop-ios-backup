@@ -12,4 +12,8 @@ final class DependencyContainer: Sendable {
     func makeRootViewModel() -> RootViewModel {
         RootViewModel(sessionManager: sessionManager)
     }
+
+    func makeWorkshopsNearbyViewModel() -> WorkshopsNearbyViewModel {
+        WorkshopsNearbyViewModel.make()
+    }
 }
