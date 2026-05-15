@@ -7,7 +7,7 @@ final class VehicleMockDataSource: Sendable {
                 name: "Mazda CX-5",
                 brand: "Mazda",
                 year: 2023,
-                color: "Gris Metálico",
+                color: "Blanco",
                 plate: "ABC-1234",
                 description: "Diseño sofisticado, tecnología innovadora y una experiencia de conducción",
                 typographyTheme: "playfair",
@@ -15,14 +15,14 @@ final class VehicleMockDataSource: Sendable {
             ),
             Vehicle(
                 id: "2",
-                name: "Toyota RAV4",
-                brand: "Toyota",
+                name: "Audi Q6 Sportback e-tron",
+                brand: "Audi",
                 year: 2022,
-                color: "Blanco Perla",
+                color: "Negro",
                 plate: "XYZ-5678",
                 description: "Confiabilidad y versatilidad para cada aventura que la vida te presente.",
                 typographyTheme: "cossette",
-                thumbnailAssetName: "VehiclePickerThumbToyotaRAV4"
+                thumbnailAssetName: "VehiclePickerThumbAudiQ6"
             ),
             Vehicle(
                 id: "3",

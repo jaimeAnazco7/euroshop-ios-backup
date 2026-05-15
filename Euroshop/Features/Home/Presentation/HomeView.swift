@@ -39,7 +39,7 @@ struct HomeView: View {
         .sheet(isPresented: $viewModel.showingPicker) {
             VehiclePickerSheet(viewModel: viewModel)
                 .applyTheme(.euroshop)
-                .presentationDetents([.medium])
+                .presentationDetents([.fraction(0.58)])
                 .presentationDragIndicator(.visible)
         }
         .task { await viewModel.loadVehicles() }
