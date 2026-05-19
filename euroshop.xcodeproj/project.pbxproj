@@ -59,7 +59,7 @@
 		BA000200000000000000000B /* MapExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000000B /* MapExploreView.swift */; };
 		BA000200000000000000000C /* MapExploreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000000C /* MapExploreViewModel.swift */; };
 		BA0002000000000000000009 /* HomeStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000009 /* HomeStartView.swift */; };
-		BA0002000000000000000010 /* HomeInicioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000010 /* HomeInicioView.swift */; };
+		BA0002000000000000000010 /* HomeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000010 /* HomeDashboardView.swift */; };
 		BA0002000000000000000011 /* VehicleChangeLoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */; };
 		WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000001 /* WorkshopServiceCategory.swift */; };
 		WC0002000000000000000002 /* Workshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000002 /* Workshop.swift */; };
@@ -125,7 +125,7 @@
 		BA000100000000000000000B /* MapExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreView.swift; sourceTree = "<group>"; };
 		BA000100000000000000000C /* MapExploreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreViewModel.swift; sourceTree = "<group>"; };
 		BA0001000000000000000009 /* HomeStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStartView.swift; sourceTree = "<group>"; };
-		BA0001000000000000000010 /* HomeInicioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeInicioView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000010 /* HomeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboardView.swift; sourceTree = "<group>"; };
 		BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleChangeLoadingOverlay.swift; sourceTree = "<group>"; };
 		WC0001000000000000000001 /* WorkshopServiceCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopServiceCategory.swift; sourceTree = "<group>"; };
 		WC0001000000000000000002 /* Workshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workshop.swift; sourceTree = "<group>"; };
@@ -440,7 +440,7 @@
 			children = (
 				BA0003000000000000000011 /* Components */,
 				BA0003000000000000000014 /* HomeStart */,
-				BA0003000000000000000015 /* HomeInicio */,
+				BA0003000000000000000015 /* HomeDashboard */,
 				BA0001000000000000000006 /* HomeView.swift */,
 				BA0001000000000000000007 /* HomeViewModel.swift */,
 			);
@@ -481,12 +481,12 @@
 			path = HomeStart;
 			sourceTree = "<group>";
 		};
-		BA0003000000000000000015 /* HomeInicio */ = {
+		BA0003000000000000000015 /* HomeDashboard */ = {
 			isa = PBXGroup;
 			children = (
-				BA0001000000000000000010 /* HomeInicioView.swift */,
+				BA0001000000000000000010 /* HomeDashboardView.swift */,
 			);
-			path = HomeInicio;
+			path = HomeDashboard;
 			sourceTree = "<group>";
 		};
 		WC0003000000000000000001 /* Workshops */ = {
@@ -765,7 +765,7 @@
 				BA000200000000000000000B /* MapExploreView.swift in Sources */,
 				BA000200000000000000000C /* MapExploreViewModel.swift in Sources */,
 				BA0002000000000000000009 /* HomeStartView.swift in Sources */,
-				BA0002000000000000000010 /* HomeInicioView.swift in Sources */,
+				BA0002000000000000000010 /* HomeDashboardView.swift in Sources */,
 				BA0002000000000000000011 /* VehicleChangeLoadingOverlay.swift in Sources */,
 				WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */,
 				WC0002000000000000000002 /* Workshop.swift in Sources */,

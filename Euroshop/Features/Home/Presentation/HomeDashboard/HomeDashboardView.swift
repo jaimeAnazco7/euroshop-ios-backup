@@ -3,7 +3,7 @@ import UIKit
 import DesignSystem
 
 /// Home dashboard: header, vehicle block, service shortcuts, workshops card, pill tab bar, side drawer.
-struct HomeInicioView: View {
+struct HomeDashboardView: View {
     @Bindable var viewModel: HomeViewModel
     @Environment(\.theme) private var theme
     @Environment(AppRouter.self) private var router
@@ -17,21 +17,21 @@ struct HomeInicioView: View {
     }
 
     /// Asset catalog names for icons exported from the Home dashboard design (SVG imagesets).
-    private enum HomeInicioAsset {
-        static let iconMenu = "HomeInicioIconMenu"
-        static let iconNotification = "HomeInicioIconNotification"
-        static let iconExchange = "HomeInicioIconExchange"
-        static let iconGPS = "HomeInicioIconGPS"
-        static let iconPlanchado = "HomeInicioIconPlanchado"
-        static let iconEurosis = "HomeInicioIconEurosis"
-        static let iconMantener = "HomeInicioIconMantener"
-        static let iconWorkshopArrow = "HomeInicioIconWorkshopArrow"
-        static let tabHome = "HomeInicioTabHome"
-        static let tabCalendar = "HomeInicioTabCalendar"
-        static let tabStore = "HomeInicioTabStore"
-        static let tabHelp = "HomeInicioTabHelp"
+    private enum HomeDashboardAsset {
+        static let iconMenu = "HomeDashboardIconMenu"
+        static let iconNotification = "HomeDashboardIconNotification"
+        static let iconExchange = "HomeDashboardIconExchange"
+        static let iconGPS = "HomeDashboardIconGPS"
+        static let iconPlanchado = "HomeDashboardIconPlanchado"
+        static let iconEurosis = "HomeDashboardIconEurosis"
+        static let iconMantener = "HomeDashboardIconMantener"
+        static let iconWorkshopArrow = "HomeDashboardIconWorkshopArrow"
+        static let tabHome = "HomeDashboardTabHome"
+        static let tabCalendar = "HomeDashboardTabCalendar"
+        static let tabStore = "HomeDashboardTabStore"
+        static let tabHelp = "HomeDashboardTabHelp"
         /// Square PNG export from design (header top-right); optional until file is added to the catalog.
-        static let headerAvatar = "HomeInicioHeaderAvatar"
+        static let headerAvatar = "HomeDashboardHeaderAvatar"
     }
 
     private var activeTheme: Theme {
@@ -76,7 +76,7 @@ struct HomeInicioView: View {
             Button {
                 viewModel.showingSideMenu = true
             } label: {
-                Image(HomeInicioAsset.iconMenu)
+                Image(HomeDashboardAsset.iconMenu)
                     .resizable()
                     .renderingMode(.template)
                     .scaledToFit()
@@ -98,7 +98,7 @@ struct HomeInicioView: View {
             Spacer(minLength: 8)
 
             ZStack(alignment: .topTrailing) {
-                Image(HomeInicioAsset.iconNotification)
+                Image(HomeDashboardAsset.iconNotification)
                     .resizable()
                     .renderingMode(.template)
                     .scaledToFit()
@@ -117,8 +117,8 @@ struct HomeInicioView: View {
 
     @ViewBuilder
     private var headerAvatarView: some View {
-        if UIImage(named: HomeInicioAsset.headerAvatar) != nil {
-            Image(HomeInicioAsset.headerAvatar)
+        if UIImage(named: HomeDashboardAsset.headerAvatar) != nil {
+            Image(HomeDashboardAsset.headerAvatar)
                 .resizable()
                 .scaledToFill()
                 .frame(width: 40, height: 40)
@@ -141,7 +141,7 @@ struct HomeInicioView: View {
                         .foregroundStyle(activeTheme.colors.textPrimary)
 
                     HStack(spacing: 6) {
-                        Image(HomeInicioAsset.iconGPS)
+                        Image(HomeDashboardAsset.iconGPS)
                             .resizable()
                             .renderingMode(.template)
                             .scaledToFit()
@@ -191,7 +191,7 @@ struct HomeInicioView: View {
             viewModel.showingPicker = true
         } label: {
             HStack(spacing: 6) {
-                Image(HomeInicioAsset.iconExchange)
+                Image(HomeDashboardAsset.iconExchange)
                     .resizable()
                     .renderingMode(.template)
                     .scaledToFit()
@@ -211,7 +211,7 @@ struct HomeInicioView: View {
 
     private var serviceShortcutsRow: some View {
         let titles = ["Planchado", "Eurosis", "Mantener"]
-        let assets = [HomeInicioAsset.iconPlanchado, HomeInicioAsset.iconEurosis, HomeInicioAsset.iconMantener]
+        let assets = [HomeDashboardAsset.iconPlanchado, HomeDashboardAsset.iconEurosis, HomeDashboardAsset.iconMantener]
         return HStack(spacing: activeTheme.spacing.sm) {
             ForEach(0 ..< 3, id: \.self) { index in
                 serviceShortcutButton(
@@ -264,7 +264,7 @@ struct HomeInicioView: View {
                 Button {
                     openWorkshopsNearby()
                 } label: {
-                    Image(HomeInicioAsset.iconWorkshopArrow)
+                    Image(HomeDashboardAsset.iconWorkshopArrow)
                         .resizable()
                         .renderingMode(.template)
                         .scaledToFit()
@@ -319,10 +319,10 @@ struct HomeInicioView: View {
 
     private var dashboardBottomTabBar: some View {
         HStack(spacing: 0) {
-            tabPillItem(index: 0, asset: HomeInicioAsset.tabHome)
-            tabPillItem(index: 1, asset: HomeInicioAsset.tabCalendar)
-            tabPillItem(index: 2, asset: HomeInicioAsset.tabStore)
-            tabPillItem(index: 3, asset: HomeInicioAsset.tabHelp)
+            tabPillItem(index: 0, asset: HomeDashboardAsset.tabHome)
+            tabPillItem(index: 1, asset: HomeDashboardAsset.tabCalendar)
+            tabPillItem(index: 2, asset: HomeDashboardAsset.tabStore)
+            tabPillItem(index: 3, asset: HomeDashboardAsset.tabHelp)
         }
         .padding(.vertical, 10)
         .padding(.horizontal, 8)
