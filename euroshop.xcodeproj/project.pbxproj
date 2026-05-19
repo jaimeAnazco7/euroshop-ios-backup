@@ -58,6 +58,15 @@
 		BA0002000000000000000008 /* VehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000008 /* VehiclePickerSheet.swift */; };
 		BA0002000000000000000009 /* HomeStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000009 /* HomeStartView.swift */; };
 		BA0002000000000000000010 /* HomeInicioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000010 /* HomeInicioView.swift */; };
+		BA0002000000000000000011 /* VehicleChangeLoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */; };
+		WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000001 /* WorkshopServiceCategory.swift */; };
+		WC0002000000000000000002 /* Workshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000002 /* Workshop.swift */; };
+		WC0002000000000000000003 /* WorkshopRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000003 /* WorkshopRepository.swift */; };
+		WC0002000000000000000004 /* GetNearbyWorkshopsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000004 /* GetNearbyWorkshopsUseCase.swift */; };
+		WC0002000000000000000005 /* WorkshopMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000005 /* WorkshopMockDataSource.swift */; };
+		WC0002000000000000000006 /* WorkshopRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000006 /* WorkshopRepositoryImpl.swift */; };
+		WC0002000000000000000007 /* WorkshopsNearbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000007 /* WorkshopsNearbyView.swift */; };
+		WC0002000000000000000008 /* WorkshopsNearbyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000008 /* WorkshopsNearbyViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -113,6 +122,15 @@
 		BA0001000000000000000008 /* VehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclePickerSheet.swift; sourceTree = "<group>"; };
 		BA0001000000000000000009 /* HomeStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStartView.swift; sourceTree = "<group>"; };
 		BA0001000000000000000010 /* HomeInicioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeInicioView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleChangeLoadingOverlay.swift; sourceTree = "<group>"; };
+		WC0001000000000000000001 /* WorkshopServiceCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopServiceCategory.swift; sourceTree = "<group>"; };
+		WC0001000000000000000002 /* Workshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workshop.swift; sourceTree = "<group>"; };
+		WC0001000000000000000003 /* WorkshopRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopRepository.swift; sourceTree = "<group>"; };
+		WC0001000000000000000004 /* GetNearbyWorkshopsUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNearbyWorkshopsUseCase.swift; sourceTree = "<group>"; };
+		WC0001000000000000000005 /* WorkshopMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopMockDataSource.swift; sourceTree = "<group>"; };
+		WC0001000000000000000006 /* WorkshopRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopRepositoryImpl.swift; sourceTree = "<group>"; };
+		WC0001000000000000000007 /* WorkshopsNearbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopsNearbyView.swift; sourceTree = "<group>"; };
+		WC0001000000000000000008 /* WorkshopsNearbyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopsNearbyViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -331,6 +349,7 @@
 				22EA6C2C2FAA6C0400B810F0 /* Authentication */,
 				BA0003000000000000000001 /* Garage */,
 				BA0003000000000000000009 /* Home */,
+				WC0003000000000000000001 /* Workshops */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -427,6 +446,7 @@
 			isa = PBXGroup;
 			children = (
 				BA0001000000000000000008 /* VehiclePickerSheet.swift */,
+				BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -445,6 +465,85 @@
 				BA0001000000000000000010 /* HomeInicioView.swift */,
 			);
 			path = HomeInicio;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000001 /* Workshops */ = {
+			isa = PBXGroup;
+			children = (
+				WC0003000000000000000002 /* Data */,
+				WC0003000000000000000005 /* Domain */,
+				WC0003000000000000000009 /* Presentation */,
+			);
+			path = Workshops;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000002 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				WC0003000000000000000003 /* DataSources */,
+				WC0003000000000000000004 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000003 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				WC0001000000000000000005 /* WorkshopMockDataSource.swift */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000004 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				WC0001000000000000000006 /* WorkshopRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000005 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				WC0003000000000000000006 /* Entities */,
+				WC0003000000000000000007 /* Repositories */,
+				WC0003000000000000000008 /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000006 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				WC0001000000000000000001 /* WorkshopServiceCategory.swift */,
+				WC0001000000000000000002 /* Workshop.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000007 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				WC0001000000000000000003 /* WorkshopRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000008 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				WC0001000000000000000004 /* GetNearbyWorkshopsUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000009 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				WC0001000000000000000007 /* WorkshopsNearbyView.swift */,
+				WC0001000000000000000008 /* WorkshopsNearbyViewModel.swift */,
+			);
+			path = Presentation;
 			sourceTree = "<group>";
 		};
 		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
@@ -643,6 +742,15 @@
 				BA0002000000000000000008 /* VehiclePickerSheet.swift in Sources */,
 				BA0002000000000000000009 /* HomeStartView.swift in Sources */,
 				BA0002000000000000000010 /* HomeInicioView.swift in Sources */,
+				BA0002000000000000000011 /* VehicleChangeLoadingOverlay.swift in Sources */,
+				WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */,
+				WC0002000000000000000002 /* Workshop.swift in Sources */,
+				WC0002000000000000000003 /* WorkshopRepository.swift in Sources */,
+				WC0002000000000000000004 /* GetNearbyWorkshopsUseCase.swift in Sources */,
+				WC0002000000000000000005 /* WorkshopMockDataSource.swift in Sources */,
+				WC0002000000000000000006 /* WorkshopRepositoryImpl.swift in Sources */,
+				WC0002000000000000000007 /* WorkshopsNearbyView.swift in Sources */,
+				WC0002000000000000000008 /* WorkshopsNearbyViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
