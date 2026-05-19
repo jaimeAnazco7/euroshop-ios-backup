@@ -1,5 +1,7 @@
 import Foundation
+import SwiftUI
 import UIKit
+import DesignSystem
 
 public struct MapMarkerStyle: Equatable {
     public let iconSystemName: String
@@ -14,22 +16,6 @@ public struct MapMarkerStyle: Equatable {
     }
 
     var tintColor: UIColor {
-        UIColor(hex: tintColorHex) ?? .systemBlue
-    }
-}
-
-private extension UIColor {
-    convenience init?(hex: String) {
-        let cleaned = hex.replacingOccurrences(of: "#", with: "")
-        guard cleaned.count == 6, let value = Int(cleaned, radix: 16) else {
-            return nil
-        }
-
-        self.init(
-            red: CGFloat((value >> 16) & 0xFF) / 255.0,
-            green: CGFloat((value >> 8) & 0xFF) / 255.0,
-            blue: CGFloat(value & 0xFF) / 255.0,
-            alpha: 1.0
-        )
+        UIColor(Color(hex: tintColorHex))
     }
 }

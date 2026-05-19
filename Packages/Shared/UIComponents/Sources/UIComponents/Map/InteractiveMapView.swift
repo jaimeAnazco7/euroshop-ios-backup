@@ -1,6 +1,11 @@
 import SwiftUI
 
 public struct InteractiveMapView: View {
+    /// User-visible copy (product language is Spanish per L-05).
+    private enum Copy {
+        static let loadingMap = "Cargando mapa…"
+    }
+
     private let markers: [MapMarker]
     private let initialRegion: MapRegionConfig
     private let style: MapMarkerStyle
@@ -48,8 +53,9 @@ public struct InteractiveMapView: View {
         Group {
             switch viewState {
             case .loading:
-                ProgressView("Loading map…")
+                ProgressView(Copy.loadingMap)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .accessibilityLabel(Copy.loadingMap)
             case let .empty(message):
                 VStack(spacing: 8) {
                     Image(systemName: "map")
