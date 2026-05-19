@@ -17,4 +17,8 @@ final class DependencyContainer: Sendable {
     func makeMapExploreViewModel() -> MapExploreViewModel {
         MapExploreViewModel()
     }
+
+    func makeWorkshopsNearbyViewModel() -> WorkshopsNearbyViewModel {
+        WorkshopsNearbyViewModel.make()
+    }
 }

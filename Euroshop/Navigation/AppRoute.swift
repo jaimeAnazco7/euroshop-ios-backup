@@ -14,4 +14,5 @@ enum AppRoute: Hashable {
     case resetPassword(token: String)
     /// Pushed map exploration (UIComponents map host).
     case mapExplore
+    case workshopsNearby
 }
