@@ -37,16 +37,17 @@ struct WorkshopsNearbyView: View {
         static let scheduleButtonHeight: CGFloat = 33
     }
 
+    /// Screen-specific colors from Figma "Talleres disponibles" (HEX via DesignSystem).
     private enum FigmaColor {
-        static let chipUnselectedBackground = Color(red: 248 / 255, green: 253 / 255, blue: 255 / 255)
-        static let chipUnselectedBorder = Color(red: 242 / 255, green: 244 / 255, blue: 245 / 255)
-        static let chipSelectedBorder = Color(red: 64 / 255, green: 70 / 255, blue: 73 / 255)
-        static let addressText = Color(red: 137 / 255, green: 141 / 255, blue: 158 / 255)
-        static let nearBadgeBackground = Color(red: 226 / 255, green: 241 / 255, blue: 255 / 255)
-        static let nearBadgeText = Color(red: 25 / 255, green: 28 / 255, blue: 33 / 255)
-        static let scheduleButtonBackground = Color(red: 25 / 255, green: 28 / 255, blue: 33 / 255)
-        static let dragHandle = Color(red: 221 / 255, green: 226 / 255, blue: 229 / 255)
-        static let mapFallback = Color(red: 232 / 255, green: 236 / 255, blue: 240 / 255)
+        static let chipUnselectedBackground = Color(hex: "#F8FDFF")
+        static let chipUnselectedBorder = Color(hex: "#F2F4F5")
+        static let chipSelectedBorder = Color(hex: "#404649")
+        static let addressText = Color(hex: "#898D9E")
+        static let nearBadgeBackground = Color(hex: "#E2F1FF")
+        static let nearBadgeText = Color(hex: "#191C21")
+        static let scheduleButtonBackground = Color(hex: "#191C21")
+        static let dragHandle = Color(hex: "#DDE2E5")
+        static let mapFallback = Color(hex: "#E8ECF0")
     }
 
     var body: some View {
