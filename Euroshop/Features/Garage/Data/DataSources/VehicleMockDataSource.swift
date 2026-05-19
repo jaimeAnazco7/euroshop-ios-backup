@@ -7,20 +7,26 @@ final class VehicleMockDataSource: Sendable {
                 name: "Mazda CX-5",
                 brand: "Mazda",
                 year: 2023,
-                color: "Gris Metálico",
+                color: "Blanco",
                 plate: "ABC-1234",
-                description: "Diseño sofisticado, tecnología innovadora y una experiencia de conducción única.",
-                typographyTheme: "playfair"
+                description: "Diseño sofisticado, tecnología innovadora y una experiencia de conducción",
+                typographyTheme: "playfair",
+                thumbnailAssetName: "VehiclePickerThumbMazdaCX5",
+                heroAssetName: "HomeStartHeroVehicle",
+                odometerKm: 210
             ),
             Vehicle(
                 id: "2",
-                name: "Toyota RAV4",
-                brand: "Toyota",
+                name: "Audi Q6 Sportback e-tron",
+                brand: "Audi",
                 year: 2022,
-                color: "Blanco Perla",
+                color: "Negro",
                 plate: "XYZ-5678",
                 description: "Confiabilidad y versatilidad para cada aventura que la vida te presente.",
-                typographyTheme: "cossette"
+                typographyTheme: "cossette",
+                thumbnailAssetName: "VehiclePickerThumbAudiQ6",
+                heroAssetName: "HomeHeroAudiQ6",
+                odometerKm: 1233
             ),
             Vehicle(
                 id: "3",
@@ -30,7 +36,10 @@ final class VehicleMockDataSource: Sendable {
                 color: "Azul Marino",
                 plate: "DEF-9012",
                 description: "Espacioso, eficiente y pensado para toda la familia.",
-                typographyTheme: nil
+                typographyTheme: nil,
+                thumbnailAssetName: "VehiclePickerThumbHondaCRV",
+                heroAssetName: "HomeHeroHondaCRV",
+                odometerKm: 873
             ),
         ]
     }
