@@ -82,6 +82,8 @@ struct RootView: View {
     @ViewBuilder
     private func routeDestination(for route: AppRoute) -> some View {
         switch route {
+        case .mapExplore:
+            MapExploreView(viewModel: DependencyContainer.shared.makeMapExploreViewModel())
         case .home:
             Text("Home")
         case .garage:

@@ -1,4 +1,5 @@
 import Foundation
+import UIComponents
 
 @MainActor
 final class DependencyContainer: Sendable {
@@ -11,5 +12,9 @@ final class DependencyContainer: Sendable {
 
     func makeRootViewModel() -> RootViewModel {
         RootViewModel(sessionManager: sessionManager)
+    }
+
+    func makeMapExploreViewModel() -> MapExploreViewModel {
+        MapExploreViewModel()
     }
 }
