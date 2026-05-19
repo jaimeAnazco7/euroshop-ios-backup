@@ -1,7 +1,7 @@
 import SwiftUI
 import DesignSystem
 
-/// Orchestrates home flow phases: start hero (`HomeStartView`) vs main dashboard (`HomeInicioView`).
+/// Orchestrates home flow phases: start hero (`HomeStartView`) vs main dashboard (`HomeDashboardView`).
 struct HomeView: View {
     @State private var viewModel: HomeViewModel
     @Environment(\.theme) private var theme
@@ -28,7 +28,7 @@ struct HomeView: View {
                 case .startHero:
                     HomeStartView(viewModel: viewModel)
                 case .mainContent:
-                    HomeInicioView(viewModel: viewModel)
+                    HomeDashboardView(viewModel: viewModel)
                 }
             }
             .opacity(viewModel.isLoaded ? 1 : 0)
