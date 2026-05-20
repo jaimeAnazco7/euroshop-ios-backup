@@ -87,7 +87,9 @@ struct RootView: View {
         case .home:
             Text("Home")
         case .garage:
-            Text("Garage")
+            GarageGeneralInfoView(
+                viewModel: DependencyContainer.shared.makeGarageGeneralInfoViewModel()
+            )
         case .appointments:
             Text("Appointments")
         case .profile:
