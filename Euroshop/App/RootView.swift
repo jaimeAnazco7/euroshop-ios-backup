@@ -52,7 +52,9 @@ struct RootView: View {
 
     private var mainNavigationStack: some View {
         NavigationStack(path: $router.path) {
-            HomeView(viewModel: .make())
+            HomeView(viewModel: .make()) {
+                viewModel.signOut()
+            }
                 .navigationDestination(for: AppRoute.self) { route in
                     routeDestination(for: route)
                 }
@@ -79,21 +81,35 @@ struct RootView: View {
         }
     }
 
+    private func sideMenuPlaceholder(title: String) -> some View {
+        Text(title)
+            .font(theme.typography.title2)
+            .foregroundStyle(theme.colors.textPrimary)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(theme.colors.background)
+    }
+
     @ViewBuilder
     private func routeDestination(for route: AppRoute) -> some View {
         switch route {
         case .mapExplore:
             MapExploreView(viewModel: DependencyContainer.shared.makeMapExploreViewModel())
         case .home:
-            Text("Home")
+            sideMenuPlaceholder(title: "Inicio")
         case .garage:
-            Text("Garage")
+            sideMenuPlaceholder(title: "Garage")
         case .appointments:
-            Text("Appointments")
+            sideMenuPlaceholder(title: "Citas (historial)")
         case .profile:
-            Text("Profile")
+            sideMenuPlaceholder(title: "Mi perfil")
+        case .promotions:
+            sideMenuPlaceholder(title: "Promociones y beneficios")
+        case .discounts:
+            sideMenuPlaceholder(title: "Descuentos")
+        case .help:
+            sideMenuPlaceholder(title: "Ayuda")
         case .settings:
-            Text("Settings")
+            sideMenuPlaceholder(title: "Configuración")
         case .workshopsNearby:
             WorkshopsNearbyView(viewModel: DependencyContainer.shared.makeWorkshopsNearbyViewModel())
         default:

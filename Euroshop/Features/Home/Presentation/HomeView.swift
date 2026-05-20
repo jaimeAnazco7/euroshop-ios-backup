@@ -5,9 +5,11 @@ import DesignSystem
 struct HomeView: View {
     @State private var viewModel: HomeViewModel
     @Environment(\.theme) private var theme
+    private let onSignOut: () -> Void
 
-    init(viewModel: HomeViewModel) {
+    init(viewModel: HomeViewModel, onSignOut: @escaping () -> Void = {}) {
         _viewModel = State(initialValue: viewModel)
+        self.onSignOut = onSignOut
     }
 
     private var activeTheme: Theme {
@@ -50,7 +52,10 @@ struct HomeView: View {
                 .presentationDetents([.fraction(0.58)])
                 .presentationDragIndicator(.visible)
         }
-        .task { await viewModel.loadVehicles() }
+        .task {
+            viewModel.onSignOut = onSignOut
+            await viewModel.loadVehicles()
+        }
     }
 }
 
