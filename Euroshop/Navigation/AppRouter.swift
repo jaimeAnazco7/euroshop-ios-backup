@@ -9,7 +9,15 @@ final class AppRouter {
     }
 
     func pop() {
+        guard !path.isEmpty else { return }
         path.removeLast()
+    }
+
+    func pop(count: Int) {
+        for _ in 0..<max(0, count) {
+            guard !path.isEmpty else { break }
+            path.removeLast()
+        }
     }
 
     func popToRoot() {

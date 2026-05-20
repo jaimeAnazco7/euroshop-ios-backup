@@ -69,6 +69,10 @@
 		BA0002000000000000000019 /* GarageGeneralInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000019 /* GarageGeneralInfoView.swift */; };
 		BA000200000000000000001A /* GarageGeneralInfoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000001A /* GarageGeneralInfoViewModel.swift */; };
 		BA000200000000000000001B /* GarageVehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000001B /* GarageVehiclePickerSheet.swift */; };
+		BA0002000000000000000020 /* AddVehicleUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000020 /* AddVehicleUseCase.swift */; };
+		BA0002000000000000000021 /* GarageAddVehicleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000021 /* GarageAddVehicleView.swift */; };
+		BA0002000000000000000022 /* GarageAddVehicleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000022 /* GarageAddVehicleViewModel.swift */; };
+		BA0002000000000000000023 /* GarageAddVehicleSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000023 /* GarageAddVehicleSuccessView.swift */; };
 		WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000001 /* WorkshopServiceCategory.swift */; };
 		WC0002000000000000000002 /* Workshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000002 /* Workshop.swift */; };
 		WC0002000000000000000003 /* WorkshopRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000003 /* WorkshopRepository.swift */; };
@@ -143,6 +147,10 @@
 		BA0001000000000000000019 /* GarageGeneralInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageGeneralInfoView.swift; sourceTree = "<group>"; };
 		BA000100000000000000001A /* GarageGeneralInfoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageGeneralInfoViewModel.swift; sourceTree = "<group>"; };
 		BA000100000000000000001B /* GarageVehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageVehiclePickerSheet.swift; sourceTree = "<group>"; };
+		BA0001000000000000000020 /* AddVehicleUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddVehicleUseCase.swift; sourceTree = "<group>"; };
+		BA0001000000000000000021 /* GarageAddVehicleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageAddVehicleView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000022 /* GarageAddVehicleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageAddVehicleViewModel.swift; sourceTree = "<group>"; };
+		BA0001000000000000000023 /* GarageAddVehicleSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageAddVehicleSuccessView.swift; sourceTree = "<group>"; };
 		WC0001000000000000000001 /* WorkshopServiceCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopServiceCategory.swift; sourceTree = "<group>"; };
 		WC0001000000000000000002 /* Workshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workshop.swift; sourceTree = "<group>"; };
 		WC0001000000000000000003 /* WorkshopRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopRepository.swift; sourceTree = "<group>"; };
@@ -445,6 +453,7 @@
 			children = (
 				BA0001000000000000000003 /* GetVehiclesUseCase.swift */,
 				BA0001000000000000000018 /* GetGarageOverviewUseCase.swift */,
+				BA0001000000000000000020 /* AddVehicleUseCase.swift */,
 			);
 			path = UseCases;
 			sourceTree = "<group>";
@@ -453,8 +462,19 @@
 			isa = PBXGroup;
 			children = (
 				BA0003000000000000000018 /* GarageGeneralInfo */,
+				BA0003000000000000000020 /* GarageAddVehicle */,
 			);
 			path = Presentation;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000020 /* GarageAddVehicle */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000021 /* GarageAddVehicleView.swift */,
+				BA0001000000000000000022 /* GarageAddVehicleViewModel.swift */,
+				BA0001000000000000000023 /* GarageAddVehicleSuccessView.swift */,
+			);
+			path = GarageAddVehicle;
 			sourceTree = "<group>";
 		};
 		BA0003000000000000000018 /* GarageGeneralInfo */ = {
@@ -823,6 +843,10 @@
 				BA0002000000000000000019 /* GarageGeneralInfoView.swift in Sources */,
 				BA000200000000000000001A /* GarageGeneralInfoViewModel.swift in Sources */,
 				BA000200000000000000001B /* GarageVehiclePickerSheet.swift in Sources */,
+				BA0002000000000000000020 /* AddVehicleUseCase.swift in Sources */,
+				BA0002000000000000000021 /* GarageAddVehicleView.swift in Sources */,
+				BA0002000000000000000022 /* GarageAddVehicleViewModel.swift in Sources */,
+				BA0002000000000000000023 /* GarageAddVehicleSuccessView.swift in Sources */,
 				WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */,
 				WC0002000000000000000002 /* Workshop.swift in Sources */,
 				WC0002000000000000000003 /* WorkshopRepository.swift in Sources */,

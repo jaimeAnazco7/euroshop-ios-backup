@@ -6,6 +6,8 @@ enum AppRoute: Hashable {
     case register
     case home
     case garage
+    case garageAddVehicle
+    case garageAddVehicleSuccess
     case appointments
     case profile
     case settings

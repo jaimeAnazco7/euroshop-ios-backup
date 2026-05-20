@@ -7,6 +7,7 @@ struct GarageGeneralInfoView: View {
     @State private var viewModel: GarageGeneralInfoViewModel
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
 
     init(viewModel: GarageGeneralInfoViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -176,7 +177,9 @@ struct GarageGeneralInfoView: View {
     }
 
     private var addVehicleButton: some View {
-        Button {} label: {
+        Button {
+            router.push(.garageAddVehicle)
+        } label: {
             Image(Asset.iconAdd)
                 .resizable()
                 .renderingMode(.template)

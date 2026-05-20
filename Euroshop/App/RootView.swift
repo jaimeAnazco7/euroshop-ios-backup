@@ -90,6 +90,12 @@ struct RootView: View {
             GarageGeneralInfoView(
                 viewModel: DependencyContainer.shared.makeGarageGeneralInfoViewModel()
             )
+        case .garageAddVehicle:
+            GarageAddVehicleView(
+                viewModel: DependencyContainer.shared.makeGarageAddVehicleViewModel()
+            )
+        case .garageAddVehicleSuccess:
+            GarageAddVehicleSuccessView()
         case .appointments:
             Text("Appointments")
         case .profile:
