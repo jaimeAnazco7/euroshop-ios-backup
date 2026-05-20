@@ -53,6 +53,16 @@ final class GarageGeneralInfoViewModel {
         overview = try? await getGarageOverview.execute(vehicleId: id)
     }
 
+    func openVehiclePicker() {
+        pendingVehicleId = overview?.vehicle.id ?? pendingVehicleId
+        showingVehiclePicker = true
+    }
+
+    func cancelVehiclePicker() {
+        pendingVehicleId = overview?.vehicle.id
+        showingVehiclePicker = false
+    }
+
     func confirmVehicleChange() async {
         showingVehiclePicker = false
         await reloadOverview()

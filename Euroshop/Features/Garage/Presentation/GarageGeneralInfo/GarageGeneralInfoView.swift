@@ -78,9 +78,9 @@ struct GarageGeneralInfoView: View {
         .toolbar(.hidden, for: .navigationBar)
         .task { await viewModel.load() }
         .sheet(isPresented: $viewModel.showingVehiclePicker) {
-            garageVehiclePickerSheet
+            GarageVehiclePickerSheet(viewModel: viewModel)
                 .applyTheme(.euroshop)
-                .presentationDetents([.fraction(0.58)])
+                .presentationDetents([.fraction(0.62)])
                 .presentationDragIndicator(.visible)
         }
     }
@@ -154,8 +154,7 @@ struct GarageGeneralInfoView: View {
 
     private var changeVehicleButton: some View {
         Button {
-            viewModel.pendingVehicleId = viewModel.overview?.vehicle.id
-            viewModel.showingVehiclePicker = true
+            viewModel.openVehiclePicker()
         } label: {
             HStack(spacing: 6) {
                 Image(Asset.iconExchange)
@@ -447,82 +446,4 @@ struct GarageGeneralInfoView: View {
         .accessibilityLabel(label)
     }
 
-    // MARK: - Vehicle picker (simplified)
-
-    private var garageVehiclePickerSheet: some View {
-        GarageVehiclePickerSheet(viewModel: viewModel)
-    }
-}
-
-// MARK: - Picker sheet
-
-private struct GarageVehiclePickerSheet: View {
-    @Bindable var viewModel: GarageGeneralInfoViewModel
-    @Environment(\.theme) private var theme
-    @State private var vehicles: [Vehicle] = []
-
-    var body: some View {
-        VStack(spacing: 0) {
-            Text("Cambiar vehículo")
-                .font(theme.typography.title2)
-                .foregroundStyle(theme.colors.textPrimary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 24)
-                .padding(.top, 12)
-                .padding(.bottom, 16)
-
-            ScrollView {
-                VStack(spacing: 12) {
-                    ForEach(vehicles) { vehicle in
-                        Button {
-                            viewModel.pendingVehicleId = vehicle.id
-                        } label: {
-                            HStack {
-                                Text(vehicle.name)
-                                    .font(theme.typography.bodyMedium)
-                                    .foregroundStyle(theme.colors.textPrimary)
-                                Spacer()
-                                if viewModel.pendingVehicleId == vehicle.id {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .foregroundStyle(theme.colors.primary.base)
-                                }
-                            }
-                            .padding(12)
-                            .background(theme.colors.surface)
-                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .stroke(
-                                        viewModel.pendingVehicleId == vehicle.id
-                                            ? theme.colors.primary.base
-                                            : theme.colors.border,
-                                        lineWidth: 1
-                                    )
-                            )
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.horizontal, 24)
-            }
-
-            Button {
-                Task { await viewModel.confirmVehicleChange() }
-            } label: {
-                Text("Confirmar cambio")
-                    .font(theme.typography.bodyMedium)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(theme.colors.textOnPrimary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(theme.colors.dark.darker)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            }
-            .buttonStyle(.plain)
-            .padding(.horizontal, 24)
-            .padding(.vertical, 24)
-        }
-        .background(theme.colors.background)
-        .task { vehicles = await viewModel.vehiclesForPicker() }
-    }
 }
