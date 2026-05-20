@@ -36,6 +36,15 @@ struct GarageGeneralInfoView: View {
         static let statusText = Color(hex: "#00A63E")
         static let cardSubtitle = Color(hex: "#898D9E")
         static let addButton = Color(hex: "#28303F")
+        static let maintenanceCircle = Color(hex: "#404649")
+        static let maintenanceTitle = Color(hex: "#404649")
+        static let scheduleBorder = Color(hex: "#F2F4F5")
+    }
+
+    private enum MaintenanceMetrics {
+        static let cardRadius: CGFloat = 24
+        static let circleSize: CGFloat = 56
+        static let iconSize: CGFloat = 22
     }
 
     var body: some View {
@@ -248,7 +257,7 @@ struct GarageGeneralInfoView: View {
         case .generalInfo:
             generalInfoContent(overview)
         case .maintenance:
-            maintenancePlaceholder
+            maintenanceContent(overview.maintenanceItems)
         }
     }
 
@@ -335,12 +344,107 @@ struct GarageGeneralInfoView: View {
         .clipShape(RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous))
     }
 
-    private var maintenancePlaceholder: some View {
-        Text("Mantenimientos — próximamente")
-            .font(theme.typography.bodyMedium)
-            .foregroundStyle(theme.colors.textSecondary)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, theme.spacing.xl)
+    private func maintenanceContent(_ items: [GarageMaintenanceItem]) -> some View {
+        VStack(spacing: theme.spacing.md) {
+            ForEach(items) { item in
+                maintenanceCard(item)
+            }
+        }
+        .padding(.top, theme.spacing.sm)
+    }
+
+    private func maintenanceCard(_ item: GarageMaintenanceItem) -> some View {
+        HStack(alignment: .center, spacing: 24) {
+            maintenanceIconCircle(item)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.categoryLabel)
+                    .font(theme.typography.bodyXSmall)
+                    .foregroundStyle(FigmaColor.cardSubtitle)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+
+                Text(item.title)
+                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 20))
+                    .foregroundStyle(FigmaColor.maintenanceTitle)
+
+                scheduleButton(label: item.scheduleButtonLabel)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 24)
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(theme.colors.surface)
+        .clipShape(RoundedRectangle(cornerRadius: MaintenanceMetrics.cardRadius, style: .continuous))
+        .shadow(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 2)
+    }
+
+    private func maintenanceIconCircle(_ item: GarageMaintenanceItem) -> some View {
+        ZStack {
+            Circle()
+                .fill(FigmaColor.maintenanceCircle)
+                .frame(width: MaintenanceMetrics.circleSize, height: MaintenanceMetrics.circleSize)
+
+            maintenanceIcon(item)
+        }
+    }
+
+    @ViewBuilder
+    private func maintenanceIcon(_ item: GarageMaintenanceItem) -> some View {
+        if UIImage(named: item.iconAssetName) != nil {
+            Image(item.iconAssetName)
+                .resizable()
+                .renderingMode(.template)
+                .scaledToFit()
+                .frame(width: MaintenanceMetrics.iconSize, height: MaintenanceMetrics.iconSize)
+                .foregroundStyle(theme.colors.textOnPrimary)
+        } else {
+            Image(systemName: item.iconAssetName.contains("Filter") ? "line.3.horizontal.decrease.circle" : "battery.100")
+                .font(.system(size: MaintenanceMetrics.iconSize, weight: .medium))
+                .foregroundStyle(theme.colors.textOnPrimary)
+        }
+    }
+
+    @ViewBuilder
+    private var maintenanceScheduleIcon: some View {
+        let name = "GarageMaintenanceIconCalendar"
+        if UIImage(named: name) != nil {
+            Image(name)
+                .resizable()
+                .renderingMode(.template)
+                .scaledToFit()
+                .frame(width: 14, height: 14)
+                .foregroundStyle(FigmaColor.maintenanceTitle)
+        } else {
+            Image("GarageIconCalendar")
+                .resizable()
+                .renderingMode(.template)
+                .scaledToFit()
+                .frame(width: 14, height: 14)
+                .foregroundStyle(FigmaColor.maintenanceTitle)
+        }
+    }
+
+    private func scheduleButton(label: String) -> some View {
+        Button {} label: {
+            HStack(spacing: 6) {
+                maintenanceScheduleIcon
+                Text(label)
+                    .font(theme.typography.bodySmall)
+                    .foregroundStyle(FigmaColor.maintenanceTitle)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(theme.colors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(FigmaColor.scheduleBorder, lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 
     // MARK: - Vehicle picker (simplified)

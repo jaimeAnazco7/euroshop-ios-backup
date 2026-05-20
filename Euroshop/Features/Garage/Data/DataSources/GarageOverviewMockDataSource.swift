@@ -40,9 +40,27 @@ final class GarageOverviewMockDataSource: Sendable {
             ),
         ]
 
+        let maintenanceItems: [GarageMaintenanceItem] = [
+            GarageMaintenanceItem(
+                id: "oil-preventive",
+                categoryLabel: "CAMBIO DE ACEITE Y FILTROS",
+                title: "Preventivo",
+                scheduleButtonLabel: "Agendar Cita",
+                iconAssetName: "GarageMaintenanceIconBattery"
+            ),
+            GarageMaintenanceItem(
+                id: "oil-additional",
+                categoryLabel: "CAMBIO DE ACEITE Y FILTROS",
+                title: "Adicional",
+                scheduleButtonLabel: "Agendar Cita",
+                iconAssetName: "GarageMaintenanceIconFilter"
+            ),
+        ]
+
         return GarageOverview(
             vehicle: vehicle,
             infoCards: cards,
+            maintenanceItems: maintenanceItems,
             lastMileageTitle: "Último Kilometraje",
             lastMileageValue: "5000 km"
         )
