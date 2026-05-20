@@ -8,6 +8,9 @@ enum AppRoute: Hashable {
     case garage
     case appointments
     case profile
+    case promotions
+    case discounts
+    case help
     case settings
     case forgotPassword
     case forgotPasswordConfirmation(email: String)

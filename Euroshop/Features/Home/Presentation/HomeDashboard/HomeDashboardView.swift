@@ -64,10 +64,21 @@ struct HomeDashboardView: View {
         }
         .overlay {
             if viewModel.showingSideMenu {
-                homeSideMenuOverlay
-                    .transition(.opacity)
-                    .zIndex(2)
+                SideMenuDrawerView(isPresented: $viewModel.showingSideMenu) { item in
+                    handleSideMenuSelection(item)
+                }
+                .applyTheme(.euroshop)
+                .transition(.opacity)
+                .zIndex(2)
             }
+        }
+        .alert("¿Cerrar sesión?", isPresented: $viewModel.showingLogoutConfirmation) {
+            Button("Cancelar", role: .cancel) {}
+            Button("Cerrar sesión", role: .destructive) {
+                viewModel.onSignOut?()
+            }
+        } message: {
+            Text("Se cerrará tu sesión en la aplicación.")
         }
     }
 
@@ -357,57 +368,14 @@ struct HomeDashboardView: View {
         .buttonStyle(.plain)
     }
 
-    private var homeSideMenuOverlay: some View {
-        ZStack(alignment: .leading) {
-            Color.black.opacity(0.45)
-                .ignoresSafeArea()
-                .onTapGesture {
-                    viewModel.showingSideMenu = false
-                }
-
-            HStack(alignment: .top, spacing: 0) {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("Menú")
-                        .font(activeTheme.typography.title2)
-                        .foregroundStyle(activeTheme.colors.textOnPrimary)
-                        .padding(.bottom, activeTheme.spacing.lg)
-
-                    ForEach(sideMenuItems, id: \.self) { item in
-                        Button {
-                            viewModel.showingSideMenu = false
-                        } label: {
-                            Text(item)
-                                .font(activeTheme.typography.bodyLarge)
-                                .foregroundStyle(activeTheme.colors.textOnPrimary.opacity(0.92))
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.vertical, activeTheme.spacing.sm)
-                        }
-                        .buttonStyle(.plain)
-                    }
-
-                    Spacer()
-
-                    Button {
-                        viewModel.showingSideMenu = false
-                    } label: {
-                        Text("Cerrar sesión")
-                            .font(activeTheme.typography.bodyMedium)
-                            .foregroundStyle(activeTheme.colors.errorSemantic.opacity(0.95))
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.top, activeTheme.spacing.lg)
-                }
-                .padding(activeTheme.spacing.lg)
-                .frame(width: 280, maxHeight: .infinity, alignment: .topLeading)
-                .background(activeTheme.colors.dark.darker)
-
-                Spacer(minLength: 0)
-            }
+    private func handleSideMenuSelection(_ item: SideMenuItem) {
+        if item.isLogout {
+            viewModel.showingLogoutConfirmation = true
+            return
         }
-    }
-
-    private var sideMenuItems: [String] {
-        ["Mi perfil", "Garaje", "Citas (Historial)", "Promociones y beneficios", "Descuentos", "Ayuda"]
+        if let route = item.navigationRoute {
+            router.push(route)
+        }
     }
 
     private func openWorkshopsNearby() {
