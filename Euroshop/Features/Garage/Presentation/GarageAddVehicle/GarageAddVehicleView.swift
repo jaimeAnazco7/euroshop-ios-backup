@@ -182,8 +182,8 @@ struct GarageAddVehicleView: View {
     private func performSubmit() async {
         guard viewModel.canSubmit else { return }
         do {
-            _ = try await viewModel.submit()
-            router.push(.garageAddVehicleSuccess)
+            let vehicle = try await viewModel.submit()
+            router.push(.garageAddVehicleSuccess(vehicleId: vehicle.id))
         } catch {
             // Mock path does not throw; API errors can surface here later.
         }

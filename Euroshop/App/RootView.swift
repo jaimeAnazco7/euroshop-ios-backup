@@ -94,8 +94,8 @@ struct RootView: View {
             GarageAddVehicleView(
                 viewModel: DependencyContainer.shared.makeGarageAddVehicleViewModel()
             )
-        case .garageAddVehicleSuccess:
-            GarageAddVehicleSuccessView()
+        case .garageAddVehicleSuccess(let vehicleId):
+            GarageAddVehicleSuccessView(addedVehicleId: vehicleId)
         case .appointments:
             Text("Appointments")
         case .profile:

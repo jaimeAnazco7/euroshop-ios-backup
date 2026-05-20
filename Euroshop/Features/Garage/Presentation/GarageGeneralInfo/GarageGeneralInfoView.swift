@@ -78,12 +78,20 @@ struct GarageGeneralInfoView: View {
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task { await viewModel.load() }
+        .onAppear { applyGarageRefreshIfNeeded() }
         .sheet(isPresented: $viewModel.showingVehiclePicker) {
             GarageVehiclePickerSheet(viewModel: viewModel)
                 .applyTheme(.euroshop)
                 .presentationDetents([.fraction(0.62)])
                 .presentationDragIndicator(.visible)
         }
+    }
+
+    private func applyGarageRefreshIfNeeded() {
+        guard let id = router.pendingGarageVehicleIdAfterAdd else { return }
+        router.pendingGarageVehicleIdAfterAdd = nil
+        viewModel.pendingVehicleId = id
+        Task { await viewModel.reloadOverview() }
     }
 
     // MARK: - Top bar

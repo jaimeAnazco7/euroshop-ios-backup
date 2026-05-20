@@ -7,7 +7,7 @@ enum AppRoute: Hashable {
     case home
     case garage
     case garageAddVehicle
-    case garageAddVehicleSuccess
+    case garageAddVehicleSuccess(vehicleId: String)
     case appointments
     case profile
     case settings
