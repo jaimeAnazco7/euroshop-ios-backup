@@ -29,4 +29,9 @@ final class RootViewModel {
         sessionManager.isAuthenticated = true
         flow = .home
     }
+
+    func signOut() {
+        sessionManager.isAuthenticated = false
+        flow = .login
+    }
 }
