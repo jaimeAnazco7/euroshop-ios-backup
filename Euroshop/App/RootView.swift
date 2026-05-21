@@ -101,7 +101,7 @@ struct RootView: View {
         case .appointments:
             sideMenuPlaceholder(title: "Citas (historial)")
         case .profile:
-            sideMenuPlaceholder(title: "Mi perfil")
+            ProfileView(viewModel: DependencyContainer.shared.makeProfileViewModel())
         case .promotions:
             sideMenuPlaceholder(title: "Promociones y beneficios")
         case .discounts:
