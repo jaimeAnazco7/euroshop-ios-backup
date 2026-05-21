@@ -29,4 +29,10 @@ final class DependencyContainer: Sendable {
     func makeGarageAddVehicleViewModel() -> GarageAddVehicleViewModel {
         GarageAddVehicleViewModel.make()
     }
+
+    func makeAppointmentAdvisorSelectionViewModel(
+        workshop: AppointmentWorkshopSnapshot
+    ) -> AppointmentAdvisorSelectionViewModel {
+        AppointmentAdvisorSelectionViewModel.make(workshop: workshop)
+    }
 }

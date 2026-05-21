@@ -7,6 +7,7 @@ struct WorkshopsNearbyView: View {
     @State private var viewModel: WorkshopsNearbyViewModel
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
 
     init(viewModel: WorkshopsNearbyViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -289,7 +290,7 @@ struct WorkshopsNearbyView: View {
 
     private func scheduleButton(for workshop: Workshop) -> some View {
         Button {
-            viewModel.scheduleAppointment(for: workshop)
+            router.push(.appointmentBookingAdvisor(workshop: AppointmentWorkshopSnapshot(workshop: workshop)))
         } label: {
             HStack(spacing: 6) {
                 catalogIcon(Asset.iconCalendar, size: 16)
@@ -354,4 +355,5 @@ struct WorkshopsNearbyView: View {
         WorkshopsNearbyView(viewModel: .make())
             .applyTheme(.euroshop)
     }
+    .environment(AppRouter())
 }
