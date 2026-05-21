@@ -61,6 +61,8 @@
 		BA0002000000000000000009 /* HomeStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000009 /* HomeStartView.swift */; };
 		BA0002000000000000000010 /* HomeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000010 /* HomeDashboardView.swift */; };
 		BA0002000000000000000011 /* VehicleChangeLoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */; };
+		BA0002000000000000000012 /* SideMenuItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000012 /* SideMenuItem.swift */; };
+		BA0002000000000000000013 /* SideMenuDrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000013 /* SideMenuDrawerView.swift */; };
 		BA0002000000000000000014 /* GarageOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000014 /* GarageOverview.swift */; };
 		BA0002000000000000000015 /* GarageOverviewRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000015 /* GarageOverviewRepository.swift */; };
 		BA0002000000000000000016 /* GarageOverviewMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000016 /* GarageOverviewMockDataSource.swift */; };
@@ -139,6 +141,8 @@
 		BA0001000000000000000009 /* HomeStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStartView.swift; sourceTree = "<group>"; };
 		BA0001000000000000000010 /* HomeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboardView.swift; sourceTree = "<group>"; };
 		BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleChangeLoadingOverlay.swift; sourceTree = "<group>"; };
+		BA0001000000000000000012 /* SideMenuItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuItem.swift; sourceTree = "<group>"; };
+		BA0001000000000000000013 /* SideMenuDrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuDrawerView.swift; sourceTree = "<group>"; };
 		BA0001000000000000000014 /* GarageOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverview.swift; sourceTree = "<group>"; };
 		BA0001000000000000000015 /* GarageOverviewRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverviewRepository.swift; sourceTree = "<group>"; };
 		BA0001000000000000000016 /* GarageOverviewMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverviewMockDataSource.swift; sourceTree = "<group>"; };
@@ -507,6 +511,7 @@
 			isa = PBXGroup;
 			children = (
 				BA0003000000000000000011 /* Components */,
+				BA0003000000000000000016 /* SideMenu */,
 				BA0003000000000000000014 /* HomeStart */,
 				BA0003000000000000000015 /* HomeDashboard */,
 				BA0001000000000000000006 /* HomeView.swift */,
@@ -539,6 +544,15 @@
 				BA000100000000000000000C /* MapExploreViewModel.swift */,
 			);
 			path = Presentation;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000016 /* SideMenu */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000012 /* SideMenuItem.swift */,
+				BA0001000000000000000013 /* SideMenuDrawerView.swift */,
+			);
+			path = SideMenu;
 			sourceTree = "<group>";
 		};
 		BA0003000000000000000014 /* HomeStart */ = {
@@ -835,6 +849,8 @@
 				BA0002000000000000000009 /* HomeStartView.swift in Sources */,
 				BA0002000000000000000010 /* HomeDashboardView.swift in Sources */,
 				BA0002000000000000000011 /* VehicleChangeLoadingOverlay.swift in Sources */,
+				BA0002000000000000000012 /* SideMenuItem.swift in Sources */,
+				BA0002000000000000000013 /* SideMenuDrawerView.swift in Sources */,
 				BA0002000000000000000014 /* GarageOverview.swift in Sources */,
 				BA0002000000000000000015 /* GarageOverviewRepository.swift in Sources */,
 				BA0002000000000000000016 /* GarageOverviewMockDataSource.swift in Sources */,

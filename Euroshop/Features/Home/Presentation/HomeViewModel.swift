@@ -36,6 +36,10 @@ final class HomeViewModel {
     /// Until profile/session exists; replace with user entity.
     var userFirstName: String = "Kristinne"
     var showingSideMenu = false
+    /// HU-007 / HU-011: confirmation before sign-out.
+    var showingLogoutConfirmation = false
+    /// Wired from `RootView` when session ends.
+    var onSignOut: (() -> Void)?
     /// Service shortcut cards (indices match design labels; align with product / HU-010 later).
     var selectedServiceShortcutIndex: Int = 0
     /// Bottom pill tab: 0 home, 1 calendar, 2 store, 3 help.
