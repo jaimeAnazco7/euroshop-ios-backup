@@ -110,6 +110,10 @@ struct RootView: View {
             AppointmentHistoryListView(
                 viewModel: DependencyContainer.shared.makeAppointmentHistoryListViewModel()
             )
+        case .appointmentHistoryDetail(let detail):
+            AppointmentHistoryDetailView(
+                viewModel: DependencyContainer.shared.makeAppointmentHistoryDetailViewModel(detail: detail)
+            )
         case .profile:
             ProfileView(viewModel: DependencyContainer.shared.makeProfileViewModel())
         case .promotions:

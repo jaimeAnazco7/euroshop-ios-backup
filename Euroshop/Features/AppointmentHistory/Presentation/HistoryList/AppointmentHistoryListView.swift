@@ -7,6 +7,7 @@ struct AppointmentHistoryListView: View {
     @State private var viewModel: AppointmentHistoryListViewModel
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
 
     init(viewModel: AppointmentHistoryListViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -59,7 +60,12 @@ struct AppointmentHistoryListView: View {
                         emptyState
                     } else {
                         ForEach(viewModel.filteredItems) { item in
-                            AppointmentHistoryCardView(item: item)
+                            Button {
+                                openDetail(for: item)
+                            } label: {
+                                AppointmentHistoryCardView(item: item)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -73,6 +79,11 @@ struct AppointmentHistoryListView: View {
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task { await viewModel.load() }
+    }
+
+    private func openDetail(for item: AppointmentHistoryItem) {
+        let detail = AppointmentHistoryDetail.from(listItem: item)
+        router.push(.appointmentHistoryDetail(detail: detail))
     }
 
     private var historyTopBar: some View {
@@ -228,4 +239,5 @@ struct AppointmentHistoryListView: View {
         AppointmentHistoryListView(viewModel: .make())
             .applyTheme(.euroshop)
     }
+    .environment(AppRouter())
 }
