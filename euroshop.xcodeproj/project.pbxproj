@@ -115,6 +115,8 @@
 		AH0002000000000000000006 /* AppointmentHistoryDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000006 /* AppointmentHistoryDetail.swift */; };
 		AH0002000000000000000007 /* AppointmentHistoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000007 /* AppointmentHistoryDetailView.swift */; };
 		AH0002000000000000000008 /* AppointmentHistoryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */; };
+		AH0002000000000000000009 /* AppointmentHistoryDetailExpandedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */; };
+		AH0002000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -227,6 +229,8 @@
 		AH0001000000000000000006 /* AppointmentHistoryDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetail.swift; sourceTree = "<group>"; };
 		AH0001000000000000000007 /* AppointmentHistoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailView.swift; sourceTree = "<group>"; };
 		AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailViewModel.swift; sourceTree = "<group>"; };
+		AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedView.swift; sourceTree = "<group>"; };
+		AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -924,6 +928,7 @@
 				AH0003000000000000000005 /* Components */,
 				AH0003000000000000000006 /* HistoryList */,
 				AH0003000000000000000007 /* Detail */,
+				AH0003000000000000000008 /* DetailExpanded */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -952,6 +957,15 @@
 				AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */,
 			);
 			path = Detail;
+			sourceTree = "<group>";
+		};
+		AH0003000000000000000008 /* DetailExpanded */ = {
+			isa = PBXGroup;
+			children = (
+				AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */,
+				AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */,
+			);
+			path = DetailExpanded;
 			sourceTree = "<group>";
 		};
 		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
@@ -1207,6 +1221,8 @@
 				AH0002000000000000000006 /* AppointmentHistoryDetail.swift in Sources */,
 				AH0002000000000000000007 /* AppointmentHistoryDetailView.swift in Sources */,
 				AH0002000000000000000008 /* AppointmentHistoryDetailViewModel.swift in Sources */,
+				AH0002000000000000000009 /* AppointmentHistoryDetailExpandedView.swift in Sources */,
+				AH0002000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

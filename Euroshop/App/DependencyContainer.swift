@@ -71,4 +71,10 @@ final class DependencyContainer: Sendable {
     ) -> AppointmentHistoryDetailViewModel {
         AppointmentHistoryDetailViewModel.make(detail: detail)
     }
+
+    func makeAppointmentHistoryDetailExpandedViewModel(
+        detail: AppointmentHistoryDetail
+    ) -> AppointmentHistoryDetailExpandedViewModel {
+        AppointmentHistoryDetailExpandedViewModel.make(detail: detail)
+    }
 }

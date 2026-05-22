@@ -13,6 +13,7 @@ struct AppointmentHistoryDetail: Hashable, Sendable {
     let model: String
     let plateMasked: String
     let vinMasked: String
+    let advisorName: String
 }
 
 extension AppointmentHistoryDetail {
@@ -28,8 +29,13 @@ extension AppointmentHistoryDetail {
             family: "Corolla",
             model: "2024",
             plateMasked: "*********",
-            vinMasked: "*********"
+            vinMasked: "*********",
+            advisorName: "---"
         )
+    }
+
+    var statusTimelineLabel: String {
+        "\(dateLabel) • \(timeLabel)"
     }
 
     static let figmaMock = AppointmentHistoryDetail.from(listItem: .figmaMockUpcoming)

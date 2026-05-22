@@ -7,6 +7,7 @@ struct AppointmentHistoryDetailView: View {
     @State private var viewModel: AppointmentHistoryDetailViewModel
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
 
     init(viewModel: AppointmentHistoryDetailViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -66,7 +67,13 @@ struct AppointmentHistoryDetailView: View {
                         .fontWeight(.bold)
                         .foregroundStyle(FigmaColor.title)
                         .padding(.leading, 6)
-                    summaryCard
+                    Button {
+                        openExpandedDetail()
+                    } label: {
+                        summaryCard
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Ver detalle completo de la cita")
                     infoSection(
                         title: Copy.vehicleSection,
                         rows: [
@@ -95,6 +102,10 @@ struct AppointmentHistoryDetailView: View {
         .background(theme.colors.background)
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private func openExpandedDetail() {
+        router.push(.appointmentHistoryDetailExpanded(detail: viewModel.detail))
     }
 
     private var topBar: some View {

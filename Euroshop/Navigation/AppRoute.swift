@@ -10,6 +10,7 @@ enum AppRoute: Hashable {
     case garageAddVehicleSuccess(vehicleId: String)
     case appointments
     case appointmentHistoryDetail(detail: AppointmentHistoryDetail)
+    case appointmentHistoryDetailExpanded(detail: AppointmentHistoryDetail)
     case profile
     case promotions
     case discounts
