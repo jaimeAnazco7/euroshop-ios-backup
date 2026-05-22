@@ -98,6 +98,11 @@
 		AB000200000000000000000D /* AppointmentBookingCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000100000000000000000D /* AppointmentBookingCalendarView.swift */; };
 		AB000200000000000000000E /* AppointmentDateSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000100000000000000000E /* AppointmentDateSelectionView.swift */; };
 		AB000200000000000000000F /* AppointmentDateSelectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB000100000000000000000F /* AppointmentDateSelectionViewModel.swift */; };
+		AB0002000000000000000010 /* AppointmentTimeSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000010 /* AppointmentTimeSelectionView.swift */; };
+		AB0002000000000000000011 /* AppointmentTimeSelectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000011 /* AppointmentTimeSelectionViewModel.swift */; };
+		AB0002000000000000000012 /* AppointmentBookingSummaryFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000012 /* AppointmentBookingSummaryFormatting.swift */; };
+		AB0002000000000000000013 /* AppointmentBookingSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000013 /* AppointmentBookingSummaryView.swift */; };
+		AB0002000000000000000014 /* AppointmentBookingSummaryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000014 /* AppointmentBookingSummaryViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -193,6 +198,11 @@
 		AB000100000000000000000D /* AppointmentBookingCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentBookingCalendarView.swift; sourceTree = "<group>"; };
 		AB000100000000000000000E /* AppointmentDateSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentDateSelectionView.swift; sourceTree = "<group>"; };
 		AB000100000000000000000F /* AppointmentDateSelectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentDateSelectionViewModel.swift; sourceTree = "<group>"; };
+		AB0001000000000000000010 /* AppointmentTimeSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentTimeSelectionView.swift; sourceTree = "<group>"; };
+		AB0001000000000000000011 /* AppointmentTimeSelectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentTimeSelectionViewModel.swift; sourceTree = "<group>"; };
+		AB0001000000000000000012 /* AppointmentBookingSummaryFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentBookingSummaryFormatting.swift; sourceTree = "<group>"; };
+		AB0001000000000000000013 /* AppointmentBookingSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentBookingSummaryView.swift; sourceTree = "<group>"; };
+		AB0001000000000000000014 /* AppointmentBookingSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentBookingSummaryViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -733,6 +743,7 @@
 				AB0001000000000000000002 /* AppointmentWorkshopSnapshot.swift */,
 				AB0001000000000000000003 /* AppointmentBookingDraft.swift */,
 				AB000100000000000000000C /* AppointmentDaySelection.swift */,
+				AB0001000000000000000012 /* AppointmentBookingSummaryFormatting.swift */,
 			);
 			path = Entities;
 			sourceTree = "<group>";
@@ -759,6 +770,8 @@
 				AB000300000000000000000D /* Components */,
 				AB000300000000000000000E /* AdvisorSelection */,
 				AB0003000000000000000010 /* DateSelection */,
+				AB0003000000000000000011 /* TimeSelection */,
+				AB0003000000000000000013 /* Summary */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -789,6 +802,24 @@
 				AB000100000000000000000F /* AppointmentDateSelectionViewModel.swift */,
 			);
 			path = DateSelection;
+			sourceTree = "<group>";
+		};
+		AB0003000000000000000011 /* TimeSelection */ = {
+			isa = PBXGroup;
+			children = (
+				AB0001000000000000000010 /* AppointmentTimeSelectionView.swift */,
+				AB0001000000000000000011 /* AppointmentTimeSelectionViewModel.swift */,
+			);
+			path = TimeSelection;
+			sourceTree = "<group>";
+		};
+		AB0003000000000000000013 /* Summary */ = {
+			isa = PBXGroup;
+			children = (
+				AB0001000000000000000013 /* AppointmentBookingSummaryView.swift */,
+				AB0001000000000000000014 /* AppointmentBookingSummaryViewModel.swift */,
+			);
+			path = Summary;
 			sourceTree = "<group>";
 		};
 		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
@@ -1027,6 +1058,11 @@
 				AB000200000000000000000D /* AppointmentBookingCalendarView.swift in Sources */,
 				AB000200000000000000000E /* AppointmentDateSelectionView.swift in Sources */,
 				AB000200000000000000000F /* AppointmentDateSelectionViewModel.swift in Sources */,
+				AB0002000000000000000010 /* AppointmentTimeSelectionView.swift in Sources */,
+				AB0002000000000000000011 /* AppointmentTimeSelectionViewModel.swift in Sources */,
+				AB0002000000000000000012 /* AppointmentBookingSummaryFormatting.swift in Sources */,
+				AB0002000000000000000013 /* AppointmentBookingSummaryView.swift in Sources */,
+				AB0002000000000000000014 /* AppointmentBookingSummaryViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

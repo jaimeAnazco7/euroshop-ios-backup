@@ -7,6 +7,7 @@ struct AppointmentDateSelectionView: View {
     @State private var viewModel: AppointmentDateSelectionViewModel
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
 
     init(viewModel: AppointmentDateSelectionViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -67,7 +68,7 @@ struct AppointmentDateSelectionView: View {
             AppointmentBookingFooter(
                 canContinue: viewModel.canContinue,
                 onBack: { dismiss() },
-                onNext: { viewModel.continueToNextStep() }
+                onNext: { openTimeSelection() }
             )
         }
         .background(theme.colors.background)
@@ -89,6 +90,13 @@ struct AppointmentDateSelectionView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Volver")
+    }
+
+    private func openTimeSelection() {
+        guard viewModel.canContinue else { return }
+        var draft = viewModel.draft
+        draft.selectedDay = viewModel.selectedDay
+        router.push(.appointmentBookingTime(draft: draft))
     }
 
     private var titleBlock: some View {
@@ -138,4 +146,5 @@ struct AppointmentDateSelectionView: View {
         )
         .applyTheme(.euroshop)
     }
+    .environment(AppRouter())
 }

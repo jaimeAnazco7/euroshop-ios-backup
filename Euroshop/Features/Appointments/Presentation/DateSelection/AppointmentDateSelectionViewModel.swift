@@ -41,12 +41,6 @@ final class AppointmentDateSelectionViewModel {
         displayedMonth = date
     }
 
-    /// Step 3 (time) — wired when `pantalla_agendar_cita_03` is implemented.
-    func continueToNextStep() {
-        guard canContinue else { return }
-        syncDraftDay()
-    }
-
     private func syncDraftDay() {
         draft.selectedDay = selectedDay
     }

@@ -41,4 +41,16 @@ final class DependencyContainer: Sendable {
     ) -> AppointmentDateSelectionViewModel {
         AppointmentDateSelectionViewModel.make(draft: draft)
     }
+
+    func makeAppointmentTimeSelectionViewModel(
+        draft: AppointmentBookingDraft
+    ) -> AppointmentTimeSelectionViewModel {
+        AppointmentTimeSelectionViewModel.make(draft: draft)
+    }
+
+    func makeAppointmentBookingSummaryViewModel(
+        draft: AppointmentBookingDraft
+    ) -> AppointmentBookingSummaryViewModel {
+        AppointmentBookingSummaryViewModel.make(draft: draft)
+    }
 }

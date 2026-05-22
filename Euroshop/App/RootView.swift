@@ -130,6 +130,14 @@ struct RootView: View {
             AppointmentDateSelectionView(
                 viewModel: DependencyContainer.shared.makeAppointmentDateSelectionViewModel(draft: draft)
             )
+        case .appointmentBookingTime(let draft):
+            AppointmentTimeSelectionView(
+                viewModel: DependencyContainer.shared.makeAppointmentTimeSelectionViewModel(draft: draft)
+            )
+        case .appointmentBookingSummary(let draft):
+            AppointmentBookingSummaryView(
+                viewModel: DependencyContainer.shared.makeAppointmentBookingSummaryViewModel(draft: draft)
+            )
         default:
             EmptyView()
         }

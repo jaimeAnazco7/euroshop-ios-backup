@@ -4,8 +4,21 @@ import DesignSystem
 /// Bottom navigation for the booking wizard (Regresar / Siguiente).
 struct AppointmentBookingFooter: View {
     let canContinue: Bool
+    let primaryButtonTitle: String
     let onBack: () -> Void
     let onNext: () -> Void
+
+    init(
+        canContinue: Bool,
+        primaryButtonTitle: String = "Siguiente",
+        onBack: @escaping () -> Void,
+        onNext: @escaping () -> Void
+    ) {
+        self.canContinue = canContinue
+        self.primaryButtonTitle = primaryButtonTitle
+        self.onBack = onBack
+        self.onNext = onNext
+    }
 
     @Environment(\.theme) private var theme
 
@@ -49,7 +62,7 @@ struct AppointmentBookingFooter: View {
             Spacer(minLength: 24)
 
             Button(action: onNext) {
-                Text("Siguiente")
+                Text(primaryButtonTitle)
                     .font(theme.typography.bodyMedium)
                     .foregroundStyle(theme.colors.background)
                     .padding(.horizontal, 16)
