@@ -126,6 +126,10 @@ struct RootView: View {
                     workshop: workshop
                 )
             )
+        case .appointmentBookingDate(let draft):
+            AppointmentDateSelectionView(
+                viewModel: DependencyContainer.shared.makeAppointmentDateSelectionViewModel(draft: draft)
+            )
         default:
             EmptyView()
         }

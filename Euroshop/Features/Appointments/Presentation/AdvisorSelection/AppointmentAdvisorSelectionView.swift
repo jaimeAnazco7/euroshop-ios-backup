@@ -7,6 +7,7 @@ struct AppointmentAdvisorSelectionView: View {
     @State private var viewModel: AppointmentAdvisorSelectionViewModel
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
 
     init(viewModel: AppointmentAdvisorSelectionViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -69,7 +70,7 @@ struct AppointmentAdvisorSelectionView: View {
             AppointmentBookingFooter(
                 canContinue: viewModel.canContinue,
                 onBack: { dismiss() },
-                onNext: { viewModel.continueToNextStep() }
+                onNext: { openDateSelection() }
             )
         }
         .background(theme.colors.background)
@@ -169,6 +170,20 @@ struct AppointmentAdvisorSelectionView: View {
         }
     }
 
+    private func openDateSelection() {
+        guard let advisorId = viewModel.selectedAdvisorId,
+              let advisor = viewModel.advisors.first(where: { $0.id == advisorId })
+        else { return }
+
+        let draft = AppointmentBookingDraft(
+            workshop: viewModel.workshop,
+            selectedAdvisorId: advisor.id,
+            selectedAdvisorName: advisor.name,
+            selectedDay: nil
+        )
+        router.push(.appointmentBookingDate(draft: draft))
+    }
+
     @ViewBuilder
     private func catalogIcon(_ name: String, size: CGFloat) -> some View {
         if UIImage(named: name) != nil {
@@ -197,4 +212,5 @@ struct AppointmentAdvisorSelectionView: View {
         )
         .applyTheme(.euroshop)
     }
+    .environment(AppRouter())
 }

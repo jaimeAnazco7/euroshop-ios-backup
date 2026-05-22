@@ -22,4 +22,6 @@ enum AppRoute: Hashable {
     case workshopsNearby
     /// Booking wizard step 1 — advisor selection (after workshop picker).
     case appointmentBookingAdvisor(workshop: AppointmentWorkshopSnapshot)
+    /// Booking wizard step 2 — date selection.
+    case appointmentBookingDate(draft: AppointmentBookingDraft)
 }

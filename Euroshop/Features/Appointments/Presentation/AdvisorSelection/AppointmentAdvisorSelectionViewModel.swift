@@ -40,10 +40,6 @@ final class AppointmentAdvisorSelectionViewModel {
         selectedAdvisorId = advisor.id
     }
 
-    /// Step 2 (date) — wired when `pantalla_agendar_cita_02` is implemented.
-    func continueToNextStep() {
-        guard canContinue else { return }
-    }
 }
 
 extension AppointmentAdvisorSelectionViewModel {
