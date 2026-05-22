@@ -138,6 +138,10 @@ struct RootView: View {
             AppointmentBookingSummaryView(
                 viewModel: DependencyContainer.shared.makeAppointmentBookingSummaryViewModel(draft: draft)
             )
+        case .appointmentBookingSuccess:
+            AppointmentBookingSuccessView(
+                viewModel: DependencyContainer.shared.makeAppointmentBookingSuccessViewModel()
+            )
         default:
             EmptyView()
         }

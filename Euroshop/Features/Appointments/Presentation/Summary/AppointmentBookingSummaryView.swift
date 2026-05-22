@@ -7,6 +7,7 @@ struct AppointmentBookingSummaryView: View {
     @State private var viewModel: AppointmentBookingSummaryViewModel
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
 
     init(viewModel: AppointmentBookingSummaryViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -72,6 +73,12 @@ struct AppointmentBookingSummaryView: View {
         .background(theme.colors.background)
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private func confirmAndShowSuccess() {
+        guard viewModel.canConfirm else { return }
+        viewModel.confirmAppointment()
+        router.push(.appointmentBookingSuccess)
     }
 
     private var backButton: some View {
@@ -170,7 +177,7 @@ struct AppointmentBookingSummaryView: View {
 
     private var primaryActionButton: some View {
         Button {
-            viewModel.confirmAppointment()
+            confirmAndShowSuccess()
         } label: {
             Text(Copy.primaryAction)
                 .font(theme.typography.bodyMedium)
@@ -220,4 +227,5 @@ struct AppointmentBookingSummaryView: View {
         )
         .applyTheme(.euroshop)
     }
+    .environment(AppRouter())
 }

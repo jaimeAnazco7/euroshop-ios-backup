@@ -28,4 +28,6 @@ enum AppRoute: Hashable {
     case appointmentBookingTime(draft: AppointmentBookingDraft)
     /// Booking summary before confirmation.
     case appointmentBookingSummary(draft: AppointmentBookingDraft)
+    /// Booking confirmed — success state.
+    case appointmentBookingSuccess
 }

@@ -20,7 +20,6 @@ final class AppointmentBookingSummaryViewModel {
     var timeLabel: String { draft.selectedTimeLabel ?? "—" }
     var dateLabel: String { draft.formattedSelectedDate ?? "—" }
 
-    /// Success screen — wired when `pantalla_agendar_Cita_exito` is implemented.
     func confirmAppointment() {
         guard canConfirm else { return }
     }
