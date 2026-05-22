@@ -57,4 +57,8 @@ final class DependencyContainer: Sendable {
     func makeAppointmentBookingSuccessViewModel() -> AppointmentBookingSuccessViewModel {
         AppointmentBookingSuccessViewModel.make()
     }
+
+    func makeProfileViewModel() -> ProfileViewModel {
+        ProfileViewModel.make()
+    }
 }
