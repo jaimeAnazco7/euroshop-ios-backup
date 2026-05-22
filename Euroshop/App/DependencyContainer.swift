@@ -61,4 +61,8 @@ final class DependencyContainer: Sendable {
     func makeProfileViewModel() -> ProfileViewModel {
         ProfileViewModel.make()
     }
+
+    func makeAppointmentHistoryListViewModel() -> AppointmentHistoryListViewModel {
+        AppointmentHistoryListViewModel.make()
+    }
 }
