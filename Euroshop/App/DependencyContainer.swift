@@ -22,6 +22,14 @@ final class DependencyContainer: Sendable {
         WorkshopsNearbyViewModel.make()
     }
 
+    func makeGarageGeneralInfoViewModel() -> GarageGeneralInfoViewModel {
+        GarageGeneralInfoViewModel.make()
+    }
+
+    func makeGarageAddVehicleViewModel() -> GarageAddVehicleViewModel {
+        GarageAddVehicleViewModel.make()
+    }
+
     func makeProfileViewModel() -> ProfileViewModel {
         ProfileViewModel.make()
     }

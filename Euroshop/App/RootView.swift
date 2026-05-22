@@ -97,7 +97,15 @@ struct RootView: View {
         case .home:
             sideMenuPlaceholder(title: "Inicio")
         case .garage:
-            sideMenuPlaceholder(title: "Garage")
+            GarageGeneralInfoView(
+                viewModel: DependencyContainer.shared.makeGarageGeneralInfoViewModel()
+            )
+        case .garageAddVehicle:
+            GarageAddVehicleView(
+                viewModel: DependencyContainer.shared.makeGarageAddVehicleViewModel()
+            )
+        case .garageAddVehicleSuccess(let vehicleId):
+            GarageAddVehicleSuccessView(addedVehicleId: vehicleId)
         case .appointments:
             sideMenuPlaceholder(title: "Citas (historial)")
         case .profile:
