@@ -30,6 +30,34 @@ final class DependencyContainer: Sendable {
         GarageAddVehicleViewModel.make()
     }
 
+    func makeAppointmentAdvisorSelectionViewModel(
+        workshop: AppointmentWorkshopSnapshot
+    ) -> AppointmentAdvisorSelectionViewModel {
+        AppointmentAdvisorSelectionViewModel.make(workshop: workshop)
+    }
+
+    func makeAppointmentDateSelectionViewModel(
+        draft: AppointmentBookingDraft
+    ) -> AppointmentDateSelectionViewModel {
+        AppointmentDateSelectionViewModel.make(draft: draft)
+    }
+
+    func makeAppointmentTimeSelectionViewModel(
+        draft: AppointmentBookingDraft
+    ) -> AppointmentTimeSelectionViewModel {
+        AppointmentTimeSelectionViewModel.make(draft: draft)
+    }
+
+    func makeAppointmentBookingSummaryViewModel(
+        draft: AppointmentBookingDraft
+    ) -> AppointmentBookingSummaryViewModel {
+        AppointmentBookingSummaryViewModel.make(draft: draft)
+    }
+
+    func makeAppointmentBookingSuccessViewModel() -> AppointmentBookingSuccessViewModel {
+        AppointmentBookingSuccessViewModel.make()
+    }
+
     func makeProfileViewModel() -> ProfileViewModel {
         ProfileViewModel.make()
     }

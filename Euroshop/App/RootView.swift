@@ -120,6 +120,28 @@ struct RootView: View {
             sideMenuPlaceholder(title: "Configuración")
         case .workshopsNearby:
             WorkshopsNearbyView(viewModel: DependencyContainer.shared.makeWorkshopsNearbyViewModel())
+        case .appointmentBookingAdvisor(let workshop):
+            AppointmentAdvisorSelectionView(
+                viewModel: DependencyContainer.shared.makeAppointmentAdvisorSelectionViewModel(
+                    workshop: workshop
+                )
+            )
+        case .appointmentBookingDate(let draft):
+            AppointmentDateSelectionView(
+                viewModel: DependencyContainer.shared.makeAppointmentDateSelectionViewModel(draft: draft)
+            )
+        case .appointmentBookingTime(let draft):
+            AppointmentTimeSelectionView(
+                viewModel: DependencyContainer.shared.makeAppointmentTimeSelectionViewModel(draft: draft)
+            )
+        case .appointmentBookingSummary(let draft):
+            AppointmentBookingSummaryView(
+                viewModel: DependencyContainer.shared.makeAppointmentBookingSummaryViewModel(draft: draft)
+            )
+        case .appointmentBookingSuccess:
+            AppointmentBookingSuccessView(
+                viewModel: DependencyContainer.shared.makeAppointmentBookingSuccessViewModel()
+            )
         default:
             EmptyView()
         }

@@ -5,7 +5,7 @@ struct Workshop: Identifiable, Hashable, Sendable {
     let name: String
     let address: String
     let distanceKm: Double
-    let isNearestToUser: Bool
+    let isPreferredWorkshop: Bool
     let categories: Set<WorkshopServiceCategory>
     let latitude: Double
     let longitude: Double

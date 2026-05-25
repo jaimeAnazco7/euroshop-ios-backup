@@ -20,4 +20,14 @@ enum AppRoute: Hashable {
     /// Pushed map exploration (UIComponents map host).
     case mapExplore
     case workshopsNearby
+    /// Booking wizard step 1 — advisor selection (after workshop picker).
+    case appointmentBookingAdvisor(workshop: AppointmentWorkshopSnapshot)
+    /// Booking wizard step 2 — date selection.
+    case appointmentBookingDate(draft: AppointmentBookingDraft)
+    /// Booking wizard step 3 — time selection.
+    case appointmentBookingTime(draft: AppointmentBookingDraft)
+    /// Booking summary before confirmation.
+    case appointmentBookingSummary(draft: AppointmentBookingDraft)
+    /// Booking confirmed — success state.
+    case appointmentBookingSuccess
 }
