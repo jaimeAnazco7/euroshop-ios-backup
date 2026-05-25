@@ -245,7 +245,7 @@ struct WorkshopsNearbyView: View {
                 VStack(alignment: .leading, spacing: 17) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(workshop.name)
-                            .font(.custom(TypographyTokens.FontName.din2014Regular, size: 20))
+                            .font(theme.typography.title2)
                             .foregroundStyle(FigmaColor.chipSelectedBorder)
                             .lineLimit(2)
                             .minimumScaleFactor(0.85)
