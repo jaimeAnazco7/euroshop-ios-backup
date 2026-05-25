@@ -72,7 +72,7 @@ struct AppointmentHistoryDetailExpandedView: View {
             VStack(alignment: .leading, spacing: 16) {
                 topBar
                 Text(Copy.screenTitle)
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 36))
+                    .font(theme.typography.title2)
                     .fontWeight(.bold)
                     .foregroundStyle(FigmaColor.title)
                     .padding(.leading, 6)
@@ -138,15 +138,15 @@ struct AppointmentHistoryDetailExpandedView: View {
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text(Copy.numberLabel)
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 14))
+                    .font(theme.typography.bodyMedium)
                     .foregroundStyle(FigmaColor.labelText)
                 Text(viewModel.detail.appointmentNumber)
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 16))
+                    .font(theme.typography.bodyLarge)
                     .foregroundStyle(FigmaColor.numberText)
             }
             Spacer(minLength: 8)
             Text(viewModel.detail.workflowStatus)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 12))
+                .font(theme.typography.bodySmall)
                 .foregroundStyle(FigmaColor.badgeText)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
@@ -165,7 +165,7 @@ struct AppointmentHistoryDetailExpandedView: View {
     private func infoSection(title: String, rows: [(String, String)]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 16))
+                .font(theme.typography.bodyLarge)
                 .fontWeight(.bold)
                 .foregroundStyle(FigmaColor.sectionTitle)
             ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
@@ -188,11 +188,11 @@ struct AppointmentHistoryDetailExpandedView: View {
     private func detailRow(label: String, value: String) -> some View {
         HStack {
             Text(label)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 15))
+                .font(theme.typography.bodyLarge)
                 .foregroundStyle(FigmaColor.labelText)
             Spacer(minLength: 8)
             Text(value)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 15))
+                .font(theme.typography.bodyLarge)
                 .foregroundStyle(FigmaColor.valueText)
                 .multilineTextAlignment(.trailing)
         }
@@ -205,7 +205,7 @@ struct AppointmentHistoryDetailExpandedView: View {
             } label: {
                 HStack {
                     Text(section.title)
-                        .font(.custom(TypographyTokens.FontName.din2014Regular, size: 16))
+                        .font(theme.typography.bodyLarge)
                         .foregroundStyle(FigmaColor.accordionTitle)
                         .multilineTextAlignment(.leading)
                     Spacer(minLength: 8)
@@ -220,7 +220,7 @@ struct AppointmentHistoryDetailExpandedView: View {
 
             if viewModel.isExpanded(section) {
                 Text(viewModel.bodyText(for: section))
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 14))
+                    .font(theme.typography.bodyMedium)
                     .foregroundStyle(FigmaColor.labelText)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 16)
@@ -234,7 +234,7 @@ struct AppointmentHistoryDetailExpandedView: View {
     private var serviceStatusSection: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(Copy.serviceStatusSection)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 20))
+                .font(theme.typography.title2)
                 .foregroundStyle(FigmaColor.sectionTitle)
             HStack(alignment: .top, spacing: 12) {
                 VStack(spacing: 0) {
@@ -247,11 +247,11 @@ struct AppointmentHistoryDetailExpandedView: View {
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text(viewModel.detail.workflowStatus)
-                        .font(.custom(TypographyTokens.FontName.din2014Regular, size: 16))
+                        .font(theme.typography.bodyLarge)
                         .fontWeight(.bold)
                         .foregroundStyle(FigmaColor.timelineStatus)
                     Text(viewModel.detail.statusTimelineLabel)
-                        .font(.custom(TypographyTokens.FontName.din2014Regular, size: 14))
+                        .font(theme.typography.bodyMedium)
                         .foregroundStyle(FigmaColor.timelineDate)
                 }
                 .padding(13)
@@ -278,10 +278,10 @@ struct AppointmentHistoryDetailExpandedView: View {
             }
             VStack(alignment: .leading, spacing: 8) {
                 Text(Copy.importantNoteTitle)
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 16))
+                    .font(theme.typography.bodyLarge)
                     .foregroundStyle(FigmaColor.noteTitle)
                 Text(Copy.importantNoteBody)
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 14))
+                    .font(theme.typography.bodyMedium)
                     .foregroundStyle(FigmaColor.noteBody)
                     .fixedSize(horizontal: false, vertical: true)
             }

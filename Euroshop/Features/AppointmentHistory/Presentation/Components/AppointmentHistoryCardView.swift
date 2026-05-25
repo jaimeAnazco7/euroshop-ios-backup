@@ -51,11 +51,11 @@ struct AppointmentHistoryCardView: View {
     private var headerRow: some View {
         HStack {
             Text("Nº Cita: \(item.appointmentNumber)")
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 16))
+                .font(theme.typography.bodyLarge)
                 .foregroundStyle(FigmaColor.appointmentNumber)
             Spacer(minLength: 8)
             Text(item.statusLabel)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 14))
+                .font(theme.typography.bodyMedium)
                 .foregroundStyle(theme.colors.background)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
@@ -73,7 +73,7 @@ struct AppointmentHistoryCardView: View {
             catalogIcon(icon, size: Metrics.rowIconSize)
                 .foregroundStyle(FigmaColor.rowText)
             Text(text)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 15))
+                .font(theme.typography.bodyLarge)
                 .foregroundStyle(FigmaColor.rowText)
         }
     }
@@ -81,11 +81,11 @@ struct AppointmentHistoryCardView: View {
     private var vehicleRow: some View {
         HStack(spacing: 0) {
             Text("Vehículo: ")
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 15))
+                .font(theme.typography.bodyLarge)
                 .fontWeight(.bold)
                 .foregroundStyle(FigmaColor.vehiclePrefix)
             Text(item.vehicleLabel)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 15))
+                .font(theme.typography.bodyLarge)
                 .foregroundStyle(FigmaColor.rowText)
         }
     }

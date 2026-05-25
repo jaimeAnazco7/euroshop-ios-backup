@@ -134,17 +134,19 @@ struct AppointmentHistoryListView: View {
 
     @ViewBuilder
     private var headerAvatarView: some View {
-        if UIImage(named: HomeAsset.headerAvatar) != nil {
-            Image(HomeAsset.headerAvatar)
-                .resizable()
-                .scaledToFill()
-                .frame(width: 40, height: 40)
-                .clipShape(Circle())
-                .overlay(Circle().stroke(theme.colors.border, lineWidth: 1))
-        } else {
-            Image(systemName: "person.crop.circle.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(theme.colors.grey.darkest)
+        Group {
+            if UIImage(named: HomeAsset.headerAvatar) != nil {
+                Image(HomeAsset.headerAvatar)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 40, height: 40)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(theme.colors.border, lineWidth: 1))
+            } else {
+                Image(systemName: "person.crop.circle.fill")
+                    .font(.system(size: 40))
+                    .foregroundStyle(theme.colors.grey.darkest)
+            }
         }
         .accessibilityLabel("Perfil")
     }
@@ -152,7 +154,7 @@ struct AppointmentHistoryListView: View {
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Copy.screenTitle)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 36))
+                .font(theme.typography.title2)
                 .fontWeight(.bold)
                 .foregroundStyle(FigmaColor.title)
                 .fixedSize(horizontal: false, vertical: true)
@@ -169,7 +171,7 @@ struct AppointmentHistoryListView: View {
             catalogIcon(Asset.iconSearch, size: 20)
                 .foregroundStyle(Color(hex: "#99A1AF"))
             TextField("", text: $viewModel.searchQuery, prompt: Text(Copy.searchPlaceholder).foregroundStyle(FigmaColor.searchPlaceholder.opacity(0.6)))
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 16))
+                .font(theme.typography.input)
                 .foregroundStyle(FigmaColor.searchPlaceholder)
         }
         .padding(.horizontal, 16)
@@ -196,7 +198,7 @@ struct AppointmentHistoryListView: View {
             viewModel.selectedTab = tab
         } label: {
             Text(tab.title)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 16))
+                .font(theme.typography.chips)
                 .foregroundStyle(isSelected ? theme.colors.background : FigmaColor.tabUnselectedText)
                 .frame(maxWidth: .infinity)
                 .frame(height: Metrics.tabHeight)
