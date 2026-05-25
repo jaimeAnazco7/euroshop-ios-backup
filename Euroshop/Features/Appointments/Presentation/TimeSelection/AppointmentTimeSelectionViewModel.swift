@@ -10,7 +10,7 @@ final class AppointmentTimeSelectionViewModel {
 
     init(draft: AppointmentBookingDraft) {
         self.draft = draft
-        self.selectedTimeLabel = draft.selectedTimeLabel ?? Self.figmaDefaultTime
+        self.selectedTimeLabel = draft.selectedTimeLabel ?? AppointmentBookingMockDefaults.defaultTimeLabel
         syncDraftTime()
     }
 
@@ -20,9 +20,9 @@ final class AppointmentTimeSelectionViewModel {
 
     func load() async {
         try? await Task.sleep(for: .milliseconds(150))
-        timeSlots = Self.mockTimeSlots
+        timeSlots = AppointmentBookingMockDefaults.timeSlots
         if selectedTimeLabel == nil {
-            selectedTimeLabel = Self.figmaDefaultTime
+            selectedTimeLabel = AppointmentBookingMockDefaults.defaultTimeLabel
             syncDraftTime()
         }
     }
@@ -41,11 +41,6 @@ final class AppointmentTimeSelectionViewModel {
         draft.selectedTimeLabel = selectedTimeLabel
     }
 
-    private static let figmaDefaultTime = "14:00"
-
-    private static let mockTimeSlots = [
-        "09:00", "10:00", "11:20", "12:10", "13:00", "14:00",
-    ]
 }
 
 extension AppointmentTimeSelectionViewModel {

@@ -52,7 +52,7 @@ struct AppointmentBookingCalendarView: View {
             monthNavButton(iconAsset: Asset.iconPrevious, systemName: "chevron.left", action: onPreviousMonth)
             Spacer()
             Text(monthTitle.uppercased())
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 18))
+                .font(theme.typography.title2)
                 .foregroundStyle(FigmaColor.monthTitle)
             Spacer()
             monthNavButton(iconAsset: Asset.iconNext, systemName: "chevron.right", action: onNextMonth)

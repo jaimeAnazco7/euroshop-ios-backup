@@ -112,7 +112,7 @@ struct AppointmentTimeSelectionView: View {
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Copy.title)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 36))
+                .font(theme.typography.title1)
                 .foregroundStyle(FigmaColor.title)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -137,7 +137,7 @@ struct AppointmentTimeSelectionView: View {
             viewModel.selectTime(label)
         } label: {
             Text(label)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 18))
+                .font(theme.typography.title2)
                 .foregroundStyle(isSelected ? FigmaColor.slotTextSelected : FigmaColor.slotText)
                 .frame(maxWidth: .infinity)
                 .frame(height: Metrics.slotHeight)
@@ -181,7 +181,7 @@ struct AppointmentTimeSelectionView: View {
                     ),
                     selectedAdvisorId: "josue-cordova",
                     selectedAdvisorName: "Josue Cordova",
-                    selectedDay: .figmaDefault,
+                    selectedDay: AppointmentBookingMockDefaults.selectedDay,
                     selectedTimeLabel: nil
                 )
             )

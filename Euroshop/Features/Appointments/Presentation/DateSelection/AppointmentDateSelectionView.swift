@@ -102,7 +102,7 @@ struct AppointmentDateSelectionView: View {
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Copy.title)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 36))
+                .font(theme.typography.title1)
                 .foregroundStyle(FigmaColor.title)
                 .fixedSize(horizontal: false, vertical: true)
 

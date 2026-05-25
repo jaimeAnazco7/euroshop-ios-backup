@@ -100,8 +100,7 @@ struct AppointmentBookingSummaryView: View {
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Copy.screenTitle)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 36))
-                .fontWeight(.bold)
+                .font(theme.typography.title1)
                 .foregroundStyle(FigmaColor.title)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -117,12 +116,11 @@ struct AppointmentBookingSummaryView: View {
         VStack(spacing: 12) {
             workshopLogo
             Text(viewModel.workshopName)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 20))
-                .fontWeight(.bold)
+                .font(theme.typography.title2)
                 .foregroundStyle(FigmaColor.title)
                 .multilineTextAlignment(.center)
             Text(viewModel.workshopAddress)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 14))
+                .font(theme.typography.bodyMedium)
                 .foregroundStyle(FigmaColor.title)
                 .multilineTextAlignment(.center)
         }
@@ -157,11 +155,11 @@ struct AppointmentBookingSummaryView: View {
     private func summaryRow(label: String, value: String) -> some View {
         HStack(alignment: .top, spacing: 16) {
             Text(label)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 15))
+                .font(theme.typography.bodyMedium)
                 .foregroundStyle(FigmaColor.rowText)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(value)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 15))
+                .font(theme.typography.bodyMedium)
                 .foregroundStyle(FigmaColor.rowText)
                 .multilineTextAlignment(.trailing)
         }
@@ -169,7 +167,7 @@ struct AppointmentBookingSummaryView: View {
 
     private var legalBlock: some View {
         Text(Copy.legalNotice)
-            .font(.custom(TypographyTokens.FontName.din2014Regular, size: 12))
+            .font(theme.typography.bodySmall)
             .foregroundStyle(FigmaColor.legalText)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 8)
@@ -220,8 +218,8 @@ struct AppointmentBookingSummaryView: View {
                     ),
                     selectedAdvisorId: "josue-cordova",
                     selectedAdvisorName: "Josué Cordova",
-                    selectedDay: AppointmentDaySelection(year: 2026, month: 4, day: 8),
-                    selectedTimeLabel: "14:00"
+                    selectedDay: AppointmentBookingMockDefaults.summaryPreviewDay,
+                    selectedTimeLabel: AppointmentBookingMockDefaults.defaultTimeLabel
                 )
             )
         )

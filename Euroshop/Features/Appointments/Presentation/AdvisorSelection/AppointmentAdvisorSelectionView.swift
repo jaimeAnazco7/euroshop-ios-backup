@@ -98,7 +98,7 @@ struct AppointmentAdvisorSelectionView: View {
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(Copy.title)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 36))
+                .font(theme.typography.title1)
                 .foregroundStyle(FigmaColor.title)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -126,10 +126,10 @@ struct AppointmentAdvisorSelectionView: View {
                 advisorAvatar(advisor)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(advisor.name)
-                        .font(.custom(TypographyTokens.FontName.din2014Regular, size: 18))
+                        .font(theme.typography.title2)
                         .foregroundStyle(FigmaColor.advisorName)
                     Text(advisor.role)
-                        .font(.custom(TypographyTokens.FontName.din2014Regular, size: 18))
+                        .font(theme.typography.bodyLarge)
                         .foregroundStyle(FigmaColor.advisorRole)
                 }
                 Spacer(minLength: 0)

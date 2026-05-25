@@ -55,12 +55,12 @@ struct AppointmentBookingSuccessView: View {
         VStack(spacing: Metrics.contentSpacing) {
             successIcon
             Text(Copy.title)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 36))
+                .font(theme.typography.title1)
                 .fontWeight(.bold)
                 .foregroundStyle(FigmaColor.title)
                 .multilineTextAlignment(.center)
             Text(Copy.subtitle)
-                .font(.custom(TypographyTokens.FontName.din2014Regular, size: 14))
+                .font(theme.typography.bodyMedium)
                 .foregroundStyle(FigmaColor.subtitle)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: Metrics.subtitleMaxWidth)

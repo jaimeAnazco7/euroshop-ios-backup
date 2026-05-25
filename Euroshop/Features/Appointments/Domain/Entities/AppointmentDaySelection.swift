@@ -10,8 +10,3 @@ struct AppointmentDaySelection: Hashable, Sendable {
         DateComponents(year: year, month: month, day: day)
     }
 }
-
-extension AppointmentDaySelection {
-    /// Figma mock default — 8 April 2024.
-    static let figmaDefault = AppointmentDaySelection(year: 2024, month: 4, day: 8)
-}

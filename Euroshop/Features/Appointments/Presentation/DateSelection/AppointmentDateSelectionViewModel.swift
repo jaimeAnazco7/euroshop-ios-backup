@@ -16,8 +16,9 @@ final class AppointmentDateSelectionViewModel {
 
     init(draft: AppointmentBookingDraft) {
         self.draft = draft
-        self.selectedDay = draft.selectedDay ?? .figmaDefault
-        var components = DateComponents(year: 2024, month: 4, day: 1)
+        let day = draft.selectedDay ?? AppointmentBookingMockDefaults.selectedDay
+        self.selectedDay = day
+        let components = DateComponents(year: day.year, month: day.month, day: 1)
         self.displayedMonth = Calendar(identifier: .gregorian).date(from: components) ?? .now
         syncDraftDay()
     }
