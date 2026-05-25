@@ -5,4 +5,5 @@ enum WorkshopServiceCategory: String, CaseIterable, Hashable, Sendable {
     case wash
     case maintenance
     case paint
+    case plating
 }

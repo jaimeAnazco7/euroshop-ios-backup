@@ -2,11 +2,12 @@ import SwiftUI
 import UIKit
 import DesignSystem
 
-/// Nearby workshops screen aligned to Figma "Talleres Disponibles" (map + bottom sheet list).
+/// Appointment booking step 1 — Figma "Agendar Cita" (map + workshop picker sheet).
 struct WorkshopsNearbyView: View {
     @State private var viewModel: WorkshopsNearbyViewModel
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppRouter.self) private var router
 
     init(viewModel: WorkshopsNearbyViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -21,6 +22,7 @@ struct WorkshopsNearbyView: View {
         static let iconWash = "WorkshopsIconFilterWash"
         static let iconMaintenance = "WorkshopsIconFilterMaintenance"
         static let iconPaint = "WorkshopsIconFilterPaint"
+        static let iconPlating = "WorkshopsIconFilterPlating"
         static let iconGPS = "WorkshopsIconGPS"
         static let iconCalendar = "WorkshopsIconCalendar"
     }
@@ -29,10 +31,12 @@ struct WorkshopsNearbyView: View {
         static let hPad: CGFloat = 24
         static let sheetTopRadius: CGFloat = 24
         static let mapHeightRatio: CGFloat = 0.49
-        static let backButtonSize: CGFloat = 60
+        static let backButtonSize: CGFloat = 44
         static let dragHandleWidth: CGFloat = 200
         static let dragHandleHeight: CGFloat = 4
-        static let chipHeight: CGFloat = 38
+        static let chipWidth: CGFloat = 79
+        static let chipHeight: CGFloat = 68
+        static let chipRowGap: CGFloat = 12
         static let cardRadius: CGFloat = 24
         static let scheduleButtonHeight: CGFloat = 33
     }
@@ -48,6 +52,12 @@ struct WorkshopsNearbyView: View {
         static let scheduleButtonBackground = Color(hex: "#191C21")
         static let dragHandle = Color(hex: "#DDE2E5")
         static let mapFallback = Color(hex: "#E8ECF0")
+    }
+
+    private enum Copy {
+        static let categoryHint =
+            "Lorem ipsum dolor sit amet consectetur. Tincidunt ante vestibulum nunc vestibulum nunc  et id justo."
+        static let preferredWorkshopBadge = "TALLER PREFERIDO"
     }
 
     var body: some View {
@@ -157,6 +167,12 @@ struct WorkshopsNearbyView: View {
                 .padding(.bottom, 16)
 
             filterChipsRow
+                .padding(.bottom, 12)
+
+            Text(Copy.categoryHint)
+                .font(theme.typography.bodyMedium)
+                .foregroundStyle(FigmaColor.addressText)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.bottom, 16)
 
             ScrollView {
@@ -184,13 +200,12 @@ struct WorkshopsNearbyView: View {
     }
 
     private var filterChipsRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                ForEach(WorkshopServiceCategory.allCases, id: \.self) { category in
-                    filterChip(category)
-                }
+        HStack(spacing: Metrics.chipRowGap) {
+            ForEach(WorkshopServiceCategory.allCases, id: \.self) { category in
+                filterChip(category)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func filterChip(_ category: WorkshopServiceCategory) -> some View {
@@ -198,15 +213,18 @@ struct WorkshopsNearbyView: View {
         return Button {
             viewModel.selectCategory(category)
         } label: {
-            HStack(spacing: 6) {
+            VStack(spacing: 6) {
                 catalogIcon(filterAsset(for: category), size: 18)
                     .foregroundStyle(FigmaColor.chipSelectedBorder)
                 Text(displayTitle(for: category))
                     .font(theme.typography.bodySmall)
                     .foregroundStyle(FigmaColor.chipSelectedBorder)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
+            .padding(.vertical, 10)
             .padding(.horizontal, 8)
-            .frame(height: Metrics.chipHeight)
+            .frame(width: Metrics.chipWidth, height: Metrics.chipHeight)
             .background(isSelected ? theme.colors.surface : FigmaColor.chipUnselectedBackground)
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(
@@ -216,7 +234,7 @@ struct WorkshopsNearbyView: View {
                         lineWidth: 1
                     )
             )
-            .shadow(color: Color.black.opacity(0.08), radius: 4, x: 0, y: 1)
+            .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 1)
         }
         .buttonStyle(.plain)
     }
@@ -227,7 +245,7 @@ struct WorkshopsNearbyView: View {
                 VStack(alignment: .leading, spacing: 17) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(workshop.name)
-                            .font(.custom(TypographyTokens.FontName.din2014Regular, size: 20))
+                            .font(theme.typography.title2)
                             .foregroundStyle(FigmaColor.chipSelectedBorder)
                             .lineLimit(2)
                             .minimumScaleFactor(0.85)
@@ -251,8 +269,8 @@ struct WorkshopsNearbyView: View {
                 .frame(width: 48)
             }
 
-            if workshop.isNearestToUser {
-                Text("CERCA DE TI")
+            if workshop.isPreferredWorkshop {
+                Text(Copy.preferredWorkshopBadge)
                     .font(theme.typography.bodySmall)
                     .foregroundStyle(FigmaColor.nearBadgeText)
                     .padding(.horizontal, 8)
@@ -272,7 +290,7 @@ struct WorkshopsNearbyView: View {
 
     private func scheduleButton(for workshop: Workshop) -> some View {
         Button {
-            viewModel.scheduleAppointment(for: workshop)
+            router.push(.appointmentBookingAdvisor(workshop: AppointmentWorkshopSnapshot(workshop: workshop)))
         } label: {
             HStack(spacing: 6) {
                 catalogIcon(Asset.iconCalendar, size: 16)
@@ -314,14 +332,16 @@ struct WorkshopsNearbyView: View {
         case .wash: Asset.iconWash
         case .maintenance: Asset.iconMaintenance
         case .paint: Asset.iconPaint
+        case .plating: Asset.iconPlating
         }
     }
 
     private func displayTitle(for category: WorkshopServiceCategory) -> String {
         switch category {
         case .wash: "Lavado"
-        case .maintenance: "Mantenimiento"
+        case .maintenance: "Mantenim."
         case .paint: "Pintura"
+        case .plating: "Plateado"
         }
     }
 
@@ -335,4 +355,5 @@ struct WorkshopsNearbyView: View {
         WorkshopsNearbyView(viewModel: .make())
             .applyTheme(.euroshop)
     }
+    .environment(AppRouter())
 }

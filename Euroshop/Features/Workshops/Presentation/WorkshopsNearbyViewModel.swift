@@ -30,11 +30,6 @@ final class WorkshopsNearbyViewModel {
         selectedCategory = category
     }
 
-    /// Placeholder until appointment booking flow exists.
-    func scheduleAppointment(for workshop: Workshop) {
-        _ = workshop
-    }
-
 }
 
 extension WorkshopsNearbyViewModel {
