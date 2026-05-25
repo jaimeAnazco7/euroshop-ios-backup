@@ -39,7 +39,7 @@ struct GarageAddVehicleView: View {
 
             VStack(alignment: .leading, spacing: 24) {
                 Text("Añadir Carro")
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 35))
+                    .font(theme.typography.title1)
                     .foregroundStyle(FigmaColor.title)
                     .padding(.top, 56 + theme.spacing.lg)
 
@@ -91,16 +91,18 @@ struct GarageAddVehicleView: View {
 
     @ViewBuilder
     private var headerAvatar: some View {
-        if UIImage(named: Asset.headerAvatar) != nil {
-            Image(Asset.headerAvatar)
-                .resizable()
-                .scaledToFill()
-                .frame(width: 40, height: 40)
-                .clipShape(Circle())
-        } else {
-            Image(systemName: "person.crop.circle.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(theme.colors.grey.darkest)
+        Group {
+            if UIImage(named: Asset.headerAvatar) != nil {
+                Image(Asset.headerAvatar)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 40, height: 40)
+                    .clipShape(Circle())
+            } else {
+                Image(systemName: "person.crop.circle.fill")
+                    .font(.system(size: 40))
+                    .foregroundStyle(theme.colors.grey.darkest)
+            }
         }
         .accessibilityLabel("Perfil")
     }

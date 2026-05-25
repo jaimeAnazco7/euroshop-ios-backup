@@ -1,3 +1,5 @@
+import Foundation
+
 actor VehicleMockDataSource {
     static let shared = VehicleMockDataSource()
 
@@ -37,8 +39,8 @@ actor VehicleMockDataSource {
             plate: "DEF-9012",
             description: "Espacioso, eficiente y pensado para toda la familia.",
             typographyTheme: nil,
-            thumbnailAssetName: "VehiclePickerThumbHondaCRV",
-            heroAssetName: "HomeHeroHondaCRV",
+            thumbnailAssetName: "VehiclePickerThumbMazdaCX5",
+            heroAssetName: "HomeStartHeroVehicle",
             odometerKm: 873
         ),
     ]

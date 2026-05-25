@@ -50,7 +50,8 @@ struct SideMenuDrawerView: View {
             menuDivider
             logoutRow
         }
-        .frame(width: Metrics.panelWidth, maxHeight: .infinity, alignment: .topLeading)
+        .frame(width: Metrics.panelWidth)
+        .frame(maxHeight: .infinity, alignment: .topLeading)
         .background(FigmaColor.panelBackground)
         .clipShape(
             UnevenRoundedRectangle(

@@ -128,17 +128,19 @@ struct HomeDashboardView: View {
 
     @ViewBuilder
     private var headerAvatarView: some View {
-        if UIImage(named: HomeDashboardAsset.headerAvatar) != nil {
-            Image(HomeDashboardAsset.headerAvatar)
-                .resizable()
-                .scaledToFill()
-                .frame(width: 40, height: 40)
-                .clipShape(Circle())
-                .overlay(Circle().stroke(activeTheme.colors.border, lineWidth: 1))
-        } else {
-            Image(systemName: "person.crop.circle.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(activeTheme.colors.grey.darkest)
+        Group {
+            if UIImage(named: HomeDashboardAsset.headerAvatar) != nil {
+                Image(HomeDashboardAsset.headerAvatar)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 40, height: 40)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(activeTheme.colors.border, lineWidth: 1))
+            } else {
+                Image(systemName: "person.crop.circle.fill")
+                    .font(.system(size: 40))
+                    .foregroundStyle(activeTheme.colors.grey.darkest)
+            }
         }
         .accessibilityLabel("Perfil")
     }

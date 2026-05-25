@@ -129,16 +129,18 @@ struct GarageGeneralInfoView: View {
 
     @ViewBuilder
     private var headerAvatar: some View {
-        if UIImage(named: Asset.headerAvatar) != nil {
-            Image(Asset.headerAvatar)
-                .resizable()
-                .scaledToFill()
-                .frame(width: 40, height: 40)
-                .clipShape(Circle())
-        } else {
-            Image(systemName: "person.crop.circle.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(theme.colors.grey.darkest)
+        Group {
+            if UIImage(named: Asset.headerAvatar) != nil {
+                Image(Asset.headerAvatar)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 40, height: 40)
+                    .clipShape(Circle())
+            } else {
+                Image(systemName: "person.crop.circle.fill")
+                    .font(.system(size: 40))
+                    .foregroundStyle(theme.colors.grey.darkest)
+            }
         }
         .accessibilityLabel("Perfil")
     }
@@ -375,7 +377,7 @@ struct GarageGeneralInfoView: View {
                     .minimumScaleFactor(0.85)
 
                 Text(item.title)
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 20))
+                    .font(theme.typography.title2)
                     .foregroundStyle(FigmaColor.maintenanceTitle)
 
                 scheduleButton(label: item.scheduleButtonLabel)
