@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// My coupons — active / expiring tabs (Figma "Cupones - Activos").
+/// My coupons — tabbed list (Figma "Cupones - Activos" + "Cupones - Por vencer").
 struct MyCouponsView: View {
     @State private var viewModel: MyCouponsViewModel
     @Environment(\.theme) private var theme

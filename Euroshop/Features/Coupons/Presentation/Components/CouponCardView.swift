@@ -7,19 +7,34 @@ struct CouponCardView: View {
     @Environment(\.theme) private var theme
 
     private enum Asset {
-        static let expiringClock = "CouponsIconTabExpiring"
+        /// Orange clock on card (Figma "Cupones - Por vencer" banner).
+        static let expiringBadge = "CouponsIconExpiringBadge"
     }
 
     private enum FigmaColor {
-        static let title = Color(hex: "#0C0E10")
-        static let detail = Color(hex: "#525252")
+        static let activeTitle = Color(hex: "#0C0E10")
+        static let activeDetail = Color(hex: "#525252")
+        /// Por vencer card (structure.json heading / paragraph).
+        static let expiringTitle = Color(hex: "#101828")
+        static let expiringDetail = Color(hex: "#4A5565")
         static let codeLabel = Color(hex: "#6A7282")
         static let codeValue = Color(hex: "#0C0E10")
         static let validity = Color(hex: "#6A7282")
         static let divider = Color(hex: "#F3F4F6")
         static let primaryButton = Color(hex: "#28303F")
-        static let expiringAccent = Color(hex: "#EA580C")
+        /// Figma rgb(245, 73, 0)
+        static let expiringAccent = Color(hex: "#F54900")
         static let cardBorder = Color.black.opacity(0.08)
+    }
+
+    private var isExpiringCard: Bool { coupon.daysUntilExpiry != nil }
+
+    private var titleColor: Color {
+        isExpiringCard ? FigmaColor.expiringTitle : FigmaColor.activeTitle
+    }
+
+    private var detailColor: Color {
+        isExpiringCard ? FigmaColor.expiringDetail : FigmaColor.activeDetail
     }
 
     private enum Metrics {
@@ -33,13 +48,13 @@ struct CouponCardView: View {
         VStack(alignment: .leading, spacing: 12) {
             if let expiringLabel = coupon.expiringSoonLabel {
                 HStack(spacing: 6) {
-                    Image(Asset.expiringClock)
+                    Image(Asset.expiringBadge)
                         .resizable()
                         .renderingMode(.template)
                         .scaledToFit()
                         .frame(width: 16, height: 16)
                     Text(expiringLabel)
-                        .font(theme.typography.bodyMedium.weight(.medium))
+                        .font(theme.typography.bodySmall.weight(.medium))
                 }
                 .foregroundStyle(FigmaColor.expiringAccent)
             }
@@ -47,12 +62,12 @@ struct CouponCardView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(coupon.title)
                     .font(theme.typography.bodyLarge.weight(.bold))
-                    .foregroundStyle(FigmaColor.title)
+                    .foregroundStyle(titleColor)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text(coupon.detail)
                     .font(theme.typography.bodyMedium)
-                    .foregroundStyle(FigmaColor.detail)
+                    .foregroundStyle(detailColor)
                     .fixedSize(horizontal: false, vertical: true)
             }
 

@@ -37,7 +37,7 @@ final class CouponMockDataSource: Sendable {
             detail: "Al comprar 4 llantas nuevas",
             code: "LLANTAS2026",
             validUntil: CouponMockDefaults.date(year: 2026, month: 5, day: 14),
-            daysUntilExpiry: 3
+            daysUntilExpiry: CouponMockDefaults.expiringSoonPreviewDays
         ),
     ]
 }
