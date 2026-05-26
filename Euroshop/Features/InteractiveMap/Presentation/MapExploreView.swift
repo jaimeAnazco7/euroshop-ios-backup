@@ -2,7 +2,7 @@ import DesignSystem
 import SwiftUI
 import UIComponents
 
-/// Demo screen wiring the reusable map without exposing MapKit to the rest of the app.
+/// Demo screen wiring the reusable map without exposing the map SDK to feature modules.
 struct MapExploreView: View {
     @Bindable var viewModel: MapExploreViewModel
     @Environment(\.theme) private var theme
