@@ -107,6 +107,16 @@
 		AB0002000000000000000014 /* AppointmentBookingSummaryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000014 /* AppointmentBookingSummaryViewModel.swift */; };
 		AB0002000000000000000015 /* AppointmentBookingSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000015 /* AppointmentBookingSuccessView.swift */; };
 		AB0002000000000000000016 /* AppointmentBookingSuccessViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000016 /* AppointmentBookingSuccessViewModel.swift */; };
+		AH0002000000000000000001 /* AppointmentHistoryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000001 /* AppointmentHistoryItem.swift */; };
+		AH0002000000000000000002 /* AppointmentHistoryTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000002 /* AppointmentHistoryTab.swift */; };
+		AH0002000000000000000003 /* AppointmentHistoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000003 /* AppointmentHistoryListView.swift */; };
+		AH0002000000000000000004 /* AppointmentHistoryListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000004 /* AppointmentHistoryListViewModel.swift */; };
+		AH0002000000000000000005 /* AppointmentHistoryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000005 /* AppointmentHistoryCardView.swift */; };
+		AH0002000000000000000006 /* AppointmentHistoryDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000006 /* AppointmentHistoryDetail.swift */; };
+		AH0002000000000000000007 /* AppointmentHistoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000007 /* AppointmentHistoryDetailView.swift */; };
+		AH0002000000000000000008 /* AppointmentHistoryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */; };
+		AH0002000000000000000009 /* AppointmentHistoryDetailExpandedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */; };
+		AH0002000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -211,6 +221,16 @@
 		AB0001000000000000000014 /* AppointmentBookingSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentBookingSummaryViewModel.swift; sourceTree = "<group>"; };
 		AB0001000000000000000015 /* AppointmentBookingSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentBookingSuccessView.swift; sourceTree = "<group>"; };
 		AB0001000000000000000016 /* AppointmentBookingSuccessViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentBookingSuccessViewModel.swift; sourceTree = "<group>"; };
+		AH0001000000000000000001 /* AppointmentHistoryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryItem.swift; sourceTree = "<group>"; };
+		AH0001000000000000000002 /* AppointmentHistoryTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryTab.swift; sourceTree = "<group>"; };
+		AH0001000000000000000003 /* AppointmentHistoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryListView.swift; sourceTree = "<group>"; };
+		AH0001000000000000000004 /* AppointmentHistoryListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryListViewModel.swift; sourceTree = "<group>"; };
+		AH0001000000000000000005 /* AppointmentHistoryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryCardView.swift; sourceTree = "<group>"; };
+		AH0001000000000000000006 /* AppointmentHistoryDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetail.swift; sourceTree = "<group>"; };
+		AH0001000000000000000007 /* AppointmentHistoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailView.swift; sourceTree = "<group>"; };
+		AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailViewModel.swift; sourceTree = "<group>"; };
+		AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedView.swift; sourceTree = "<group>"; };
+		AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -433,6 +453,7 @@
 				BA0003000000000000000012 /* InteractiveMap */,
 				WC0003000000000000000001 /* Workshops */,
 				AB0003000000000000000001 /* Appointments */,
+				AH0003000000000000000001 /* AppointmentHistory */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -874,6 +895,79 @@
 			path = Success;
 			sourceTree = "<group>";
 		};
+		AH0003000000000000000001 /* AppointmentHistory */ = {
+			isa = PBXGroup;
+			children = (
+				AH0003000000000000000002 /* Domain */,
+				AH0003000000000000000004 /* Presentation */,
+			);
+			path = AppointmentHistory;
+			sourceTree = "<group>";
+		};
+		AH0003000000000000000002 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				AH0003000000000000000003 /* Entities */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		AH0003000000000000000003 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				AH0001000000000000000001 /* AppointmentHistoryItem.swift */,
+				AH0001000000000000000002 /* AppointmentHistoryTab.swift */,
+				AH0001000000000000000006 /* AppointmentHistoryDetail.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		AH0003000000000000000004 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				AH0003000000000000000005 /* Components */,
+				AH0003000000000000000006 /* HistoryList */,
+				AH0003000000000000000007 /* Detail */,
+				AH0003000000000000000008 /* DetailExpanded */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		AH0003000000000000000005 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				AH0001000000000000000005 /* AppointmentHistoryCardView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		AH0003000000000000000006 /* HistoryList */ = {
+			isa = PBXGroup;
+			children = (
+				AH0001000000000000000003 /* AppointmentHistoryListView.swift */,
+				AH0001000000000000000004 /* AppointmentHistoryListViewModel.swift */,
+			);
+			path = HistoryList;
+			sourceTree = "<group>";
+		};
+		AH0003000000000000000007 /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				AH0001000000000000000007 /* AppointmentHistoryDetailView.swift */,
+				AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */,
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
+		AH0003000000000000000008 /* DetailExpanded */ = {
+			isa = PBXGroup;
+			children = (
+				AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */,
+				AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */,
+			);
+			path = DetailExpanded;
+			sourceTree = "<group>";
+		};
 		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
@@ -1119,6 +1213,16 @@
 				AB0002000000000000000014 /* AppointmentBookingSummaryViewModel.swift in Sources */,
 				AB0002000000000000000015 /* AppointmentBookingSuccessView.swift in Sources */,
 				AB0002000000000000000016 /* AppointmentBookingSuccessViewModel.swift in Sources */,
+				AH0002000000000000000001 /* AppointmentHistoryItem.swift in Sources */,
+				AH0002000000000000000002 /* AppointmentHistoryTab.swift in Sources */,
+				AH0002000000000000000003 /* AppointmentHistoryListView.swift in Sources */,
+				AH0002000000000000000004 /* AppointmentHistoryListViewModel.swift in Sources */,
+				AH0002000000000000000005 /* AppointmentHistoryCardView.swift in Sources */,
+				AH0002000000000000000006 /* AppointmentHistoryDetail.swift in Sources */,
+				AH0002000000000000000007 /* AppointmentHistoryDetailView.swift in Sources */,
+				AH0002000000000000000008 /* AppointmentHistoryDetailViewModel.swift in Sources */,
+				AH0002000000000000000009 /* AppointmentHistoryDetailExpandedView.swift in Sources */,
+				AH0002000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
