@@ -123,7 +123,9 @@ struct RootView: View {
         case .promotions:
             sideMenuPlaceholder(title: "Promociones y beneficios")
         case .discounts:
-            sideMenuPlaceholder(title: "Descuentos")
+            MyCouponsView(
+                viewModel: DependencyContainer.shared.makeMyCouponsViewModel()
+            )
         case .help:
             sideMenuPlaceholder(title: "Ayuda")
         case .settings:
