@@ -107,7 +107,17 @@ struct RootView: View {
         case .garageAddVehicleSuccess(let vehicleId):
             GarageAddVehicleSuccessView(addedVehicleId: vehicleId)
         case .appointments:
-            sideMenuPlaceholder(title: "Citas (historial)")
+            AppointmentHistoryListView(
+                viewModel: DependencyContainer.shared.makeAppointmentHistoryListViewModel()
+            )
+        case .appointmentHistoryDetail(let detail):
+            AppointmentHistoryDetailView(
+                viewModel: DependencyContainer.shared.makeAppointmentHistoryDetailViewModel(detail: detail)
+            )
+        case .appointmentHistoryDetailExpanded(let detail):
+            AppointmentHistoryDetailExpandedView(
+                viewModel: DependencyContainer.shared.makeAppointmentHistoryDetailExpandedViewModel(detail: detail)
+            )
         case .profile:
             ProfileView(viewModel: DependencyContainer.shared.makeProfileViewModel())
         case .promotions:
