@@ -117,6 +117,18 @@
 		AH0002000000000000000008 /* AppointmentHistoryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */; };
 		AH0002000000000000000009 /* AppointmentHistoryDetailExpandedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */; };
 		AH0002000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */; };
+		CP0002000000000000000001 /* Coupon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000001 /* Coupon.swift */; };
+		CP0002000000000000000002 /* CouponListTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000002 /* CouponListTab.swift */; };
+		CP0002000000000000000003 /* Coupon+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000003 /* Coupon+Formatting.swift */; };
+		CP0002000000000000000004 /* CouponRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000004 /* CouponRepository.swift */; };
+		CP0002000000000000000005 /* GetCouponsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000005 /* GetCouponsUseCase.swift */; };
+		CP0002000000000000000006 /* CouponMockDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000006 /* CouponMockDefaults.swift */; };
+		CP0002000000000000000007 /* CouponMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000007 /* CouponMockDataSource.swift */; };
+		CP0002000000000000000008 /* CouponRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000008 /* CouponRepositoryImpl.swift */; };
+		CP0002000000000000000009 /* CouponTabPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000009 /* CouponTabPickerView.swift */; };
+		CP000200000000000000000A /* CouponCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000A /* CouponCardView.swift */; };
+		CP000200000000000000000B /* MyCouponsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000B /* MyCouponsView.swift */; };
+		CP000200000000000000000C /* MyCouponsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000C /* MyCouponsViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -231,6 +243,18 @@
 		AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailViewModel.swift; sourceTree = "<group>"; };
 		AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedView.swift; sourceTree = "<group>"; };
 		AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedViewModel.swift; sourceTree = "<group>"; };
+		CP0001000000000000000001 /* Coupon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coupon.swift; sourceTree = "<group>"; };
+		CP0001000000000000000002 /* CouponListTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponListTab.swift; sourceTree = "<group>"; };
+		CP0001000000000000000003 /* Coupon+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Coupon+Formatting.swift"; sourceTree = "<group>"; };
+		CP0001000000000000000004 /* CouponRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponRepository.swift; sourceTree = "<group>"; };
+		CP0001000000000000000005 /* GetCouponsUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetCouponsUseCase.swift; sourceTree = "<group>"; };
+		CP0001000000000000000006 /* CouponMockDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponMockDefaults.swift; sourceTree = "<group>"; };
+		CP0001000000000000000007 /* CouponMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponMockDataSource.swift; sourceTree = "<group>"; };
+		CP0001000000000000000008 /* CouponRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponRepositoryImpl.swift; sourceTree = "<group>"; };
+		CP0001000000000000000009 /* CouponTabPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponTabPickerView.swift; sourceTree = "<group>"; };
+		CP000100000000000000000A /* CouponCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponCardView.swift; sourceTree = "<group>"; };
+		CP000100000000000000000B /* MyCouponsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyCouponsView.swift; sourceTree = "<group>"; };
+		CP000100000000000000000C /* MyCouponsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyCouponsViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -454,6 +478,7 @@
 				WC0003000000000000000001 /* Workshops */,
 				AB0003000000000000000001 /* Appointments */,
 				AH0003000000000000000001 /* AppointmentHistory */,
+				CP0003000000000000000001 /* Coupons */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -968,6 +993,105 @@
 			path = DetailExpanded;
 			sourceTree = "<group>";
 		};
+		CP0003000000000000000001 /* Coupons */ = {
+			isa = PBXGroup;
+			children = (
+				CP0003000000000000000002 /* Data */,
+				CP0003000000000000000005 /* Domain */,
+				CP0003000000000000000009 /* Presentation */,
+			);
+			path = Coupons;
+			sourceTree = "<group>";
+		};
+		CP0003000000000000000002 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				CP0001000000000000000006 /* CouponMockDefaults.swift */,
+				CP0003000000000000000003 /* DataSources */,
+				CP0003000000000000000004 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		CP0003000000000000000003 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				CP0001000000000000000007 /* CouponMockDataSource.swift */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		CP0003000000000000000004 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				CP0001000000000000000008 /* CouponRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		CP0003000000000000000005 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				CP0003000000000000000006 /* Entities */,
+				CP0003000000000000000007 /* Repositories */,
+				CP0003000000000000000008 /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		CP0003000000000000000006 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				CP0001000000000000000001 /* Coupon.swift */,
+				CP0001000000000000000002 /* CouponListTab.swift */,
+				CP0001000000000000000003 /* Coupon+Formatting.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		CP0003000000000000000007 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				CP0001000000000000000004 /* CouponRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		CP0003000000000000000008 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				CP0001000000000000000005 /* GetCouponsUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		CP0003000000000000000009 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				CP000300000000000000000B /* Components */,
+				CP000300000000000000000A /* MyCoupons */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		CP000300000000000000000A /* MyCoupons */ = {
+			isa = PBXGroup;
+			children = (
+				CP000100000000000000000B /* MyCouponsView.swift */,
+				CP000100000000000000000C /* MyCouponsViewModel.swift */,
+			);
+			path = MyCoupons;
+			sourceTree = "<group>";
+		};
+		CP000300000000000000000B /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				CP0001000000000000000009 /* CouponTabPickerView.swift */,
+				CP000100000000000000000A /* CouponCardView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
@@ -1223,6 +1347,18 @@
 				AH0002000000000000000008 /* AppointmentHistoryDetailViewModel.swift in Sources */,
 				AH0002000000000000000009 /* AppointmentHistoryDetailExpandedView.swift in Sources */,
 				AH0002000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift in Sources */,
+				CP0002000000000000000001 /* Coupon.swift in Sources */,
+				CP0002000000000000000002 /* CouponListTab.swift in Sources */,
+				CP0002000000000000000003 /* Coupon+Formatting.swift in Sources */,
+				CP0002000000000000000004 /* CouponRepository.swift in Sources */,
+				CP0002000000000000000005 /* GetCouponsUseCase.swift in Sources */,
+				CP0002000000000000000006 /* CouponMockDefaults.swift in Sources */,
+				CP0002000000000000000007 /* CouponMockDataSource.swift in Sources */,
+				CP0002000000000000000008 /* CouponRepositoryImpl.swift in Sources */,
+				CP0002000000000000000009 /* CouponTabPickerView.swift in Sources */,
+				CP000200000000000000000A /* CouponCardView.swift in Sources */,
+				CP000200000000000000000B /* MyCouponsView.swift in Sources */,
+				CP000200000000000000000C /* MyCouponsViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
