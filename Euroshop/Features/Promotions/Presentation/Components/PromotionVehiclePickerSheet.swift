@@ -24,7 +24,6 @@ struct PromotionVehiclePickerSheet: View {
     private enum FigmaColor {
         static let selectedRow = Color(hex: "#E9E9E9")
         static let subtitle = Color(hex: "#898D9E")
-        static let closeBackground = Color(hex: "#E9E9E9")
     }
 
     var body: some View {
@@ -87,36 +86,12 @@ struct PromotionVehiclePickerSheet: View {
         }
     }
 
-    @ViewBuilder
     private var closeButtonLabel: some View {
-        if UIImage(named: Asset.iconClose) != nil {
-            Image(Asset.iconClose)
-                .resizable()
-                .renderingMode(.template)
-                .scaledToFit()
-                .frame(width: 14, height: 14)
-                .foregroundStyle(theme.colors.textPrimary)
-                .frame(width: Metrics.closeSize, height: Metrics.closeSize)
-                .background(FigmaColor.closeBackground)
-                .clipShape(Circle())
-        } else if UIImage(named: "GaragePickerIconClose") != nil {
-            Image("GaragePickerIconClose")
-                .resizable()
-                .renderingMode(.template)
-                .scaledToFit()
-                .frame(width: 14, height: 14)
-                .foregroundStyle(theme.colors.textPrimary)
-                .frame(width: Metrics.closeSize, height: Metrics.closeSize)
-                .background(FigmaColor.closeBackground)
-                .clipShape(Circle())
-        } else {
-            Image(systemName: "xmark")
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(theme.colors.grey.darkest)
-                .frame(width: Metrics.closeSize, height: Metrics.closeSize)
-                .background(FigmaColor.closeBackground)
-                .clipShape(Circle())
-        }
+        Image(Asset.iconClose)
+            .resizable()
+            .scaledToFit()
+            .frame(width: Metrics.closeSize, height: Metrics.closeSize)
+            .accessibilityHidden(true)
     }
 
     private var confirmButton: some View {
