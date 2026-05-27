@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// Promociones y Beneficios — Figma "Vehículo actual" (first screen of flow).
+/// Promociones y Beneficios — Figma vehículo actual + sheet «Cambiar vehículo».
 struct PromotionsBenefitsView: View {
     @State private var viewModel: PromotionsBenefitsViewModel
     @Environment(\.theme) private var theme
@@ -56,6 +56,12 @@ struct PromotionsBenefitsView: View {
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task { await viewModel.load() }
+        .sheet(isPresented: $viewModel.showingVehiclePicker) {
+            PromotionVehiclePickerSheet(viewModel: viewModel)
+                .applyTheme(.euroshop)
+                .presentationDetents([.fraction(0.72)])
+                .presentationDragIndicator(.visible)
+        }
     }
 
     private var backButton: some View {
@@ -111,7 +117,13 @@ struct PromotionsBenefitsView: View {
 
     @ViewBuilder
     private var promotionList: some View {
-        if viewModel.isLoading {
+        if viewModel.selectedScope == .allVehicles,
+           viewModel.selectedVehicle == nil,
+           viewModel.showingVehiclePicker || viewModel.promotions.isEmpty
+        {
+            Color.clear
+                .frame(maxWidth: .infinity, minHeight: 1)
+        } else if viewModel.isLoading {
             ProgressView("Cargando promociones…")
                 .font(theme.typography.bodyMedium)
                 .foregroundStyle(theme.colors.textSecondary)
@@ -138,7 +150,7 @@ struct PromotionsBenefitsView: View {
         case .currentVehicle:
             "No hay promociones para tu vehículo actual."
         case .allVehicles:
-            "Próximamente: promociones por vehículo y selector «Cambiar vehículo»."
+            "Selecciona un vehículo para ver sus promociones."
         }
     }
 }

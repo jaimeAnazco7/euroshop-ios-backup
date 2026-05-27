@@ -141,6 +141,12 @@
 		PR000200000000000000000A /* PromotionCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000A /* PromotionCardView.swift */; };
 		PR000200000000000000000B /* PromotionsBenefitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000B /* PromotionsBenefitsView.swift */; };
 		PR000200000000000000000C /* PromotionsBenefitsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000C /* PromotionsBenefitsViewModel.swift */; };
+		PR000200000000000000000D /* PromotionVehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000D /* PromotionVehicle.swift */; };
+		PR000200000000000000000E /* PromotionVehicleRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000E /* PromotionVehicleRepository.swift */; };
+		PR000200000000000000000F /* GetPromotionVehiclesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000F /* GetPromotionVehiclesUseCase.swift */; };
+		PR0002000000000000000010 /* PromotionVehicleMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000010 /* PromotionVehicleMockDataSource.swift */; };
+		PR0002000000000000000011 /* PromotionVehicleRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000011 /* PromotionVehicleRepositoryImpl.swift */; };
+		PR0002000000000000000012 /* PromotionVehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000012 /* PromotionVehiclePickerSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -279,6 +285,12 @@
 		PR000100000000000000000A /* PromotionCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionCardView.swift; sourceTree = "<group>"; };
 		PR000100000000000000000B /* PromotionsBenefitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionsBenefitsView.swift; sourceTree = "<group>"; };
 		PR000100000000000000000C /* PromotionsBenefitsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionsBenefitsViewModel.swift; sourceTree = "<group>"; };
+		PR000100000000000000000D /* PromotionVehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionVehicle.swift; sourceTree = "<group>"; };
+		PR000100000000000000000E /* PromotionVehicleRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionVehicleRepository.swift; sourceTree = "<group>"; };
+		PR000100000000000000000F /* GetPromotionVehiclesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetPromotionVehiclesUseCase.swift; sourceTree = "<group>"; };
+		PR0001000000000000000010 /* PromotionVehicleMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionVehicleMockDataSource.swift; sourceTree = "<group>"; };
+		PR0001000000000000000011 /* PromotionVehicleRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionVehicleRepositoryImpl.swift; sourceTree = "<group>"; };
+		PR0001000000000000000012 /* PromotionVehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionVehiclePickerSheet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1141,6 +1153,7 @@
 			isa = PBXGroup;
 			children = (
 				PR0001000000000000000007 /* PromotionMockDataSource.swift */,
+				PR0001000000000000000010 /* PromotionVehicleMockDataSource.swift */,
 			);
 			path = DataSources;
 			sourceTree = "<group>";
@@ -1149,6 +1162,7 @@
 			isa = PBXGroup;
 			children = (
 				PR0001000000000000000008 /* PromotionRepositoryImpl.swift */,
+				PR0001000000000000000011 /* PromotionVehicleRepositoryImpl.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
@@ -1169,6 +1183,7 @@
 				PR0001000000000000000001 /* Promotion.swift */,
 				PR0001000000000000000002 /* PromotionVehicleScope.swift */,
 				PR0001000000000000000003 /* Promotion+Formatting.swift */,
+				PR000100000000000000000D /* PromotionVehicle.swift */,
 			);
 			path = Entities;
 			sourceTree = "<group>";
@@ -1177,6 +1192,7 @@
 			isa = PBXGroup;
 			children = (
 				PR0001000000000000000004 /* PromotionRepository.swift */,
+				PR000100000000000000000E /* PromotionVehicleRepository.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
@@ -1185,6 +1201,7 @@
 			isa = PBXGroup;
 			children = (
 				PR0001000000000000000005 /* GetPromotionsUseCase.swift */,
+				PR000100000000000000000F /* GetPromotionVehiclesUseCase.swift */,
 			);
 			path = UseCases;
 			sourceTree = "<group>";
@@ -1212,6 +1229,7 @@
 			children = (
 				PR0001000000000000000009 /* PromotionScopeTabPickerView.swift */,
 				PR000100000000000000000A /* PromotionCardView.swift */,
+				PR0001000000000000000012 /* PromotionVehiclePickerSheet.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -1495,6 +1513,12 @@
 				PR000200000000000000000A /* PromotionCardView.swift in Sources */,
 				PR000200000000000000000B /* PromotionsBenefitsView.swift in Sources */,
 				PR000200000000000000000C /* PromotionsBenefitsViewModel.swift in Sources */,
+				PR000200000000000000000D /* PromotionVehicle.swift in Sources */,
+				PR000200000000000000000E /* PromotionVehicleRepository.swift in Sources */,
+				PR000200000000000000000F /* GetPromotionVehiclesUseCase.swift in Sources */,
+				PR0002000000000000000010 /* PromotionVehicleMockDataSource.swift in Sources */,
+				PR0002000000000000000011 /* PromotionVehicleRepositoryImpl.swift in Sources */,
+				PR0002000000000000000012 /* PromotionVehiclePickerSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

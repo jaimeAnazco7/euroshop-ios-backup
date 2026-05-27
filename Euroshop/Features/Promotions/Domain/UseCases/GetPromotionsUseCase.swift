@@ -7,7 +7,10 @@ struct GetPromotionsUseCase: Sendable {
         self.repository = repository
     }
 
-    func execute(scope: PromotionVehicleScope) async throws -> [Promotion] {
-        try await repository.fetchPromotions(scope: scope)
+    func execute(
+        scope: PromotionVehicleScope,
+        vehicleId: String? = nil
+    ) async throws -> [Promotion] {
+        try await repository.fetchPromotions(scope: scope, vehicleId: vehicleId)
     }
 }
