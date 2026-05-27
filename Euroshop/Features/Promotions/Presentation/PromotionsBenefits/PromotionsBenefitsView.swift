@@ -1,7 +1,7 @@
 import DesignSystem
 import SwiftUI
 
-/// Promociones y Beneficios — Figma vehículo actual + sheet «Cambiar vehículo».
+/// Promociones y Beneficios — Figma vehículo actual, sheet «Cambiar vehículo» y todos los vehículos.
 struct PromotionsBenefitsView: View {
     @State private var viewModel: PromotionsBenefitsViewModel
     @Environment(\.theme) private var theme
@@ -41,6 +41,7 @@ struct PromotionsBenefitsView: View {
                         get: { viewModel.selectedScope },
                         set: { viewModel.selectScope($0) }
                     ))
+                    selectedVehicleBar
                     promotionList
                 }
                 .padding(.leading, Metrics.contentLeadingInset)
@@ -113,6 +114,17 @@ struct PromotionsBenefitsView: View {
         }
         .padding(.top, 2)
         .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var selectedVehicleBar: some View {
+        if viewModel.selectedScope == .allVehicles,
+           let vehicle = viewModel.selectedVehicle
+        {
+            PromotionSelectedVehicleBarView(vehicleName: vehicle.name) {
+                viewModel.openVehiclePicker()
+            }
+        }
     }
 
     @ViewBuilder

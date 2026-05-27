@@ -147,6 +147,7 @@
 		PR0002000000000000000010 /* PromotionVehicleMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000010 /* PromotionVehicleMockDataSource.swift */; };
 		PR0002000000000000000011 /* PromotionVehicleRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000011 /* PromotionVehicleRepositoryImpl.swift */; };
 		PR0002000000000000000012 /* PromotionVehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000012 /* PromotionVehiclePickerSheet.swift */; };
+		PR0002000000000000000013 /* PromotionSelectedVehicleBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000013 /* PromotionSelectedVehicleBarView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -291,6 +292,7 @@
 		PR0001000000000000000010 /* PromotionVehicleMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionVehicleMockDataSource.swift; sourceTree = "<group>"; };
 		PR0001000000000000000011 /* PromotionVehicleRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionVehicleRepositoryImpl.swift; sourceTree = "<group>"; };
 		PR0001000000000000000012 /* PromotionVehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionVehiclePickerSheet.swift; sourceTree = "<group>"; };
+		PR0001000000000000000013 /* PromotionSelectedVehicleBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionSelectedVehicleBarView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1230,6 +1232,7 @@
 				PR0001000000000000000009 /* PromotionScopeTabPickerView.swift */,
 				PR000100000000000000000A /* PromotionCardView.swift */,
 				PR0001000000000000000012 /* PromotionVehiclePickerSheet.swift */,
+				PR0001000000000000000013 /* PromotionSelectedVehicleBarView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -1519,6 +1522,7 @@
 				PR0002000000000000000010 /* PromotionVehicleMockDataSource.swift in Sources */,
 				PR0002000000000000000011 /* PromotionVehicleRepositoryImpl.swift in Sources */,
 				PR0002000000000000000012 /* PromotionVehiclePickerSheet.swift in Sources */,
+				PR0002000000000000000013 /* PromotionSelectedVehicleBarView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
