@@ -81,4 +81,8 @@ final class DependencyContainer: Sendable {
     func makeMyCouponsViewModel() -> MyCouponsViewModel {
         MyCouponsViewModel.make()
     }
+
+    func makePromotionsBenefitsViewModel() -> PromotionsBenefitsViewModel {
+        PromotionsBenefitsViewModel.make()
+    }
 }
