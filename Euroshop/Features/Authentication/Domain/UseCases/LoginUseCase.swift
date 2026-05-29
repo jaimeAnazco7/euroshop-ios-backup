@@ -1,11 +1,16 @@
-struct LoginUseCase: Sendable {
-    private let repository: any AuthRepository
+import SharedDomain
+import Authentication
 
-    init(repository: any AuthRepository) {
+struct LoginUseCase {
+    private let repository: any AuthRepository
+    private let authSessionManager: AuthSessionManager
+
+    init(repository: any AuthRepository, authSessionManger: AuthSessionManager) {
         self.repository = repository
+        self.authSessionManager = authSessionManger
     }
 
-    func execute(email: String, password: String) async throws -> AuthSession {
+    func execute(email: String, password: String) async throws {
         guard !email.isEmpty, !password.isEmpty else {
             throw AuthError.emptyFields
         }
@@ -13,7 +18,8 @@ struct LoginUseCase: Sendable {
             throw AuthError.invalidEmail
         }
         let credentials = AuthCredentials(email: email, password: password)
-        return try await repository.login(with: credentials)
+        let authSession = try await repository.login(with: credentials)
+        authSessionManager.save(authSession)
     }
 
     private func isValidEmail(_ email: String) -> Bool {

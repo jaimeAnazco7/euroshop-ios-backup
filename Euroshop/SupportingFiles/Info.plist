@@ -53,8 +53,25 @@
 	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>euroshop-api.queue-dory.ts.net</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
 	<key>GOOGLE_MAPS_API_KEY</key>
-	<string></string>
+	<string>AIzaSyCVTgdqMoWDgJjFMTGFSXyhf1-QHyBwbmQ</string>
+	<key>BASE_URL_API</key>
+	<string>http://euroshop-api.queue-dory.ts.net/api</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Usamos tu ubicación para mostrarte talleres y puntos en el mapa.</string>
 </dict>

@@ -4,8 +4,12 @@ import Foundation
 @Observable
 @MainActor
 final class RegisterViewModel {
-    var fullName: String = ""
+    var firstName: String = ""
+    var lastName: String = ""
+    var documentType: String = ""
+    var documentNumber: String = ""
     var email: String = ""
+    var phone: String = ""
     var password: String = ""
     var confirmPassword: String = ""
     var hasAcceptedTerms: Bool = false
@@ -14,14 +18,24 @@ final class RegisterViewModel {
     var isRegistered: Bool = false
     var errorMessage: String? = nil
 
-    var fullNameError: String? {
-        guard !fullName.isEmpty else { return nil }
-        return fullName.count >= 2 ? nil : "Ingresa tu nombre completo"
+    var firstNameError: String? {
+        guard !firstName.isEmpty else { return nil }
+        return firstName.count >= 2 ? nil : "Ingresa tus nombres"
+    }
+  
+    var lastNameError: String? {
+        guard !lastName.isEmpty else { return nil }
+        return lastName.count >= 2 ? nil : "Ingresa tus apellidos"
     }
 
     var emailError: String? {
         guard !email.isEmpty else { return nil }
         return isValidEmail(email) ? nil : "Ingresa un correo válido"
+    }
+  
+    var phoneError: String? {
+        guard !phone.isEmpty else { return nil }
+        return phone.count == 9 ? nil : "Ingresa un número de telefono válido"
     }
 
     var passwordError: String? {
@@ -35,7 +49,11 @@ final class RegisterViewModel {
     }
 
     var isFormValid: Bool {
-        !fullName.isEmpty &&
+        !firstName.isEmpty &&
+        !lastName.isEmpty &&
+        !documentType.isEmpty &&
+        !documentNumber.isEmpty &&
+        !phone.isEmpty &&
         isValidEmail(email) &&
         password.count >= 8 &&
         password == confirmPassword &&
@@ -60,8 +78,12 @@ final class RegisterViewModel {
 
         do {
             _ = try await registerUseCase.execute(
-                fullName: fullName,
+                firstName: firstName,
+                lastName: lastName,
+                documentType: documentType,
+                documentNumber: documentNumber,
                 email: email,
+                phone: phone,
                 password: password,
                 confirmPassword: confirmPassword,
                 termsAcceptedAt: acceptedAt
@@ -83,10 +105,8 @@ final class RegisterViewModel {
 }
 
 extension RegisterViewModel {
-    static func make() -> RegisterViewModel {
-        let dataSource = AuthRemoteDataSource()
-        let repository = AuthRepositoryImpl(remoteDataSource: dataSource)
-        let useCase = RegisterUseCase(repository: repository)
+    static func make(authRepository: AuthRepository) -> RegisterViewModel {
+        let useCase = RegisterUseCase(repository: authRepository)
         return RegisterViewModel(registerUseCase: useCase)
     }
 }

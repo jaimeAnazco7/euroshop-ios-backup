@@ -1,3 +1,5 @@
+import Foundation
+
 actor VehicleMockDataSource {
     static let shared = VehicleMockDataSource()
 

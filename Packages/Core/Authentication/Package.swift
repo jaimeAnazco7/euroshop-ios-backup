@@ -9,10 +9,12 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../Storage"),
-        .package(path: "../Logging")
+        .package(path: "../Logging"),
+        .package(path: "../Networking"),
+        .package(path: "../../Shared/SharedDomain")
     ],
     targets: [
-        .target(name: "Authentication", dependencies: ["Storage", "Logging"]),
+        .target(name: "Authentication", dependencies: ["Storage", "Logging", "Networking", "SharedDomain"]),
         .testTarget(name: "AuthenticationTests", dependencies: ["Authentication"])
     ]
 )

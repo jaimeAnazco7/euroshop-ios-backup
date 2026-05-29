@@ -102,7 +102,6 @@ struct GarageAddVehicleView: View {
                 .font(.system(size: 40))
                 .foregroundStyle(theme.colors.grey.darkest)
         }
-        .accessibilityLabel("Perfil")
     }
 
     private var plateField: some View {

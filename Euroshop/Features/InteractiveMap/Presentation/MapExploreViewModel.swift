@@ -1,7 +1,7 @@
 import CoreLocation
 import Foundation
 import Observation
-import UIComponents
+import Maps
 
 /// Presentation state for the map demo screen.
 /// Replace sample data with a use case / repository when backend integration exists.
