@@ -1,10 +1,11 @@
 import Foundation
+import SharedDomain
 
 enum AuthMapper {
-    static func toDomain(_ dto: LoginResponseDTO) -> AuthSession {
-        AuthSession(
+    static func toDomain(_ dto: LoginResponseDTO) -> UserSession {
+        UserSession(
             userId: dto.userId,
-            accessToken: dto.accessToken,
+            accessToken: dto.token,
             refreshToken: dto.refreshToken
         )
     }
@@ -13,8 +14,8 @@ enum AuthMapper {
         LoginRequestDTO(email: credentials.email, password: credentials.password)
     }
 
-    static func toDomain(_ dto: RegisterResponseDTO) -> AuthSession {
-        AuthSession(
+    static func toDomain(_ dto: RegisterResponseDTO) -> UserSession {
+        UserSession(
             userId: dto.userId,
             accessToken: dto.accessToken,
             refreshToken: dto.refreshToken
@@ -24,8 +25,12 @@ enum AuthMapper {
     static func toDTO(_ credentials: RegisterCredentials) -> RegisterRequestDTO {
         let iso8601 = ISO8601DateFormatter().string(from: credentials.termsAcceptedAt)
         return RegisterRequestDTO(
-            fullName: credentials.fullName,
+            firstName: credentials.firstName,
+            lastName: credentials.lastName,
+            documentType: credentials.documentType,
+            documentNumber: credentials.documentNumber,
             email: credentials.email,
+            phone: credentials.phone,
             password: credentials.password,
             termsAcceptedAt: iso8601
         )

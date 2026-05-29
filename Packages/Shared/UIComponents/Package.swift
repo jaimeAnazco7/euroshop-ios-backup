@@ -9,15 +9,11 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../DesignSystem"),
-        .package(url: "https://github.com/googlemaps/ios-maps-sdk", from: "9.0.0")
     ],
     targets: [
         .target(
             name: "UIComponents",
-            dependencies: [
-                "DesignSystem",
-                .product(name: "GoogleMaps", package: "ios-maps-sdk")
-            ]
+            dependencies: ["DesignSystem"]
         ),
         .testTarget(name: "UIComponentsTests", dependencies: ["UIComponents"])
     ]

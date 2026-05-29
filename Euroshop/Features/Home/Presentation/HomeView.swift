@@ -59,7 +59,19 @@ struct HomeView: View {
     }
 }
 
-#Preview {
-    HomeView(viewModel: .make())
-        .applyTheme(.euroshop)
+// MARK: - Previews
+
+#Preview("Light") {
+    HomeView(
+        viewModel: DependencyContainer.shared.makeHomeViewModel()
+    )
+    .applyTheme(.euroshop)
+}
+
+#Preview("Dark") {
+    HomeView(
+        viewModel: DependencyContainer.shared.makeHomeViewModel()
+    )
+    .applyTheme(.euroshop)
+    .preferredColorScheme(.dark)
 }

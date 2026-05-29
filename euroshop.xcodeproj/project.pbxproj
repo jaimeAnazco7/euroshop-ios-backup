@@ -5,6 +5,7 @@
 	};
 	objectVersion = 60;
 	objects = {
+
 /* Begin PBXBuildFile section */
 		1FA0000000000000000000000000AA01 /* Euroshop/App/EuroshopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB01 /* Euroshop/App/EuroshopApp.swift */; };
 		1FA0000000000000000000000000AA02 /* Euroshop/App/RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB02 /* Euroshop/App/RootView.swift */; };
@@ -14,12 +15,11 @@
 		1FA0000000000000000000000000AA06 /* Euroshop/Navigation/AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB06 /* Euroshop/Navigation/AppRouter.swift */; };
 		1FA0000000000000000000000000AA10 /* LoadingSplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB10 /* LoadingSplashView.swift */; };
 		1FA0000000000000000000000000AA12 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB12 /* OnboardingView.swift */; };
-		1FA0000000000000000000000000AA13 /* RootViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB13 /* RootViewModel.swift */; };
-		1FA0000000000000000000000000AA14 /* SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB14 /* SessionManager.swift */; };
-		1FA0000000000000000000000000AA20 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB20 /* Assets.xcassets */; };
+		1FA0000000000000000000000000AA13 /* Euroshop/App/RootViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB13 /* Euroshop/App/RootViewModel.swift */; };
+		1FA0000000000000000000000000AA14 /* Euroshop/App/SessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB14 /* Euroshop/App/SessionManager.swift */; };
+		1FA0000000000000000000000000AA20 /* Euroshop/Resources/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1FA0000000000000000000000000BB20 /* Euroshop/Resources/Assets.xcassets */; };
 		22B173092FAA6A4D00DBB781 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 22B173082FAA6A4D00DBB781 /* DesignSystem */; };
 		22B1730C2FAA6A7100DBB781 /* UIComponents in Frameworks */ = {isa = PBXBuildFile; productRef = 22B1730B2FAA6A7100DBB781 /* UIComponents */; };
-		22EA6C2E2FAA6C0400B810F0 /* AuthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C1F2FAA6C0400B810F0 /* AuthSession.swift */; };
 		22EA6C2F2FAA6C0400B810F0 /* LoginRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C162FAA6C0400B810F0 /* LoginRequestDTO.swift */; };
 		22EA6C302FAA6C0400B810F0 /* AuthError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C212FAA6C0400B810F0 /* AuthError.swift */; };
 		22EA6C322FAA6C0400B810F0 /* AuthRemoteDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C132FAA6C0400B810F0 /* AuthRemoteDataSource.swift */; };
@@ -48,44 +48,28 @@
 		22EA6C852FAC67C000B810F0 /* RegisterUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C812FAC67C000B810F0 /* RegisterUseCase.swift */; };
 		22EA6C862FAC67C000B810F0 /* RequestPasswordResetUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C822FAC67C000B810F0 /* RequestPasswordResetUseCase.swift */; };
 		22EA6C882FAC67D100B810F0 /* RegisterCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */; };
-		BA0002000000000000000001 /* Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000001 /* Vehicle.swift */; };
-		BA0002000000000000000002 /* VehicleRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000002 /* VehicleRepository.swift */; };
-		BA0002000000000000000003 /* GetVehiclesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000003 /* GetVehiclesUseCase.swift */; };
-		BA0002000000000000000004 /* VehicleMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000004 /* VehicleMockDataSource.swift */; };
-		BA0002000000000000000005 /* VehicleRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000005 /* VehicleRepositoryImpl.swift */; };
-		BA0002000000000000000006 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000006 /* HomeView.swift */; };
-		BA0002000000000000000007 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000007 /* HomeViewModel.swift */; };
-		BA0002000000000000000008 /* VehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000008 /* VehiclePickerSheet.swift */; };
-		BA000200000000000000000B /* MapExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000000B /* MapExploreView.swift */; };
-		BA000200000000000000000C /* MapExploreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000000C /* MapExploreViewModel.swift */; };
-		BA0002000000000000000009 /* HomeStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000009 /* HomeStartView.swift */; };
-		BA0002000000000000000010 /* HomeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000010 /* HomeDashboardView.swift */; };
-		BA0002000000000000000011 /* VehicleChangeLoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */; };
-		BA0002000000000000000012 /* SideMenuItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000012 /* SideMenuItem.swift */; };
-		BA0002000000000000000013 /* SideMenuDrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000013 /* SideMenuDrawerView.swift */; };
-		BA0002000000000000000014 /* GarageOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000014 /* GarageOverview.swift */; };
-		BA0002000000000000000015 /* GarageOverviewRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000015 /* GarageOverviewRepository.swift */; };
-		BA0002000000000000000016 /* GarageOverviewMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000016 /* GarageOverviewMockDataSource.swift */; };
-		BA0002000000000000000017 /* GarageOverviewRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000017 /* GarageOverviewRepositoryImpl.swift */; };
-		BA0002000000000000000018 /* GetGarageOverviewUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000018 /* GetGarageOverviewUseCase.swift */; };
-		BA0002000000000000000019 /* GarageGeneralInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000019 /* GarageGeneralInfoView.swift */; };
-		BA000200000000000000001A /* GarageGeneralInfoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000001A /* GarageGeneralInfoViewModel.swift */; };
-		BA000200000000000000001B /* GarageVehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000001B /* GarageVehiclePickerSheet.swift */; };
-		BA0002000000000000000020 /* AddVehicleUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000020 /* AddVehicleUseCase.swift */; };
-		BA0002000000000000000021 /* GarageAddVehicleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000021 /* GarageAddVehicleView.swift */; };
-		BA0002000000000000000022 /* GarageAddVehicleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000022 /* GarageAddVehicleViewModel.swift */; };
-		BA0002000000000000000023 /* GarageAddVehicleSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000023 /* GarageAddVehicleSuccessView.swift */; };
-		BA0002000000000000000024 /* ProfileNotificationPreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000024 /* ProfileNotificationPreference.swift */; };
-		BA0002000000000000000025 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000025 /* ProfileView.swift */; };
-		BA0002000000000000000026 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000026 /* ProfileViewModel.swift */; };
-		WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000001 /* WorkshopServiceCategory.swift */; };
-		WC0002000000000000000002 /* Workshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000002 /* Workshop.swift */; };
-		WC0002000000000000000003 /* WorkshopRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000003 /* WorkshopRepository.swift */; };
-		WC0002000000000000000004 /* GetNearbyWorkshopsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000004 /* GetNearbyWorkshopsUseCase.swift */; };
-		WC0002000000000000000005 /* WorkshopMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000005 /* WorkshopMockDataSource.swift */; };
-		WC0002000000000000000006 /* WorkshopRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000006 /* WorkshopRepositoryImpl.swift */; };
-		WC0002000000000000000007 /* WorkshopsNearbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000007 /* WorkshopsNearbyView.swift */; };
-		WC0002000000000000000008 /* WorkshopsNearbyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000008 /* WorkshopsNearbyViewModel.swift */; };
+		2915B9212FC1009200AEAB63 /* SharedDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B9202FC1009200AEAB63 /* SharedDomain */; };
+		2915B9242FC1009800AEAB63 /* Preferences in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B9232FC1009800AEAB63 /* Preferences */; };
+		2915B9272FC100AD00AEAB63 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B9262FC100AD00AEAB63 /* Storage */; };
+		2915B92A2FC100B400AEAB63 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B9292FC100B400AEAB63 /* Networking */; };
+		2915B92D2FC100C300AEAB63 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B92C2FC100C300AEAB63 /* DesignSystem */; };
+		2915B9302FC100D700AEAB63 /* UIComponents in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B92F2FC100D700AEAB63 /* UIComponents */; };
+		2915B9332FC1012600AEAB63 /* Authentication in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B9322FC1012600AEAB63 /* Authentication */; };
+		2965D7352FBEEFA4001EC6AA /* Logging in Frameworks */ = {isa = PBXBuildFile; productRef = 2965D7342FBEEFA4001EC6AA /* Logging */; };
+		2965D7382FBEEFB9001EC6AA /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 2965D7372FBEEFB9001EC6AA /* Storage */; };
+		2965D73B2FBEF387001EC6AA /* Authentication in Frameworks */ = {isa = PBXBuildFile; productRef = 2965D73A2FBEF387001EC6AA /* Authentication */; };
+		2965D73E2FBEFE47001EC6AA /* Preferences in Frameworks */ = {isa = PBXBuildFile; productRef = 2965D73D2FBEFE47001EC6AA /* Preferences */; };
+		2965D7402FC0E136001EC6AA /* ForgotPasswordResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2965D73F2FC0E12A001EC6AA /* ForgotPasswordResponseDTO.swift */; };
+		2965D7422FC0E1EC001EC6AA /* ResetPasswordResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2965D7412FC0E1E6001EC6AA /* ResetPasswordResponseDTO.swift */; };
+		2965D7452FC0EB2D001EC6AA /* SharedDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 2965D7442FC0EB2D001EC6AA /* SharedDomain */; };
+		2965D7472FC0F569001EC6AA /* AuthErrorMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2965D7462FC0F55F001EC6AA /* AuthErrorMapper.swift */; };
+		298F200B2FC4F9910058B9C7 /* DeviceInfo in Frameworks */ = {isa = PBXBuildFile; productRef = 298F200A2FC4F9910058B9C7 /* DeviceInfo */; };
+		298F20112FC572CE0058B9C7 /* LogoutRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298F20102FC572C80058B9C7 /* LogoutRequestDTO.swift */; };
+		298F20132FC574070058B9C7 /* LogoutUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298F20122FC574020058B9C7 /* LogoutUseCase.swift */; };
+		29AC453D2FBE111100960B88 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = 29AC453C2FBE111100960B88 /* Networking */; };
+		29AC453F2FBE14CE00960B88 /* AuthEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29AC453E2FBE14C900960B88 /* AuthEndpoint.swift */; };
+		29AD8D762FC94ABE002177D5 /* AppConfiguration in Frameworks */ = {isa = PBXBuildFile; productRef = 29AD8D752FC94ABE002177D5 /* AppConfiguration */; };
+		29B1BD5C2FC9825000F0F8AC /* Maps in Frameworks */ = {isa = PBXBuildFile; productRef = 29B1BD5B2FC9825000F0F8AC /* Maps */; };
 		AB0002000000000000000001 /* AppointmentAdvisor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000001 /* AppointmentAdvisor.swift */; };
 		AB0002000000000000000002 /* AppointmentWorkshopSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000002 /* AppointmentWorkshopSnapshot.swift */; };
 		AB0002000000000000000003 /* AppointmentBookingDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0001000000000000000003 /* AppointmentBookingDraft.swift */; };
@@ -117,6 +101,36 @@
 		AH0002000000000000000008 /* AppointmentHistoryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */; };
 		AH0002000000000000000009 /* AppointmentHistoryDetailExpandedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */; };
 		AH0002000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */; };
+		BA0002000000000000000001 /* Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000001 /* Vehicle.swift */; };
+		BA0002000000000000000002 /* VehicleRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000002 /* VehicleRepository.swift */; };
+		BA0002000000000000000003 /* GetVehiclesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000003 /* GetVehiclesUseCase.swift */; };
+		BA0002000000000000000004 /* VehicleMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000004 /* VehicleMockDataSource.swift */; };
+		BA0002000000000000000005 /* VehicleRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000005 /* VehicleRepositoryImpl.swift */; };
+		BA0002000000000000000006 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000006 /* HomeView.swift */; };
+		BA0002000000000000000007 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000007 /* HomeViewModel.swift */; };
+		BA0002000000000000000008 /* VehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000008 /* VehiclePickerSheet.swift */; };
+		BA0002000000000000000009 /* HomeStartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000009 /* HomeStartView.swift */; };
+		BA000200000000000000000B /* MapExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000000B /* MapExploreView.swift */; };
+		BA000200000000000000000C /* MapExploreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000000C /* MapExploreViewModel.swift */; };
+		BA0002000000000000000010 /* HomeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000010 /* HomeDashboardView.swift */; };
+		BA0002000000000000000011 /* VehicleChangeLoadingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */; };
+		BA0002000000000000000012 /* SideMenuItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000012 /* SideMenuItem.swift */; };
+		BA0002000000000000000013 /* SideMenuDrawerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000013 /* SideMenuDrawerView.swift */; };
+		BA0002000000000000000014 /* GarageOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000014 /* GarageOverview.swift */; };
+		BA0002000000000000000015 /* GarageOverviewRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000015 /* GarageOverviewRepository.swift */; };
+		BA0002000000000000000016 /* GarageOverviewMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000016 /* GarageOverviewMockDataSource.swift */; };
+		BA0002000000000000000017 /* GarageOverviewRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000017 /* GarageOverviewRepositoryImpl.swift */; };
+		BA0002000000000000000018 /* GetGarageOverviewUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000018 /* GetGarageOverviewUseCase.swift */; };
+		BA0002000000000000000019 /* GarageGeneralInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000019 /* GarageGeneralInfoView.swift */; };
+		BA000200000000000000001A /* GarageGeneralInfoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000001A /* GarageGeneralInfoViewModel.swift */; };
+		BA000200000000000000001B /* GarageVehiclePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000100000000000000001B /* GarageVehiclePickerSheet.swift */; };
+		BA0002000000000000000020 /* AddVehicleUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000020 /* AddVehicleUseCase.swift */; };
+		BA0002000000000000000021 /* GarageAddVehicleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000021 /* GarageAddVehicleView.swift */; };
+		BA0002000000000000000022 /* GarageAddVehicleViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000022 /* GarageAddVehicleViewModel.swift */; };
+		BA0002000000000000000023 /* GarageAddVehicleSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000023 /* GarageAddVehicleSuccessView.swift */; };
+		BA0002000000000000000024 /* ProfileNotificationPreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000024 /* ProfileNotificationPreference.swift */; };
+		BA0002000000000000000025 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000025 /* ProfileView.swift */; };
+		BA0002000000000000000026 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000026 /* ProfileViewModel.swift */; };
 		CP0002000000000000000001 /* Coupon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000001 /* Coupon.swift */; };
 		CP0002000000000000000002 /* CouponListTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000002 /* CouponListTab.swift */; };
 		CP0002000000000000000003 /* Coupon+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000003 /* Coupon+Formatting.swift */; };
@@ -129,6 +143,14 @@
 		CP000200000000000000000A /* CouponCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000A /* CouponCardView.swift */; };
 		CP000200000000000000000B /* MyCouponsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000B /* MyCouponsView.swift */; };
 		CP000200000000000000000C /* MyCouponsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000C /* MyCouponsViewModel.swift */; };
+		WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000001 /* WorkshopServiceCategory.swift */; };
+		WC0002000000000000000002 /* Workshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000002 /* Workshop.swift */; };
+		WC0002000000000000000003 /* WorkshopRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000003 /* WorkshopRepository.swift */; };
+		WC0002000000000000000004 /* GetNearbyWorkshopsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000004 /* GetNearbyWorkshopsUseCase.swift */; };
+		WC0002000000000000000005 /* WorkshopMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000005 /* WorkshopMockDataSource.swift */; };
+		WC0002000000000000000006 /* WorkshopRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000006 /* WorkshopRepositoryImpl.swift */; };
+		WC0002000000000000000007 /* WorkshopsNearbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000007 /* WorkshopsNearbyView.swift */; };
+		WC0002000000000000000008 /* WorkshopsNearbyViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000008 /* WorkshopsNearbyViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -138,12 +160,11 @@
 		1FA0000000000000000000000000BB04 /* Euroshop/App/AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/AppEnvironment.swift; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000BB05 /* Euroshop/Navigation/AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRoute.swift; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000BB06 /* Euroshop/Navigation/AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/Navigation/AppRouter.swift; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000BB07 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Euroshop/SupportingFiles/Info.plist; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000BB10 /* LoadingSplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingSplashView.swift; sourceTree = "<group>"; };
 		1FA0000000000000000000000000BB12 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		1FA0000000000000000000000000BB13 /* RootViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/RootViewModel.swift; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000BB14 /* SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/SessionManager.swift; sourceTree = SOURCE_ROOT; };
-		1FA0000000000000000000000000BB20 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Euroshop/Resources/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB13 /* Euroshop/App/RootViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/RootViewModel.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB14 /* Euroshop/App/SessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Euroshop/App/SessionManager.swift; sourceTree = SOURCE_ROOT; };
+		1FA0000000000000000000000000BB20 /* Euroshop/Resources/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Euroshop/Resources/Assets.xcassets; sourceTree = SOURCE_ROOT; };
 		1FA0000000000000000000000000CC01 /* Euroshop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Euroshop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		22EA6C132FAA6C0400B810F0 /* AuthRemoteDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRemoteDataSource.swift; sourceTree = "<group>"; };
 		22EA6C162FAA6C0400B810F0 /* LoginRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginRequestDTO.swift; sourceTree = "<group>"; };
@@ -151,7 +172,6 @@
 		22EA6C192FAA6C0400B810F0 /* AuthMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthMapper.swift; sourceTree = "<group>"; };
 		22EA6C1B2FAA6C0400B810F0 /* AuthRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRepositoryImpl.swift; sourceTree = "<group>"; };
 		22EA6C1E2FAA6C0400B810F0 /* AuthCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthCredentials.swift; sourceTree = "<group>"; };
-		22EA6C1F2FAA6C0400B810F0 /* AuthSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSession.swift; sourceTree = "<group>"; };
 		22EA6C212FAA6C0400B810F0 /* AuthError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthError.swift; sourceTree = "<group>"; };
 		22EA6C232FAA6C0400B810F0 /* AuthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRepository.swift; sourceTree = "<group>"; };
 		22EA6C252FAA6C0400B810F0 /* LoginUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginUseCase.swift; sourceTree = "<group>"; };
@@ -174,44 +194,13 @@
 		22EA6C822FAC67C000B810F0 /* RequestPasswordResetUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestPasswordResetUseCase.swift; sourceTree = "<group>"; };
 		22EA6C832FAC67C000B810F0 /* ResetPasswordUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordUseCase.swift; sourceTree = "<group>"; };
 		22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterCredentials.swift; sourceTree = "<group>"; };
-		BA0001000000000000000001 /* Vehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vehicle.swift; sourceTree = "<group>"; };
-		BA0001000000000000000002 /* VehicleRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleRepository.swift; sourceTree = "<group>"; };
-		BA0001000000000000000003 /* GetVehiclesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetVehiclesUseCase.swift; sourceTree = "<group>"; };
-		BA0001000000000000000004 /* VehicleMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleMockDataSource.swift; sourceTree = "<group>"; };
-		BA0001000000000000000005 /* VehicleRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleRepositoryImpl.swift; sourceTree = "<group>"; };
-		BA0001000000000000000006 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		BA0001000000000000000007 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
-		BA0001000000000000000008 /* VehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclePickerSheet.swift; sourceTree = "<group>"; };
-		BA000100000000000000000B /* MapExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreView.swift; sourceTree = "<group>"; };
-		BA000100000000000000000C /* MapExploreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreViewModel.swift; sourceTree = "<group>"; };
-		BA0001000000000000000009 /* HomeStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStartView.swift; sourceTree = "<group>"; };
-		BA0001000000000000000010 /* HomeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboardView.swift; sourceTree = "<group>"; };
-		BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleChangeLoadingOverlay.swift; sourceTree = "<group>"; };
-		BA0001000000000000000012 /* SideMenuItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuItem.swift; sourceTree = "<group>"; };
-		BA0001000000000000000013 /* SideMenuDrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuDrawerView.swift; sourceTree = "<group>"; };
-		BA0001000000000000000014 /* GarageOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverview.swift; sourceTree = "<group>"; };
-		BA0001000000000000000015 /* GarageOverviewRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverviewRepository.swift; sourceTree = "<group>"; };
-		BA0001000000000000000016 /* GarageOverviewMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverviewMockDataSource.swift; sourceTree = "<group>"; };
-		BA0001000000000000000017 /* GarageOverviewRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverviewRepositoryImpl.swift; sourceTree = "<group>"; };
-		BA0001000000000000000018 /* GetGarageOverviewUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetGarageOverviewUseCase.swift; sourceTree = "<group>"; };
-		BA0001000000000000000019 /* GarageGeneralInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageGeneralInfoView.swift; sourceTree = "<group>"; };
-		BA000100000000000000001A /* GarageGeneralInfoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageGeneralInfoViewModel.swift; sourceTree = "<group>"; };
-		BA000100000000000000001B /* GarageVehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageVehiclePickerSheet.swift; sourceTree = "<group>"; };
-		BA0001000000000000000020 /* AddVehicleUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddVehicleUseCase.swift; sourceTree = "<group>"; };
-		BA0001000000000000000021 /* GarageAddVehicleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageAddVehicleView.swift; sourceTree = "<group>"; };
-		BA0001000000000000000022 /* GarageAddVehicleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageAddVehicleViewModel.swift; sourceTree = "<group>"; };
-		BA0001000000000000000023 /* GarageAddVehicleSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageAddVehicleSuccessView.swift; sourceTree = "<group>"; };
-		BA0001000000000000000024 /* ProfileNotificationPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileNotificationPreference.swift; sourceTree = "<group>"; };
-		BA0001000000000000000025 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
-		BA0001000000000000000026 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
-		WC0001000000000000000001 /* WorkshopServiceCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopServiceCategory.swift; sourceTree = "<group>"; };
-		WC0001000000000000000002 /* Workshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workshop.swift; sourceTree = "<group>"; };
-		WC0001000000000000000003 /* WorkshopRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopRepository.swift; sourceTree = "<group>"; };
-		WC0001000000000000000004 /* GetNearbyWorkshopsUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNearbyWorkshopsUseCase.swift; sourceTree = "<group>"; };
-		WC0001000000000000000005 /* WorkshopMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopMockDataSource.swift; sourceTree = "<group>"; };
-		WC0001000000000000000006 /* WorkshopRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopRepositoryImpl.swift; sourceTree = "<group>"; };
-		WC0001000000000000000007 /* WorkshopsNearbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopsNearbyView.swift; sourceTree = "<group>"; };
-		WC0001000000000000000008 /* WorkshopsNearbyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopsNearbyViewModel.swift; sourceTree = "<group>"; };
+		2915B9342FC1021C00AEAB63 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2965D73F2FC0E12A001EC6AA /* ForgotPasswordResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordResponseDTO.swift; sourceTree = "<group>"; };
+		2965D7412FC0E1E6001EC6AA /* ResetPasswordResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordResponseDTO.swift; sourceTree = "<group>"; };
+		2965D7462FC0F55F001EC6AA /* AuthErrorMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthErrorMapper.swift; sourceTree = "<group>"; };
+		298F20102FC572C80058B9C7 /* LogoutRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoutRequestDTO.swift; sourceTree = "<group>"; };
+		298F20122FC574020058B9C7 /* LogoutUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoutUseCase.swift; sourceTree = "<group>"; };
+		29AC453E2FBE14C900960B88 /* AuthEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthEndpoint.swift; sourceTree = "<group>"; };
 		AB0001000000000000000001 /* AppointmentAdvisor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentAdvisor.swift; sourceTree = "<group>"; };
 		AB0001000000000000000002 /* AppointmentWorkshopSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentWorkshopSnapshot.swift; sourceTree = "<group>"; };
 		AB0001000000000000000003 /* AppointmentBookingDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentBookingDraft.swift; sourceTree = "<group>"; };
@@ -243,6 +232,36 @@
 		AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailViewModel.swift; sourceTree = "<group>"; };
 		AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedView.swift; sourceTree = "<group>"; };
 		AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedViewModel.swift; sourceTree = "<group>"; };
+		BA0001000000000000000001 /* Vehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vehicle.swift; sourceTree = "<group>"; };
+		BA0001000000000000000002 /* VehicleRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleRepository.swift; sourceTree = "<group>"; };
+		BA0001000000000000000003 /* GetVehiclesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetVehiclesUseCase.swift; sourceTree = "<group>"; };
+		BA0001000000000000000004 /* VehicleMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleMockDataSource.swift; sourceTree = "<group>"; };
+		BA0001000000000000000005 /* VehicleRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleRepositoryImpl.swift; sourceTree = "<group>"; };
+		BA0001000000000000000006 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000007 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		BA0001000000000000000008 /* VehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehiclePickerSheet.swift; sourceTree = "<group>"; };
+		BA0001000000000000000009 /* HomeStartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeStartView.swift; sourceTree = "<group>"; };
+		BA000100000000000000000B /* MapExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreView.swift; sourceTree = "<group>"; };
+		BA000100000000000000000C /* MapExploreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExploreViewModel.swift; sourceTree = "<group>"; };
+		BA0001000000000000000010 /* HomeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboardView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleChangeLoadingOverlay.swift; sourceTree = "<group>"; };
+		BA0001000000000000000012 /* SideMenuItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuItem.swift; sourceTree = "<group>"; };
+		BA0001000000000000000013 /* SideMenuDrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuDrawerView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000014 /* GarageOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverview.swift; sourceTree = "<group>"; };
+		BA0001000000000000000015 /* GarageOverviewRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverviewRepository.swift; sourceTree = "<group>"; };
+		BA0001000000000000000016 /* GarageOverviewMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverviewMockDataSource.swift; sourceTree = "<group>"; };
+		BA0001000000000000000017 /* GarageOverviewRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageOverviewRepositoryImpl.swift; sourceTree = "<group>"; };
+		BA0001000000000000000018 /* GetGarageOverviewUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetGarageOverviewUseCase.swift; sourceTree = "<group>"; };
+		BA0001000000000000000019 /* GarageGeneralInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageGeneralInfoView.swift; sourceTree = "<group>"; };
+		BA000100000000000000001A /* GarageGeneralInfoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageGeneralInfoViewModel.swift; sourceTree = "<group>"; };
+		BA000100000000000000001B /* GarageVehiclePickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageVehiclePickerSheet.swift; sourceTree = "<group>"; };
+		BA0001000000000000000020 /* AddVehicleUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddVehicleUseCase.swift; sourceTree = "<group>"; };
+		BA0001000000000000000021 /* GarageAddVehicleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageAddVehicleView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000022 /* GarageAddVehicleViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageAddVehicleViewModel.swift; sourceTree = "<group>"; };
+		BA0001000000000000000023 /* GarageAddVehicleSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageAddVehicleSuccessView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000024 /* ProfileNotificationPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileNotificationPreference.swift; sourceTree = "<group>"; };
+		BA0001000000000000000025 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		BA0001000000000000000026 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
 		CP0001000000000000000001 /* Coupon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coupon.swift; sourceTree = "<group>"; };
 		CP0001000000000000000002 /* CouponListTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponListTab.swift; sourceTree = "<group>"; };
 		CP0001000000000000000003 /* Coupon+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Coupon+Formatting.swift"; sourceTree = "<group>"; };
@@ -255,6 +274,14 @@
 		CP000100000000000000000A /* CouponCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponCardView.swift; sourceTree = "<group>"; };
 		CP000100000000000000000B /* MyCouponsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyCouponsView.swift; sourceTree = "<group>"; };
 		CP000100000000000000000C /* MyCouponsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyCouponsViewModel.swift; sourceTree = "<group>"; };
+		WC0001000000000000000001 /* WorkshopServiceCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopServiceCategory.swift; sourceTree = "<group>"; };
+		WC0001000000000000000002 /* Workshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workshop.swift; sourceTree = "<group>"; };
+		WC0001000000000000000003 /* WorkshopRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopRepository.swift; sourceTree = "<group>"; };
+		WC0001000000000000000004 /* GetNearbyWorkshopsUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetNearbyWorkshopsUseCase.swift; sourceTree = "<group>"; };
+		WC0001000000000000000005 /* WorkshopMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopMockDataSource.swift; sourceTree = "<group>"; };
+		WC0001000000000000000006 /* WorkshopRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopRepositoryImpl.swift; sourceTree = "<group>"; };
+		WC0001000000000000000007 /* WorkshopsNearbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopsNearbyView.swift; sourceTree = "<group>"; };
+		WC0001000000000000000008 /* WorkshopsNearbyViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopsNearbyViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -262,8 +289,24 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2965D73E2FBEFE47001EC6AA /* Preferences in Frameworks */,
+				29B1BD5C2FC9825000F0F8AC /* Maps in Frameworks */,
+				2915B9242FC1009800AEAB63 /* Preferences in Frameworks */,
+				2915B9332FC1012600AEAB63 /* Authentication in Frameworks */,
+				2915B9272FC100AD00AEAB63 /* Storage in Frameworks */,
+				29AC453D2FBE111100960B88 /* Networking in Frameworks */,
 				22B1730C2FAA6A7100DBB781 /* UIComponents in Frameworks */,
+				29AD8D762FC94ABE002177D5 /* AppConfiguration in Frameworks */,
+				298F200B2FC4F9910058B9C7 /* DeviceInfo in Frameworks */,
+				2965D7452FC0EB2D001EC6AA /* SharedDomain in Frameworks */,
+				2915B92A2FC100B400AEAB63 /* Networking in Frameworks */,
+				2915B9212FC1009200AEAB63 /* SharedDomain in Frameworks */,
+				2965D73B2FBEF387001EC6AA /* Authentication in Frameworks */,
+				2965D7352FBEEFA4001EC6AA /* Logging in Frameworks */,
+				2915B9302FC100D700AEAB63 /* UIComponents in Frameworks */,
+				2965D7382FBEEFB9001EC6AA /* Storage in Frameworks */,
 				22B173092FAA6A4D00DBB781 /* DesignSystem in Frameworks */,
+				2915B92D2FC100C300AEAB63 /* DesignSystem in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -286,6 +329,7 @@
 				1FA0000000000000000000000000EE02 /* App */,
 				1FA0000000000000000000000000EE03 /* Navigation */,
 				1FA0000000000000000000000000EE12 /* Resources */,
+				2915B9352FC1021C00AEAB63 /* SupportingFiles */,
 			);
 			path = Euroshop;
 			sourceTree = SOURCE_ROOT;
@@ -297,8 +341,8 @@
 				1FA0000000000000000000000000BB02 /* Euroshop/App/RootView.swift */,
 				1FA0000000000000000000000000BB03 /* Euroshop/App/DependencyContainer.swift */,
 				1FA0000000000000000000000000BB04 /* Euroshop/App/AppEnvironment.swift */,
-				1FA0000000000000000000000000BB13 /* RootViewModel.swift */,
-				1FA0000000000000000000000000BB14 /* SessionManager.swift */,
+				1FA0000000000000000000000000BB13 /* Euroshop/App/RootViewModel.swift */,
+				1FA0000000000000000000000000BB14 /* Euroshop/App/SessionManager.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -332,7 +376,7 @@
 		1FA0000000000000000000000000EE12 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				1FA0000000000000000000000000BB20 /* Assets.xcassets */,
+				1FA0000000000000000000000000BB20 /* Euroshop/Resources/Assets.xcassets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -355,6 +399,7 @@
 		22EA6C142FAA6C0400B810F0 /* Remote */ = {
 			isa = PBXGroup;
 			children = (
+				29AC453E2FBE14C900960B88 /* AuthEndpoint.swift */,
 				22EA6C132FAA6C0400B810F0 /* AuthRemoteDataSource.swift */,
 			);
 			path = Remote;
@@ -371,10 +416,13 @@
 		22EA6C182FAA6C0400B810F0 /* DTOs */ = {
 			isa = PBXGroup;
 			children = (
+				298F20102FC572C80058B9C7 /* LogoutRequestDTO.swift */,
 				22EA6C792FAC673F00B810F0 /* ForgotPasswordRequestDTO.swift */,
+				2965D73F2FC0E12A001EC6AA /* ForgotPasswordResponseDTO.swift */,
 				22EA6C7A2FAC673F00B810F0 /* RegisterRequestDTO.swift */,
 				22EA6C7B2FAC673F00B810F0 /* RegisterResponseDTO.swift */,
 				22EA6C7C2FAC673F00B810F0 /* ResetPasswordRequestDTO.swift */,
+				2965D7412FC0E1E6001EC6AA /* ResetPasswordResponseDTO.swift */,
 				22EA6C162FAA6C0400B810F0 /* LoginRequestDTO.swift */,
 				22EA6C172FAA6C0400B810F0 /* LoginResponseDTO.swift */,
 			);
@@ -384,6 +432,7 @@
 		22EA6C1A2FAA6C0400B810F0 /* Mappers */ = {
 			isa = PBXGroup;
 			children = (
+				2965D7462FC0F55F001EC6AA /* AuthErrorMapper.swift */,
 				22EA6C192FAA6C0400B810F0 /* AuthMapper.swift */,
 			);
 			path = Mappers;
@@ -413,7 +462,6 @@
 			children = (
 				22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */,
 				22EA6C1E2FAA6C0400B810F0 /* AuthCredentials.swift */,
-				22EA6C1F2FAA6C0400B810F0 /* AuthSession.swift */,
 			);
 			path = Entities;
 			sourceTree = "<group>";
@@ -437,6 +485,7 @@
 		22EA6C262FAA6C0400B810F0 /* UseCases */ = {
 			isa = PBXGroup;
 			children = (
+				298F20122FC574020058B9C7 /* LogoutUseCase.swift */,
 				22EA6C812FAC67C000B810F0 /* RegisterUseCase.swift */,
 				22EA6C822FAC67C000B810F0 /* RequestPasswordResetUseCase.swift */,
 				22EA6C832FAC67C000B810F0 /* ResetPasswordUseCase.swift */,
@@ -483,301 +532,86 @@
 			path = Features;
 			sourceTree = "<group>";
 		};
-		BA0003000000000000000001 /* Garage */ = {
+		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
 			isa = PBXGroup;
 			children = (
-				BA0003000000000000000002 /* Data */,
-				BA0003000000000000000005 /* Domain */,
-				BA0003000000000000000017 /* Presentation */,
-			);
-			path = Garage;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000002 /* Data */ = {
-			isa = PBXGroup;
-			children = (
-				BA0003000000000000000003 /* DataSources */,
-				BA0003000000000000000004 /* Repositories */,
-			);
-			path = Data;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000003 /* DataSources */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000004 /* VehicleMockDataSource.swift */,
-				BA0001000000000000000016 /* GarageOverviewMockDataSource.swift */,
-			);
-			path = DataSources;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000004 /* Repositories */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000005 /* VehicleRepositoryImpl.swift */,
-				BA0001000000000000000017 /* GarageOverviewRepositoryImpl.swift */,
-			);
-			path = Repositories;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000005 /* Domain */ = {
-			isa = PBXGroup;
-			children = (
-				BA0003000000000000000006 /* Entities */,
-				BA0003000000000000000007 /* Repositories */,
-				BA0003000000000000000008 /* UseCases */,
-			);
-			path = Domain;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000006 /* Entities */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000001 /* Vehicle.swift */,
-				BA0001000000000000000014 /* GarageOverview.swift */,
-			);
-			path = Entities;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000007 /* Repositories */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000002 /* VehicleRepository.swift */,
-				BA0001000000000000000015 /* GarageOverviewRepository.swift */,
-			);
-			path = Repositories;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000008 /* UseCases */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000003 /* GetVehiclesUseCase.swift */,
-				BA0001000000000000000018 /* GetGarageOverviewUseCase.swift */,
-				BA0001000000000000000020 /* AddVehicleUseCase.swift */,
-			);
-			path = UseCases;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000017 /* Presentation */ = {
-			isa = PBXGroup;
-			children = (
-				BA0003000000000000000018 /* GarageGeneralInfo */,
-				BA0003000000000000000020 /* GarageAddVehicle */,
-			);
-			path = Presentation;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000020 /* GarageAddVehicle */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000021 /* GarageAddVehicleView.swift */,
-				BA0001000000000000000022 /* GarageAddVehicleViewModel.swift */,
-				BA0001000000000000000023 /* GarageAddVehicleSuccessView.swift */,
-			);
-			path = GarageAddVehicle;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000018 /* GarageGeneralInfo */ = {
-			isa = PBXGroup;
-			children = (
-				BA0003000000000000000019 /* Components */,
-				BA0001000000000000000019 /* GarageGeneralInfoView.swift */,
-				BA000100000000000000001A /* GarageGeneralInfoViewModel.swift */,
-			);
-			path = GarageGeneralInfo;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000019 /* Components */ = {
-			isa = PBXGroup;
-			children = (
-				BA000100000000000000001B /* GarageVehiclePickerSheet.swift */,
+				22EA6C5B2FAC66BA00B810F0 /* AuthTextField.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
 		};
-		BA0003000000000000000028 /* Profile */ = {
+		22EA6C5F2FAC66BA00B810F0 /* ForgotPassword */ = {
 			isa = PBXGroup;
 			children = (
-				BA0003000000000000000029 /* Domain */,
-				BA000300000000000000002A /* Presentation */,
+				22EA6C5D2FAC66BA00B810F0 /* ForgotPasswordView.swift */,
+				22EA6C5E2FAC66BA00B810F0 /* ForgotPasswordViewModel.swift */,
 			);
-			path = Profile;
+			path = ForgotPassword;
 			sourceTree = "<group>";
 		};
-		BA0003000000000000000029 /* Domain */ = {
+		22EA6C612FAC66BA00B810F0 /* ForgotPasswordConfirmation */ = {
 			isa = PBXGroup;
 			children = (
-				BA000300000000000000002B /* Entities */,
+				22EA6C602FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift */,
 			);
-			path = Domain;
+			path = ForgotPasswordConfirmation;
 			sourceTree = "<group>";
 		};
-		BA000300000000000000002B /* Entities */ = {
+		22EA6C642FAC66BA00B810F0 /* Login */ = {
 			isa = PBXGroup;
 			children = (
-				BA0001000000000000000024 /* ProfileNotificationPreference.swift */,
+				22EA6C622FAC66BA00B810F0 /* LoginView.swift */,
+				22EA6C632FAC66BA00B810F0 /* LoginViewModel.swift */,
 			);
-			path = Entities;
+			path = Login;
 			sourceTree = "<group>";
 		};
-		BA000300000000000000002A /* Presentation */ = {
+		22EA6C672FAC66BA00B810F0 /* Register */ = {
 			isa = PBXGroup;
 			children = (
-				BA0001000000000000000025 /* ProfileView.swift */,
-				BA0001000000000000000026 /* ProfileViewModel.swift */,
+				22EA6C652FAC66BA00B810F0 /* RegisterView.swift */,
+				22EA6C662FAC66BA00B810F0 /* RegisterViewModel.swift */,
+			);
+			path = Register;
+			sourceTree = "<group>";
+		};
+		22EA6C6A2FAC66BA00B810F0 /* ResetPassword */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C682FAC66BA00B810F0 /* ResetPasswordView.swift */,
+				22EA6C692FAC66BA00B810F0 /* ResetPasswordViewModel.swift */,
+			);
+			path = ResetPassword;
+			sourceTree = "<group>";
+		};
+		22EA6C6C2FAC66BA00B810F0 /* TermsAndConditions */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C6B2FAC66BA00B810F0 /* TermsAndConditionsView.swift */,
+			);
+			path = TermsAndConditions;
+			sourceTree = "<group>";
+		};
+		22EA6C6D2FAC66BA00B810F0 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				22EA6C5C2FAC66BA00B810F0 /* Components */,
+				22EA6C5F2FAC66BA00B810F0 /* ForgotPassword */,
+				22EA6C612FAC66BA00B810F0 /* ForgotPasswordConfirmation */,
+				22EA6C642FAC66BA00B810F0 /* Login */,
+				22EA6C672FAC66BA00B810F0 /* Register */,
+				22EA6C6A2FAC66BA00B810F0 /* ResetPassword */,
+				22EA6C6C2FAC66BA00B810F0 /* TermsAndConditions */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
 		};
-		BA0003000000000000000009 /* Home */ = {
+		2915B9352FC1021C00AEAB63 /* SupportingFiles */ = {
 			isa = PBXGroup;
 			children = (
-				BA0003000000000000000010 /* Presentation */,
+				2915B9342FC1021C00AEAB63 /* Info.plist */,
 			);
-			path = Home;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000010 /* Presentation */ = {
-			isa = PBXGroup;
-			children = (
-				BA0003000000000000000011 /* Components */,
-				BA0003000000000000000016 /* SideMenu */,
-				BA0003000000000000000014 /* HomeStart */,
-				BA0003000000000000000015 /* HomeDashboard */,
-				BA0001000000000000000006 /* HomeView.swift */,
-				BA0001000000000000000007 /* HomeViewModel.swift */,
-			);
-			path = Presentation;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000011 /* Components */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000008 /* VehiclePickerSheet.swift */,
-				BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */,
-			);
-			path = Components;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000012 /* InteractiveMap */ = {
-			isa = PBXGroup;
-			children = (
-				BA0003000000000000000013 /* Presentation */,
-			);
-			path = InteractiveMap;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000013 /* Presentation */ = {
-			isa = PBXGroup;
-			children = (
-				BA000100000000000000000B /* MapExploreView.swift */,
-				BA000100000000000000000C /* MapExploreViewModel.swift */,
-			);
-			path = Presentation;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000016 /* SideMenu */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000012 /* SideMenuItem.swift */,
-				BA0001000000000000000013 /* SideMenuDrawerView.swift */,
-			);
-			path = SideMenu;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000014 /* HomeStart */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000009 /* HomeStartView.swift */,
-			);
-			path = HomeStart;
-			sourceTree = "<group>";
-		};
-		BA0003000000000000000015 /* HomeDashboard */ = {
-			isa = PBXGroup;
-			children = (
-				BA0001000000000000000010 /* HomeDashboardView.swift */,
-			);
-			path = HomeDashboard;
-			sourceTree = "<group>";
-		};
-		WC0003000000000000000001 /* Workshops */ = {
-			isa = PBXGroup;
-			children = (
-				WC0003000000000000000002 /* Data */,
-				WC0003000000000000000005 /* Domain */,
-				WC0003000000000000000009 /* Presentation */,
-			);
-			path = Workshops;
-			sourceTree = "<group>";
-		};
-		WC0003000000000000000002 /* Data */ = {
-			isa = PBXGroup;
-			children = (
-				WC0003000000000000000003 /* DataSources */,
-				WC0003000000000000000004 /* Repositories */,
-			);
-			path = Data;
-			sourceTree = "<group>";
-		};
-		WC0003000000000000000003 /* DataSources */ = {
-			isa = PBXGroup;
-			children = (
-				WC0001000000000000000005 /* WorkshopMockDataSource.swift */,
-			);
-			path = DataSources;
-			sourceTree = "<group>";
-		};
-		WC0003000000000000000004 /* Repositories */ = {
-			isa = PBXGroup;
-			children = (
-				WC0001000000000000000006 /* WorkshopRepositoryImpl.swift */,
-			);
-			path = Repositories;
-			sourceTree = "<group>";
-		};
-		WC0003000000000000000005 /* Domain */ = {
-			isa = PBXGroup;
-			children = (
-				WC0003000000000000000006 /* Entities */,
-				WC0003000000000000000007 /* Repositories */,
-				WC0003000000000000000008 /* UseCases */,
-			);
-			path = Domain;
-			sourceTree = "<group>";
-		};
-		WC0003000000000000000006 /* Entities */ = {
-			isa = PBXGroup;
-			children = (
-				WC0001000000000000000001 /* WorkshopServiceCategory.swift */,
-				WC0001000000000000000002 /* Workshop.swift */,
-			);
-			path = Entities;
-			sourceTree = "<group>";
-		};
-		WC0003000000000000000007 /* Repositories */ = {
-			isa = PBXGroup;
-			children = (
-				WC0001000000000000000003 /* WorkshopRepository.swift */,
-			);
-			path = Repositories;
-			sourceTree = "<group>";
-		};
-		WC0003000000000000000008 /* UseCases */ = {
-			isa = PBXGroup;
-			children = (
-				WC0001000000000000000004 /* GetNearbyWorkshopsUseCase.swift */,
-			);
-			path = UseCases;
-			sourceTree = "<group>";
-		};
-		WC0003000000000000000009 /* Presentation */ = {
-			isa = PBXGroup;
-			children = (
-				WC0001000000000000000007 /* WorkshopsNearbyView.swift */,
-				WC0001000000000000000008 /* WorkshopsNearbyViewModel.swift */,
-			);
-			path = Presentation;
+			path = SupportingFiles;
 			sourceTree = "<group>";
 		};
 		AB0003000000000000000001 /* Appointments */ = {
@@ -993,6 +827,224 @@
 			path = DetailExpanded;
 			sourceTree = "<group>";
 		};
+		BA0003000000000000000001 /* Garage */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000002 /* Data */,
+				BA0003000000000000000005 /* Domain */,
+				BA0003000000000000000017 /* Presentation */,
+			);
+			path = Garage;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000002 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000003 /* DataSources */,
+				BA0003000000000000000004 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000003 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000004 /* VehicleMockDataSource.swift */,
+				BA0001000000000000000016 /* GarageOverviewMockDataSource.swift */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000004 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000005 /* VehicleRepositoryImpl.swift */,
+				BA0001000000000000000017 /* GarageOverviewRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000005 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000006 /* Entities */,
+				BA0003000000000000000007 /* Repositories */,
+				BA0003000000000000000008 /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000006 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000001 /* Vehicle.swift */,
+				BA0001000000000000000014 /* GarageOverview.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000007 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000002 /* VehicleRepository.swift */,
+				BA0001000000000000000015 /* GarageOverviewRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000008 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000003 /* GetVehiclesUseCase.swift */,
+				BA0001000000000000000018 /* GetGarageOverviewUseCase.swift */,
+				BA0001000000000000000020 /* AddVehicleUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000009 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000010 /* Presentation */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000010 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000011 /* Components */,
+				BA0003000000000000000016 /* SideMenu */,
+				BA0003000000000000000014 /* HomeStart */,
+				BA0003000000000000000015 /* HomeDashboard */,
+				BA0001000000000000000006 /* HomeView.swift */,
+				BA0001000000000000000007 /* HomeViewModel.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000011 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000008 /* VehiclePickerSheet.swift */,
+				BA0001000000000000000011 /* VehicleChangeLoadingOverlay.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000012 /* InteractiveMap */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000013 /* Presentation */,
+			);
+			path = InteractiveMap;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000013 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				BA000100000000000000000B /* MapExploreView.swift */,
+				BA000100000000000000000C /* MapExploreViewModel.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000014 /* HomeStart */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000009 /* HomeStartView.swift */,
+			);
+			path = HomeStart;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000015 /* HomeDashboard */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000010 /* HomeDashboardView.swift */,
+			);
+			path = HomeDashboard;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000016 /* SideMenu */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000012 /* SideMenuItem.swift */,
+				BA0001000000000000000013 /* SideMenuDrawerView.swift */,
+			);
+			path = SideMenu;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000017 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000018 /* GarageGeneralInfo */,
+				BA0003000000000000000020 /* GarageAddVehicle */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000018 /* GarageGeneralInfo */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000019 /* Components */,
+				BA0001000000000000000019 /* GarageGeneralInfoView.swift */,
+				BA000100000000000000001A /* GarageGeneralInfoViewModel.swift */,
+			);
+			path = GarageGeneralInfo;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000019 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				BA000100000000000000001B /* GarageVehiclePickerSheet.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000020 /* GarageAddVehicle */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000021 /* GarageAddVehicleView.swift */,
+				BA0001000000000000000022 /* GarageAddVehicleViewModel.swift */,
+				BA0001000000000000000023 /* GarageAddVehicleSuccessView.swift */,
+			);
+			path = GarageAddVehicle;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000028 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				BA0003000000000000000029 /* Domain */,
+				BA000300000000000000002A /* Presentation */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		BA0003000000000000000029 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				BA000300000000000000002B /* Entities */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		BA000300000000000000002A /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000025 /* ProfileView.swift */,
+				BA0001000000000000000026 /* ProfileViewModel.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		BA000300000000000000002B /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				BA0001000000000000000024 /* ProfileNotificationPreference.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
 		CP0003000000000000000001 /* Coupons */ = {
 			isa = PBXGroup;
 			children = (
@@ -1092,76 +1144,81 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
-		22EA6C5C2FAC66BA00B810F0 /* Components */ = {
+		WC0003000000000000000001 /* Workshops */ = {
 			isa = PBXGroup;
 			children = (
-				22EA6C5B2FAC66BA00B810F0 /* AuthTextField.swift */,
+				WC0003000000000000000002 /* Data */,
+				WC0003000000000000000005 /* Domain */,
+				WC0003000000000000000009 /* Presentation */,
 			);
-			path = Components;
+			path = Workshops;
 			sourceTree = "<group>";
 		};
-		22EA6C5F2FAC66BA00B810F0 /* ForgotPassword */ = {
+		WC0003000000000000000002 /* Data */ = {
 			isa = PBXGroup;
 			children = (
-				22EA6C5D2FAC66BA00B810F0 /* ForgotPasswordView.swift */,
-				22EA6C5E2FAC66BA00B810F0 /* ForgotPasswordViewModel.swift */,
+				WC0003000000000000000003 /* DataSources */,
+				WC0003000000000000000004 /* Repositories */,
 			);
-			path = ForgotPassword;
+			path = Data;
 			sourceTree = "<group>";
 		};
-		22EA6C612FAC66BA00B810F0 /* ForgotPasswordConfirmation */ = {
+		WC0003000000000000000003 /* DataSources */ = {
 			isa = PBXGroup;
 			children = (
-				22EA6C602FAC66BA00B810F0 /* ForgotPasswordConfirmationView.swift */,
+				WC0001000000000000000005 /* WorkshopMockDataSource.swift */,
 			);
-			path = ForgotPasswordConfirmation;
+			path = DataSources;
 			sourceTree = "<group>";
 		};
-		22EA6C642FAC66BA00B810F0 /* Login */ = {
+		WC0003000000000000000004 /* Repositories */ = {
 			isa = PBXGroup;
 			children = (
-				22EA6C622FAC66BA00B810F0 /* LoginView.swift */,
-				22EA6C632FAC66BA00B810F0 /* LoginViewModel.swift */,
+				WC0001000000000000000006 /* WorkshopRepositoryImpl.swift */,
 			);
-			path = Login;
+			path = Repositories;
 			sourceTree = "<group>";
 		};
-		22EA6C672FAC66BA00B810F0 /* Register */ = {
+		WC0003000000000000000005 /* Domain */ = {
 			isa = PBXGroup;
 			children = (
-				22EA6C652FAC66BA00B810F0 /* RegisterView.swift */,
-				22EA6C662FAC66BA00B810F0 /* RegisterViewModel.swift */,
+				WC0003000000000000000006 /* Entities */,
+				WC0003000000000000000007 /* Repositories */,
+				WC0003000000000000000008 /* UseCases */,
 			);
-			path = Register;
+			path = Domain;
 			sourceTree = "<group>";
 		};
-		22EA6C6A2FAC66BA00B810F0 /* ResetPassword */ = {
+		WC0003000000000000000006 /* Entities */ = {
 			isa = PBXGroup;
 			children = (
-				22EA6C682FAC66BA00B810F0 /* ResetPasswordView.swift */,
-				22EA6C692FAC66BA00B810F0 /* ResetPasswordViewModel.swift */,
+				WC0001000000000000000001 /* WorkshopServiceCategory.swift */,
+				WC0001000000000000000002 /* Workshop.swift */,
 			);
-			path = ResetPassword;
+			path = Entities;
 			sourceTree = "<group>";
 		};
-		22EA6C6C2FAC66BA00B810F0 /* TermsAndConditions */ = {
+		WC0003000000000000000007 /* Repositories */ = {
 			isa = PBXGroup;
 			children = (
-				22EA6C6B2FAC66BA00B810F0 /* TermsAndConditionsView.swift */,
+				WC0001000000000000000003 /* WorkshopRepository.swift */,
 			);
-			path = TermsAndConditions;
+			path = Repositories;
 			sourceTree = "<group>";
 		};
-		22EA6C6D2FAC66BA00B810F0 /* Presentation */ = {
+		WC0003000000000000000008 /* UseCases */ = {
 			isa = PBXGroup;
 			children = (
-				22EA6C5C2FAC66BA00B810F0 /* Components */,
-				22EA6C5F2FAC66BA00B810F0 /* ForgotPassword */,
-				22EA6C612FAC66BA00B810F0 /* ForgotPasswordConfirmation */,
-				22EA6C642FAC66BA00B810F0 /* Login */,
-				22EA6C672FAC66BA00B810F0 /* Register */,
-				22EA6C6A2FAC66BA00B810F0 /* ResetPassword */,
-				22EA6C6C2FAC66BA00B810F0 /* TermsAndConditions */,
+				WC0001000000000000000004 /* GetNearbyWorkshopsUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		WC0003000000000000000009 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				WC0001000000000000000007 /* WorkshopsNearbyView.swift */,
+				WC0001000000000000000008 /* WorkshopsNearbyViewModel.swift */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -1211,8 +1268,16 @@
 			);
 			mainGroup = 1FA0000000000000000000000000DD01;
 			packageReferences = (
-				22B173042FAA688400DBB781 /* XCLocalSwiftPackageReference "Packages/Shared/DesignSystem" */,
-				22B1730A2FAA6A7100DBB781 /* XCLocalSwiftPackageReference "Packages/Shared/UIComponents" */,
+				2915B91F2FC1009200AEAB63 /* XCLocalSwiftPackageReference "Packages/Shared/SharedDomain" */,
+				2915B9222FC1009800AEAB63 /* XCLocalSwiftPackageReference "Packages/Core/Preferences" */,
+				2915B9252FC100AD00AEAB63 /* XCLocalSwiftPackageReference "Packages/Core/Storage" */,
+				2915B9282FC100B400AEAB63 /* XCLocalSwiftPackageReference "Packages/Core/Networking" */,
+				2915B92B2FC100C300AEAB63 /* XCLocalSwiftPackageReference "Packages/Shared/DesignSystem" */,
+				2915B92E2FC100D700AEAB63 /* XCLocalSwiftPackageReference "Packages/Shared/UIComponents" */,
+				2915B9312FC1012600AEAB63 /* XCLocalSwiftPackageReference "Packages/Core/Authentication" */,
+				298F20092FC4F9910058B9C7 /* XCLocalSwiftPackageReference "Packages/Core/DeviceInfo" */,
+				29AD8D742FC94ABE002177D5 /* XCLocalSwiftPackageReference "Packages/Core/AppConfiguration" */,
+				29B1BD5A2FC9825000F0F8AC /* XCLocalSwiftPackageReference "Packages/Core/Maps" */,
 			);
 			productRefGroup = 1FA0000000000000000000000000FF01 /* Products */;
 			projectDirPath = "";
@@ -1228,7 +1293,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1FA0000000000000000000000000AA20 /* Assets.xcassets in Resources */,
+				1FA0000000000000000000000000AA20 /* Euroshop/Resources/Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1244,9 +1309,8 @@
 				1FA0000000000000000000000000AA03 /* Euroshop/App/DependencyContainer.swift in Sources */,
 				1FA0000000000000000000000000AA10 /* LoadingSplashView.swift in Sources */,
 				1FA0000000000000000000000000AA12 /* OnboardingView.swift in Sources */,
-				1FA0000000000000000000000000AA13 /* RootViewModel.swift in Sources */,
-				1FA0000000000000000000000000AA14 /* SessionManager.swift in Sources */,
-				22EA6C2E2FAA6C0400B810F0 /* AuthSession.swift in Sources */,
+				1FA0000000000000000000000000AA13 /* Euroshop/App/RootViewModel.swift in Sources */,
+				1FA0000000000000000000000000AA14 /* Euroshop/App/SessionManager.swift in Sources */,
 				22EA6C2F2FAA6C0400B810F0 /* LoginRequestDTO.swift in Sources */,
 				22EA6C302FAA6C0400B810F0 /* AuthError.swift in Sources */,
 				22EA6C7D2FAC673F00B810F0 /* RegisterResponseDTO.swift in Sources */,
@@ -1261,6 +1325,7 @@
 				22EA6C732FAC66BA00B810F0 /* RegisterView.swift in Sources */,
 				22EA6C742FAC66BA00B810F0 /* ForgotPasswordView.swift in Sources */,
 				22EA6C752FAC66BA00B810F0 /* AuthTextField.swift in Sources */,
+				2965D7422FC0E1EC001EC6AA /* ResetPasswordResponseDTO.swift in Sources */,
 				22EA6C762FAC66BA00B810F0 /* TermsAndConditionsView.swift in Sources */,
 				22EA6C772FAC66BA00B810F0 /* RegisterViewModel.swift in Sources */,
 				22EA6C782FAC66BA00B810F0 /* LoginViewModel.swift in Sources */,
@@ -1271,6 +1336,7 @@
 				22EA6C352FAA6C0400B810F0 /* LoginUseCase.swift in Sources */,
 				22EA6C372FAA6C0400B810F0 /* AuthMapper.swift in Sources */,
 				22EA6C382FAA6C0400B810F0 /* AuthCredentials.swift in Sources */,
+				29AC453F2FBE14CE00960B88 /* AuthEndpoint.swift in Sources */,
 				22EA6C392FAA6C0400B810F0 /* LoginResponseDTO.swift in Sources */,
 				1FA0000000000000000000000000AA04 /* Euroshop/App/AppEnvironment.swift in Sources */,
 				1FA0000000000000000000000000AA05 /* Euroshop/Navigation/AppRoute.swift in Sources */,
@@ -1282,6 +1348,9 @@
 				BA0002000000000000000002 /* VehicleRepository.swift in Sources */,
 				BA0002000000000000000003 /* GetVehiclesUseCase.swift in Sources */,
 				BA0002000000000000000004 /* VehicleMockDataSource.swift in Sources */,
+				298F20132FC574070058B9C7 /* LogoutUseCase.swift in Sources */,
+				2965D7402FC0E136001EC6AA /* ForgotPasswordResponseDTO.swift in Sources */,
+				2965D7472FC0F569001EC6AA /* AuthErrorMapper.swift in Sources */,
 				BA0002000000000000000005 /* VehicleRepositoryImpl.swift in Sources */,
 				BA0002000000000000000006 /* HomeView.swift in Sources */,
 				BA0002000000000000000007 /* HomeViewModel.swift in Sources */,
@@ -1316,6 +1385,7 @@
 				WC0002000000000000000006 /* WorkshopRepositoryImpl.swift in Sources */,
 				WC0002000000000000000007 /* WorkshopsNearbyView.swift in Sources */,
 				WC0002000000000000000008 /* WorkshopsNearbyViewModel.swift in Sources */,
+				298F20112FC572CE0058B9C7 /* LogoutRequestDTO.swift in Sources */,
 				AB0002000000000000000001 /* AppointmentAdvisor.swift in Sources */,
 				AB0002000000000000000002 /* AppointmentWorkshopSnapshot.swift in Sources */,
 				AB0002000000000000000003 /* AppointmentBookingDraft.swift in Sources */,
@@ -1446,10 +1516,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = CV92N5KLZR;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Euroshop/SupportingFiles/Info.plist;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1459,6 +1531,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.euromotors.euroshop;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -1469,10 +1542,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = CV92N5KLZR;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Euroshop/SupportingFiles/Info.plist;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1482,6 +1557,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.euromotors.euroshop;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -1516,9 +1592,45 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Shared/DesignSystem;
 		};
-		22B1730A2FAA6A7100DBB781 /* XCLocalSwiftPackageReference "Packages/Shared/UIComponents" */ = {
+		2915B91F2FC1009200AEAB63 /* XCLocalSwiftPackageReference "Packages/Shared/SharedDomain" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Shared/SharedDomain;
+		};
+		2915B9222FC1009800AEAB63 /* XCLocalSwiftPackageReference "Packages/Core/Preferences" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core/Preferences;
+		};
+		2915B9252FC100AD00AEAB63 /* XCLocalSwiftPackageReference "Packages/Core/Storage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core/Storage;
+		};
+		2915B9282FC100B400AEAB63 /* XCLocalSwiftPackageReference "Packages/Core/Networking" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core/Networking;
+		};
+		2915B92B2FC100C300AEAB63 /* XCLocalSwiftPackageReference "Packages/Shared/DesignSystem" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Shared/DesignSystem;
+		};
+		2915B92E2FC100D700AEAB63 /* XCLocalSwiftPackageReference "Packages/Shared/UIComponents" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Shared/UIComponents;
+		};
+		2915B9312FC1012600AEAB63 /* XCLocalSwiftPackageReference "Packages/Core/Authentication" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core/Authentication;
+		};
+		298F20092FC4F9910058B9C7 /* XCLocalSwiftPackageReference "Packages/Core/DeviceInfo" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core/DeviceInfo;
+		};
+		29AD8D742FC94ABE002177D5 /* XCLocalSwiftPackageReference "Packages/Core/AppConfiguration" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core/AppConfiguration;
+		};
+		29B1BD5A2FC9825000F0F8AC /* XCLocalSwiftPackageReference "Packages/Core/Maps" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core/Maps;
 		};
 /* End XCLocalSwiftPackageReference section */
 
@@ -1531,6 +1643,70 @@
 		22B1730B2FAA6A7100DBB781 /* UIComponents */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = UIComponents;
+		};
+		2915B9202FC1009200AEAB63 /* SharedDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SharedDomain;
+		};
+		2915B9232FC1009800AEAB63 /* Preferences */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Preferences;
+		};
+		2915B9262FC100AD00AEAB63 /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Storage;
+		};
+		2915B9292FC100B400AEAB63 /* Networking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Networking;
+		};
+		2915B92C2FC100C300AEAB63 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
+		};
+		2915B92F2FC100D700AEAB63 /* UIComponents */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UIComponents;
+		};
+		2915B9322FC1012600AEAB63 /* Authentication */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Authentication;
+		};
+		2965D7342FBEEFA4001EC6AA /* Logging */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Logging;
+		};
+		2965D7372FBEEFB9001EC6AA /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Storage;
+		};
+		2965D73A2FBEF387001EC6AA /* Authentication */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Authentication;
+		};
+		2965D73D2FBEFE47001EC6AA /* Preferences */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Preferences;
+		};
+		2965D7442FC0EB2D001EC6AA /* SharedDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SharedDomain;
+		};
+		298F200A2FC4F9910058B9C7 /* DeviceInfo */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DeviceInfo;
+		};
+		29AC453C2FBE111100960B88 /* Networking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Networking;
+		};
+		29AD8D752FC94ABE002177D5 /* AppConfiguration */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AppConfiguration;
+		};
+		29B1BD5B2FC9825000F0F8AC /* Maps */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Maps;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

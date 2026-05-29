@@ -47,10 +47,8 @@ final class ForgotPasswordViewModel {
 }
 
 extension ForgotPasswordViewModel {
-    static func make() -> ForgotPasswordViewModel {
-        let dataSource = AuthRemoteDataSource()
-        let repository = AuthRepositoryImpl(remoteDataSource: dataSource)
-        let useCase = RequestPasswordResetUseCase(repository: repository)
+    static func make(authRepository: AuthRepository) -> ForgotPasswordViewModel {
+        let useCase = RequestPasswordResetUseCase(repository: authRepository)
         return ForgotPasswordViewModel(requestPasswordResetUseCase: useCase)
     }
 }

@@ -15,6 +15,7 @@ final class RootViewModel {
 
     init(sessionManager: SessionManager) {
         self.sessionManager = sessionManager
+        self.sessionManager.restoreSession()
     }
 
     func handleSplashFinished() {

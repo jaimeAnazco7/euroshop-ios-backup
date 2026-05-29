@@ -1,6 +1,6 @@
 import DesignSystem
 import SwiftUI
-import UIComponents
+import Maps
 
 /// Demo screen wiring the reusable map without exposing the map SDK to feature modules.
 struct MapExploreView: View {

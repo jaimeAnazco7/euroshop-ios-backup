@@ -257,12 +257,18 @@ private struct SocialLoginButton: View {
 // MARK: - Previews
 
 #Preview("Light") {
-    LoginView(viewModel: .make(), onSuccess: {})
-        .applyTheme(.euroshop)
+    LoginView(
+        viewModel: DependencyContainer.shared.makeLoginViewModel(),
+        onSuccess: {}
+    )
+    .applyTheme(.euroshop)
 }
 
 #Preview("Dark") {
-    LoginView(viewModel: .make(), onSuccess: {})
-        .applyTheme(.euroshop)
-        .preferredColorScheme(.dark)
+    LoginView(
+        viewModel: DependencyContainer.shared.makeLoginViewModel(),
+        onSuccess: {}
+    )
+    .applyTheme(.euroshop)
+    .preferredColorScheme(.dark)
 }

@@ -1,4 +1,5 @@
 import Observation
+import Authentication
 
 @Observable
 @MainActor
@@ -38,12 +39,18 @@ final class LoginViewModel {
         errorMessage = nil
 
         do {
-            _ = try await loginUseCase.execute(email: email, password: password)
+            try await loginUseCase.execute(email: email, password: password)
             failedAttempts = 0
             isAuthenticated = true
         } catch let error as AuthError {
-            failedAttempts += 1
-            errorMessage = error.errorDescription
+            switch error {
+            case .accountNotVerified:
+              // redirige a vista de verificar telefono
+              errorMessage = error.errorDescription
+            default:
+              failedAttempts += 1
+              errorMessage = error.errorDescription
+            }
         } catch {
             failedAttempts += 1
             errorMessage = "Ocurrió un error inesperado. Intenta de nuevo."
@@ -59,10 +66,8 @@ final class LoginViewModel {
 }
 
 extension LoginViewModel {
-    static func make() -> LoginViewModel {
-        let dataSource = AuthRemoteDataSource()
-        let repository = AuthRepositoryImpl(remoteDataSource: dataSource)
-        let useCase = LoginUseCase(repository: repository)
+    static func make(authRepository: AuthRepository, authSesionManager: AuthSessionManager) -> LoginViewModel {
+        let useCase = LoginUseCase(repository: authRepository, authSessionManger: authSesionManager)
         return LoginViewModel(loginUseCase: useCase)
     }
 }
