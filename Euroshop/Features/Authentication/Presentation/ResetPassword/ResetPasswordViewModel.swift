@@ -38,7 +38,7 @@ final class ResetPasswordViewModel {
 
         do {
             try await resetPasswordUseCase.execute(
-                token: token,
+                currentPassword: token,
                 newPassword: newPassword,
                 confirmPassword: confirmPassword
             )

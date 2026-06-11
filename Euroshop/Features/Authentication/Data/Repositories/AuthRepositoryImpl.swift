@@ -25,15 +25,20 @@ final class AuthRepositoryImpl: AuthRepository, @unchecked Sendable {
         return AuthMapper.toDomain(responseDTO)
     }
 
-    func requestPasswordReset(email: String) async throws {
-        _ = try await remoteDataSource.requestPasswordReset(request: ForgotPasswordRequestDTO(email: email))
+    func requestPasswordReset(documentType: String, documentNumber: String) async throws {
+        _ = try await remoteDataSource.forgotPassword(request: ForgotPasswordRequestDTO(documentType: documentType, documentNumber: documentNumber))
     }
 
-    func resetPassword(token: String, newPassword: String) async throws {
-        _ = try await remoteDataSource.resetPassword(request: ResetPasswordRequestDTO(token: token, newPassword: newPassword))
+    func resetPassword(currentPassword: String, newPassword: String) async throws {
+        _ = try await remoteDataSource.changePassword(request: ResetPasswordRequestDTO(currentPassword: currentPassword, newPassword: newPassword))
     }
   
     func logout(token: String) async throws {
-        _ = try await remoteDataSource.logout(request: LogoutRequestDTO(token: token))
+        do {
+            _ = try await remoteDataSource.logout(request: LogoutRequestDTO(token: token))
+        } catch let error as NetworkError {
+            debugPrint(error)
+            throw AuthErrorMapper.map(error)
+        }
     }
 }

@@ -11,7 +11,11 @@ enum AuthMapper {
     }
 
     static func toDTO(_ credentials: AuthCredentials) -> LoginRequestDTO {
-        LoginRequestDTO(email: credentials.email, password: credentials.password)
+        LoginRequestDTO(
+            documentType: credentials.documentType,
+            documentNumber: credentials.documentNumber,
+            password: credentials.password
+        )
     }
 
     static func toDomain(_ dto: RegisterResponseDTO) -> UserSession {
