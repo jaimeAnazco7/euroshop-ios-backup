@@ -4,21 +4,37 @@ import DesignSystem
 struct AuthTextField: View {
     let placeholder: String
     @Binding var text: String
-    let icon: Image
-    var keyboardType: UIKeyboardType = .default
+    let icon: Image?
+    var keyboardType: UIKeyboardType
     var isSecure: Bool = false
 
     @Environment(\.theme) private var theme
     @State private var isPasswordVisible = false
+  
+    public init(
+        placeholder: String,
+        text: Binding<String>,
+        icon: Image? = nil,
+        isSecure: Bool = false,
+        keyboardType: UIKeyboardType = .default
+    ) {
+        self.placeholder = placeholder
+        self._text = text
+        self.icon = icon
+        self.isSecure = isSecure
+        self.keyboardType = keyboardType
+    }
 
     var body: some View {
         HStack(spacing: 14) {
-            icon
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 20, height: 20)
-                .foregroundStyle(theme.colors.dark.base)
+          if let iconImg = icon {
+              iconImg
+                  .renderingMode(.template)
+                  .resizable()
+                  .scaledToFit()
+                  .frame(width: 20, height: 20)
+                  .foregroundStyle(theme.colors.dark.base)
+          }
 
             ZStack(alignment: .leading) {
                 if text.isEmpty {

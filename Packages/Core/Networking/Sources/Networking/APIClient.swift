@@ -41,7 +41,7 @@ public final class DefaultAPIClient: APIClient {
         debugPrint("Method")
         debugPrint(request.httpMethod)
         debugPrint("Body")
-        debugPrint(String(data: request.httpBody!, encoding: .utf8))
+        debugPrint(request.httpBody != nil ? String(data: request.httpBody!, encoding: .utf8) : "No Body")
         
         do {
             (data, urlResponse) = try await session.data(for: request)

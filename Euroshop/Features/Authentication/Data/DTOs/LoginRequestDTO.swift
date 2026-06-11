@@ -1,9 +1,11 @@
 struct LoginRequestDTO: Encodable, Sendable {
-    let email: String
+    let documentType: String
+    let documentNumber: String
     let password: String
   
     enum CodingKeys: String, CodingKey {
-        case email = "correo"
+        case documentType = "tipoDocumento"
+        case documentNumber = "numDocumento"
         case password = "contraseña"
     }
 }

@@ -55,6 +55,21 @@
 		2915B92D2FC100C300AEAB63 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B92C2FC100C300AEAB63 /* DesignSystem */; };
 		2915B9302FC100D700AEAB63 /* UIComponents in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B92F2FC100D700AEAB63 /* UIComponents */; };
 		2915B9332FC1012600AEAB63 /* Authentication in Frameworks */ = {isa = PBXBuildFile; productRef = 2915B9322FC1012600AEAB63 /* Authentication */; };
+		2964C6BC2FDA731700FE2797 /* MastersEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6BB2FDA731000FE2797 /* MastersEndpoint.swift */; };
+		2964C6BE2FDA732100FE2797 /* MastersRemoteDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6BD2FDA731A00FE2797 /* MastersRemoteDataSource.swift */; };
+		2964C6C02FDA766200FE2797 /* MasterTypeResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6BF2FDA765800FE2797 /* MasterTypeResponseDTO.swift */; };
+		2964C6C22FDA774100FE2797 /* MastersMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6C12FDA773C00FE2797 /* MastersMapper.swift */; };
+		2964C6C42FDA778100FE2797 /* MasterItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6C32FDA777D00FE2797 /* MasterItem.swift */; };
+		2964C6C62FDA778700FE2797 /* MasterType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6C52FDA778400FE2797 /* MasterType.swift */; };
+		2964C6C82FDA788900FE2797 /* MastersRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6C72FDA788200FE2797 /* MastersRepository.swift */; };
+		2964C6CA2FDA788E00FE2797 /* MastersRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6C92FDA788C00FE2797 /* MastersRepositoryImpl.swift */; };
+		2964C6CC2FDA78F900FE2797 /* MasterItemResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6CB2FDA78F900FE2797 /* MasterItemResponseDTO.swift */; };
+		2964C6CE2FDA7B6800FE2797 /* MastersError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6CD2FDA7B5E00FE2797 /* MastersError.swift */; };
+		2964C6D02FDA7BA400FE2797 /* MastersErrorMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6CF2FDA7BA000FE2797 /* MastersErrorMapper.swift */; };
+		2964C6D22FDA9F1D00FE2797 /* GetMasterItemsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6D12FDA9F0D00FE2797 /* GetMasterItemsUseCase.swift */; };
+		2964C6D42FDA9F2600FE2797 /* GetMasterTypesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6D32FDA9F2000FE2797 /* GetMasterTypesUseCase.swift */; };
+		2964C6D72FDAA14300FE2797 /* MastersCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6D62FDAA13A00FE2797 /* MastersCode.swift */; };
+		2964C6DD2FDAA3C200FE2797 /* MasterItem+DropdownOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2964C6DC2FDAA3B700FE2797 /* MasterItem+DropdownOption.swift */; };
 		2965D7352FBEEFA4001EC6AA /* Logging in Frameworks */ = {isa = PBXBuildFile; productRef = 2965D7342FBEEFA4001EC6AA /* Logging */; };
 		2965D7382FBEEFB9001EC6AA /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 2965D7372FBEEFB9001EC6AA /* Storage */; };
 		2965D73B2FBEF387001EC6AA /* Authentication in Frameworks */ = {isa = PBXBuildFile; productRef = 2965D73A2FBEF387001EC6AA /* Authentication */; };
@@ -195,6 +210,21 @@
 		22EA6C832FAC67C000B810F0 /* ResetPasswordUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordUseCase.swift; sourceTree = "<group>"; };
 		22EA6C872FAC67D100B810F0 /* RegisterCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterCredentials.swift; sourceTree = "<group>"; };
 		2915B9342FC1021C00AEAB63 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2964C6BB2FDA731000FE2797 /* MastersEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastersEndpoint.swift; sourceTree = "<group>"; };
+		2964C6BD2FDA731A00FE2797 /* MastersRemoteDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastersRemoteDataSource.swift; sourceTree = "<group>"; };
+		2964C6BF2FDA765800FE2797 /* MasterTypeResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterTypeResponseDTO.swift; sourceTree = "<group>"; };
+		2964C6C12FDA773C00FE2797 /* MastersMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastersMapper.swift; sourceTree = "<group>"; };
+		2964C6C32FDA777D00FE2797 /* MasterItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterItem.swift; sourceTree = "<group>"; };
+		2964C6C52FDA778400FE2797 /* MasterType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterType.swift; sourceTree = "<group>"; };
+		2964C6C72FDA788200FE2797 /* MastersRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastersRepository.swift; sourceTree = "<group>"; };
+		2964C6C92FDA788C00FE2797 /* MastersRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastersRepositoryImpl.swift; sourceTree = "<group>"; };
+		2964C6CB2FDA78F900FE2797 /* MasterItemResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterItemResponseDTO.swift; sourceTree = "<group>"; };
+		2964C6CD2FDA7B5E00FE2797 /* MastersError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastersError.swift; sourceTree = "<group>"; };
+		2964C6CF2FDA7BA000FE2797 /* MastersErrorMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastersErrorMapper.swift; sourceTree = "<group>"; };
+		2964C6D12FDA9F0D00FE2797 /* GetMasterItemsUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetMasterItemsUseCase.swift; sourceTree = "<group>"; };
+		2964C6D32FDA9F2000FE2797 /* GetMasterTypesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetMasterTypesUseCase.swift; sourceTree = "<group>"; };
+		2964C6D62FDAA13A00FE2797 /* MastersCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastersCode.swift; sourceTree = "<group>"; };
+		2964C6DC2FDAA3B700FE2797 /* MasterItem+DropdownOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MasterItem+DropdownOption.swift"; sourceTree = "<group>"; };
 		2965D73F2FC0E12A001EC6AA /* ForgotPasswordResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordResponseDTO.swift; sourceTree = "<group>"; };
 		2965D7412FC0E1E6001EC6AA /* ResetPasswordResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetPasswordResponseDTO.swift; sourceTree = "<group>"; };
 		2965D7462FC0F55F001EC6AA /* AuthErrorMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthErrorMapper.swift; sourceTree = "<group>"; };
@@ -518,6 +548,7 @@
 		22EA6C2D2FAA6C0400B810F0 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				2964C6A82FDA722300FE2797 /* Masters */,
 				1FA0000000000000000000000000EE10 /* Onboarding */,
 				22EA6C2C2FAA6C0400B810F0 /* Authentication */,
 				BA0003000000000000000001 /* Garage */,
@@ -595,6 +626,7 @@
 		22EA6C6D2FAC66BA00B810F0 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
+				2964C6DB2FDAA3B400FE2797 /* Mappers */,
 				22EA6C5C2FAC66BA00B810F0 /* Components */,
 				22EA6C5F2FAC66BA00B810F0 /* ForgotPassword */,
 				22EA6C612FAC66BA00B810F0 /* ForgotPasswordConfirmation */,
@@ -612,6 +644,123 @@
 				2915B9342FC1021C00AEAB63 /* Info.plist */,
 			);
 			path = SupportingFiles;
+			sourceTree = "<group>";
+		};
+		2964C6A62FDA722300FE2797 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6B22FDA726C00FE2797 /* DataSources */,
+				2964C6B42FDA726C00FE2797 /* DTOs */,
+				2964C6B12FDA726C00FE2797 /* Mappers */,
+				2964C6B32FDA726C00FE2797 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		2964C6A72FDA722300FE2797 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6B52FDA726F00FE2797 /* Entities */,
+				2964C6B82FDA726F00FE2797 /* Errors */,
+				2964C6B72FDA726F00FE2797 /* Repositories */,
+				2964C6B62FDA726F00FE2797 /* UseCases */,
+				2964C6D62FDAA13A00FE2797 /* MastersCode.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		2964C6A82FDA722300FE2797 /* Masters */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6A62FDA722300FE2797 /* Data */,
+				2964C6A72FDA722300FE2797 /* Domain */,
+			);
+			path = Masters;
+			sourceTree = "<group>";
+		};
+		2964C6B12FDA726C00FE2797 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6CF2FDA7BA000FE2797 /* MastersErrorMapper.swift */,
+				2964C6C12FDA773C00FE2797 /* MastersMapper.swift */,
+			);
+			path = Mappers;
+			sourceTree = "<group>";
+		};
+		2964C6B22FDA726C00FE2797 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6BA2FDA730900FE2797 /* Remote */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		2964C6B32FDA726C00FE2797 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6C92FDA788C00FE2797 /* MastersRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		2964C6B42FDA726C00FE2797 /* DTOs */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6BF2FDA765800FE2797 /* MasterTypeResponseDTO.swift */,
+				2964C6CB2FDA78F900FE2797 /* MasterItemResponseDTO.swift */,
+			);
+			path = DTOs;
+			sourceTree = "<group>";
+		};
+		2964C6B52FDA726F00FE2797 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6C52FDA778400FE2797 /* MasterType.swift */,
+				2964C6C32FDA777D00FE2797 /* MasterItem.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		2964C6B62FDA726F00FE2797 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6D32FDA9F2000FE2797 /* GetMasterTypesUseCase.swift */,
+				2964C6D12FDA9F0D00FE2797 /* GetMasterItemsUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		2964C6B72FDA726F00FE2797 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6C72FDA788200FE2797 /* MastersRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		2964C6B82FDA726F00FE2797 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6CD2FDA7B5E00FE2797 /* MastersError.swift */,
+			);
+			path = Errors;
+			sourceTree = "<group>";
+		};
+		2964C6BA2FDA730900FE2797 /* Remote */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6BB2FDA731000FE2797 /* MastersEndpoint.swift */,
+				2964C6BD2FDA731A00FE2797 /* MastersRemoteDataSource.swift */,
+			);
+			path = Remote;
+			sourceTree = "<group>";
+		};
+		2964C6DB2FDAA3B400FE2797 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				2964C6DC2FDAA3B700FE2797 /* MasterItem+DropdownOption.swift */,
+			);
+			path = Mappers;
 			sourceTree = "<group>";
 		};
 		AB0003000000000000000001 /* Appointments */ = {
@@ -1306,6 +1455,7 @@
 			files = (
 				1FA0000000000000000000000000AA01 /* Euroshop/App/EuroshopApp.swift in Sources */,
 				1FA0000000000000000000000000AA02 /* Euroshop/App/RootView.swift in Sources */,
+				2964C6C42FDA778100FE2797 /* MasterItem.swift in Sources */,
 				1FA0000000000000000000000000AA03 /* Euroshop/App/DependencyContainer.swift in Sources */,
 				1FA0000000000000000000000000AA10 /* LoadingSplashView.swift in Sources */,
 				1FA0000000000000000000000000AA12 /* OnboardingView.swift in Sources */,
@@ -1324,14 +1474,20 @@
 				22EA6C722FAC66BA00B810F0 /* ResetPasswordView.swift in Sources */,
 				22EA6C732FAC66BA00B810F0 /* RegisterView.swift in Sources */,
 				22EA6C742FAC66BA00B810F0 /* ForgotPasswordView.swift in Sources */,
+				2964C6C02FDA766200FE2797 /* MasterTypeResponseDTO.swift in Sources */,
 				22EA6C752FAC66BA00B810F0 /* AuthTextField.swift in Sources */,
+				2964C6D72FDAA14300FE2797 /* MastersCode.swift in Sources */,
 				2965D7422FC0E1EC001EC6AA /* ResetPasswordResponseDTO.swift in Sources */,
 				22EA6C762FAC66BA00B810F0 /* TermsAndConditionsView.swift in Sources */,
 				22EA6C772FAC66BA00B810F0 /* RegisterViewModel.swift in Sources */,
 				22EA6C782FAC66BA00B810F0 /* LoginViewModel.swift in Sources */,
 				22EA6C322FAA6C0400B810F0 /* AuthRemoteDataSource.swift in Sources */,
 				22EA6C332FAA6C0400B810F0 /* AuthRepositoryImpl.swift in Sources */,
+				2964C6C22FDA774100FE2797 /* MastersMapper.swift in Sources */,
 				22EA6C342FAA6C0400B810F0 /* AuthRepository.swift in Sources */,
+				2964C6CA2FDA788E00FE2797 /* MastersRepositoryImpl.swift in Sources */,
+				2964C6BC2FDA731700FE2797 /* MastersEndpoint.swift in Sources */,
+				2964C6D02FDA7BA400FE2797 /* MastersErrorMapper.swift in Sources */,
 				22EA6C882FAC67D100B810F0 /* RegisterCredentials.swift in Sources */,
 				22EA6C352FAA6C0400B810F0 /* LoginUseCase.swift in Sources */,
 				22EA6C372FAA6C0400B810F0 /* AuthMapper.swift in Sources */,
@@ -1339,6 +1495,7 @@
 				29AC453F2FBE14CE00960B88 /* AuthEndpoint.swift in Sources */,
 				22EA6C392FAA6C0400B810F0 /* LoginResponseDTO.swift in Sources */,
 				1FA0000000000000000000000000AA04 /* Euroshop/App/AppEnvironment.swift in Sources */,
+				2964C6CC2FDA78F900FE2797 /* MasterItemResponseDTO.swift in Sources */,
 				1FA0000000000000000000000000AA05 /* Euroshop/Navigation/AppRoute.swift in Sources */,
 				22EA6C842FAC67C000B810F0 /* ResetPasswordUseCase.swift in Sources */,
 				22EA6C852FAC67C000B810F0 /* RegisterUseCase.swift in Sources */,
@@ -1353,10 +1510,12 @@
 				2965D7472FC0F569001EC6AA /* AuthErrorMapper.swift in Sources */,
 				BA0002000000000000000005 /* VehicleRepositoryImpl.swift in Sources */,
 				BA0002000000000000000006 /* HomeView.swift in Sources */,
+				2964C6D42FDA9F2600FE2797 /* GetMasterTypesUseCase.swift in Sources */,
 				BA0002000000000000000007 /* HomeViewModel.swift in Sources */,
 				BA0002000000000000000008 /* VehiclePickerSheet.swift in Sources */,
 				BA000200000000000000000B /* MapExploreView.swift in Sources */,
 				BA000200000000000000000C /* MapExploreViewModel.swift in Sources */,
+				2964C6C82FDA788900FE2797 /* MastersRepository.swift in Sources */,
 				BA0002000000000000000009 /* HomeStartView.swift in Sources */,
 				BA0002000000000000000010 /* HomeDashboardView.swift in Sources */,
 				BA0002000000000000000011 /* VehicleChangeLoadingOverlay.swift in Sources */,
@@ -1367,12 +1526,14 @@
 				BA0002000000000000000016 /* GarageOverviewMockDataSource.swift in Sources */,
 				BA0002000000000000000017 /* GarageOverviewRepositoryImpl.swift in Sources */,
 				BA0002000000000000000018 /* GetGarageOverviewUseCase.swift in Sources */,
+				2964C6CE2FDA7B6800FE2797 /* MastersError.swift in Sources */,
 				BA0002000000000000000019 /* GarageGeneralInfoView.swift in Sources */,
 				BA000200000000000000001A /* GarageGeneralInfoViewModel.swift in Sources */,
 				BA000200000000000000001B /* GarageVehiclePickerSheet.swift in Sources */,
 				BA0002000000000000000020 /* AddVehicleUseCase.swift in Sources */,
 				BA0002000000000000000021 /* GarageAddVehicleView.swift in Sources */,
 				BA0002000000000000000022 /* GarageAddVehicleViewModel.swift in Sources */,
+				2964C6D22FDA9F1D00FE2797 /* GetMasterItemsUseCase.swift in Sources */,
 				BA0002000000000000000023 /* GarageAddVehicleSuccessView.swift in Sources */,
 				BA0002000000000000000024 /* ProfileNotificationPreference.swift in Sources */,
 				BA0002000000000000000025 /* ProfileView.swift in Sources */,
@@ -1394,10 +1555,12 @@
 				AB0002000000000000000006 /* AppointmentBookingMockDataSource.swift in Sources */,
 				AB0002000000000000000007 /* AppointmentBookingRepositoryImpl.swift in Sources */,
 				AB0002000000000000000008 /* AppointmentBookingProgressHeader.swift in Sources */,
+				2964C6BE2FDA732100FE2797 /* MastersRemoteDataSource.swift in Sources */,
 				AB0002000000000000000009 /* AppointmentBookingFooter.swift in Sources */,
 				AB000200000000000000000A /* AppointmentAdvisorSelectionView.swift in Sources */,
 				AB000200000000000000000B /* AppointmentAdvisorSelectionViewModel.swift in Sources */,
 				AB000200000000000000000C /* AppointmentDaySelection.swift in Sources */,
+				2964C6C62FDA778700FE2797 /* MasterType.swift in Sources */,
 				AB000200000000000000000D /* AppointmentBookingCalendarView.swift in Sources */,
 				AB000200000000000000000E /* AppointmentDateSelectionView.swift in Sources */,
 				AB000200000000000000000F /* AppointmentDateSelectionViewModel.swift in Sources */,
@@ -1408,6 +1571,7 @@
 				AB0002000000000000000015 /* AppointmentBookingSuccessView.swift in Sources */,
 				AB0002000000000000000016 /* AppointmentBookingSuccessViewModel.swift in Sources */,
 				AH0002000000000000000001 /* AppointmentHistoryItem.swift in Sources */,
+				2964C6DD2FDAA3C200FE2797 /* MasterItem+DropdownOption.swift in Sources */,
 				AH0002000000000000000002 /* AppointmentHistoryTab.swift in Sources */,
 				AH0002000000000000000003 /* AppointmentHistoryListView.swift in Sources */,
 				AH0002000000000000000004 /* AppointmentHistoryListViewModel.swift in Sources */,

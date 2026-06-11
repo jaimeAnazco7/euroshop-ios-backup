@@ -4,8 +4,8 @@ import DeviceInfo
 protocol AuthRemoteDataSourceProtocol: Sendable {
     func login(request: LoginRequestDTO) async throws -> LoginResponseDTO
     func register(request: RegisterRequestDTO) async throws -> RegisterResponseDTO
-    func requestPasswordReset(request: ForgotPasswordRequestDTO) async throws -> ForgotPasswordResponseDTO
-    func resetPassword(request: ResetPasswordRequestDTO) async throws -> ResetPasswordResponseDTO
+    func forgotPassword(request: ForgotPasswordRequestDTO) async throws -> ForgotPasswordResponseDTO
+    func changePassword(request: ResetPasswordRequestDTO) async throws -> ResetPasswordResponseDTO
     func logout(request: LogoutRequestDTO) async throws -> Bool
 }
 
@@ -22,6 +22,7 @@ final class AuthRemoteDataSource: AuthRemoteDataSourceProtocol, @unchecked Senda
         return try await api.request(AuthEndpoint.login(
             deviceInfo: deviceInfoProvider.deviceInfo,
             appVersion: deviceInfoProvider.appVersion,
+            canal: "app",
             body: request
         ), response: LoginResponseDTO.self)
     }
@@ -30,16 +31,12 @@ final class AuthRemoteDataSource: AuthRemoteDataSourceProtocol, @unchecked Senda
         return try await api.request(AuthEndpoint.register(request), response: RegisterResponseDTO.self)
     }
 
-    func requestPasswordReset(request: ForgotPasswordRequestDTO) async throws -> ForgotPasswordResponseDTO {
-        return try await api.request(AuthEndpoint.recoveryPassword(request), response: ForgotPasswordResponseDTO.self)
+    func forgotPassword(request: ForgotPasswordRequestDTO) async throws -> ForgotPasswordResponseDTO {
+        return try await api.request(AuthEndpoint.forgotPassword(canal: "", body: request), response: ForgotPasswordResponseDTO.self)
     }
 
-    func resetPassword(request: ResetPasswordRequestDTO) async throws -> ResetPasswordResponseDTO {
-        if request.token == "expired-token" {
-            throw AuthError.tokenExpired
-        }
-      
-        return try await api.request(AuthEndpoint.resetPassword(request), response: ResetPasswordResponseDTO.self)
+    func changePassword(request: ResetPasswordRequestDTO) async throws -> ResetPasswordResponseDTO {
+        return try await api.request(AuthEndpoint.changePassword(request), response: ResetPasswordResponseDTO.self)
     }
   
     func logout(request: LogoutRequestDTO) async throws -> Bool {

@@ -5,9 +5,9 @@ struct ResetPasswordUseCase: Sendable {
         self.repository = repository
     }
 
-    func execute(token: String, newPassword: String, confirmPassword: String) async throws {
+    func execute(currentPassword: String, newPassword: String, confirmPassword: String) async throws {
         guard newPassword.count >= 8 else { throw AuthError.emptyFields }
         guard newPassword == confirmPassword else { throw AuthError.emptyFields }
-        try await repository.resetPassword(token: token, newPassword: newPassword)
+        try await repository.resetPassword(currentPassword: currentPassword, newPassword: newPassword)
     }
 }

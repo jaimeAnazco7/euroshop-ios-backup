@@ -19,11 +19,11 @@ final class RootViewModel {
     }
 
     func handleSplashFinished() {
-        flow = .onboarding
+        flow = sessionManager.isAuthenticated ? .home : .onboarding
     }
 
     func handleOnboardingFinished() {
-        flow = sessionManager.isAuthenticated ? .home : .login
+        flow = .login
     }
 
     func userDidAuthenticate() {

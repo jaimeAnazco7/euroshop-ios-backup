@@ -1,4 +1,5 @@
 struct AuthCredentials: Sendable {
-    let email: String
+    let documentType: String
+    let documentNumber: String
     let password: String
 }

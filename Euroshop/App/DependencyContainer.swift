@@ -23,6 +23,7 @@ final class DependencyContainer: Sendable {
     let appConfigurationProvider: AppConfigurationProvider
   
     let authRepository: AuthRepository
+    let mastersRepository: MastersRepository
     let vehicleRepository: VehicleRepository
   
     lazy var mapSdk = MapsSdkInitializer(config: appConfigurationProvider)
@@ -54,6 +55,9 @@ final class DependencyContainer: Sendable {
         let authDataSource = AuthRemoteDataSource(api: apiClient, deviceInfoProvider: deviceInfoProvider)
         authRepository = AuthRepositoryImpl(remoteDataSource: authDataSource)
       
+        let mastersDataSource = MastersRemoteDataSource(api: apiClient)
+        mastersRepository = MastersRepositoryImpl(remoteDataSource: mastersDataSource)
+      
         vehicleRepository = VehicleRepositoryImpl()
     }
 
@@ -62,11 +66,11 @@ final class DependencyContainer: Sendable {
     }
   
     func makeLoginViewModel() -> LoginViewModel {
-        LoginViewModel.make(authRepository: authRepository, authSesionManager: authSessionManager)
+        LoginViewModel.make(authRepository: authRepository, mastersRepository: mastersRepository, authSesionManager: authSessionManager)
     }
   
     func makeRegisterViewModel() -> RegisterViewModel {
-        RegisterViewModel.make(authRepository: authRepository)
+        RegisterViewModel.make(authRepository: authRepository, mastersRepository: mastersRepository)
     }
     
     func makeForgotPassowrdViewModel() -> ForgotPasswordViewModel {

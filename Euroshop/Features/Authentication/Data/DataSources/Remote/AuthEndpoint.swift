@@ -2,10 +2,10 @@ import Networking
 import Foundation
 
 enum AuthEndpoint {
-    case login (deviceInfo: String, appVersion: String, body: LoginRequestDTO)
+    case login (deviceInfo: String, appVersion: String, canal: String, body: LoginRequestDTO)
     case register(RegisterRequestDTO)
-    case recoveryPassword(ForgotPasswordRequestDTO)
-    case resetPassword(ResetPasswordRequestDTO)
+    case forgotPassword(canal: String, body: ForgotPasswordRequestDTO)
+    case changePassword(ResetPasswordRequestDTO)
     case logout(LogoutRequestDTO)
 }
 
@@ -13,31 +13,36 @@ extension AuthEndpoint: Endpoint {
     var path: String {
         switch self {
         case .login:
-            return "/iniciar-sesion"
+            return "/Auth/sesion/iniciar"
         case .register:
-            return "/registrar"
-        case .recoveryPassword:
-            return "/recuperar-contrasena"
-        case .resetPassword:
-            return "/restablecer-contrasena"
+            return "/app/usuario"
+        case .forgotPassword:
+            return "/Auth/contrasena/olvidar"
+        case .changePassword:
+            return "/Auth/contrasena/cambiar"
         case .logout:
-            return "/cerrar-sesion"
+            return "/Auth/sesion/cerrar"
         }
     }
   
     var method: HTTPMethod {
         switch self {
-        case .login, .register, .recoveryPassword, .resetPassword, .logout:
+        case .login, .register, .forgotPassword, .changePassword, .logout:
             return .POST
         }
     }
   
     var headers: [String : String]? {
         switch self {
-        case .login(let deviceInfo, let appVersion, _):
+        case .login(let deviceInfo, let appVersion, let canal, _):
             return [
                 "X-Dispositivo-Info": deviceInfo,
-                "X-App-Version": appVersion
+                "X-App-Version": appVersion,
+                "X-Canal-Auth": canal
+            ]
+        case .forgotPassword(let canal, _):
+            return [
+                "X-Canal-Auth": canal
             ]
         default:
             return nil
@@ -50,13 +55,13 @@ extension AuthEndpoint: Endpoint {
   
     var body: (any Encodable)? {
         switch self {
-        case .login(_, _, let body):
+        case .login(_, _, _, let body):
             return body
         case .register(let body):
             return body
-        case .recoveryPassword(let body):
+        case .forgotPassword(_, let body):
             return body
-        case .resetPassword(let body):
+        case .changePassword(let body):
             return body
         case .logout(let body):
             return body
@@ -64,6 +69,11 @@ extension AuthEndpoint: Endpoint {
     }
   
     var requiresAuth: Bool {
-        return false
+        switch self {
+        case.logout:
+            return true
+        default:
+            return false
+        }
     }
 }

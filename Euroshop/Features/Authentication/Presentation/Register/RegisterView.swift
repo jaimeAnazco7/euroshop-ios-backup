@@ -64,6 +64,9 @@ struct RegisterView: View {
             TermsAndConditionsView(isPresented: $showingTerms)
                 .applyTheme(.euroshop)
         }
+        .task {
+            await viewModel.getDocumentTypes()
+        }
     }
 
     // MARK: - Subviews

@@ -1,7 +1,9 @@
 struct ForgotPasswordRequestDTO: Encodable, Sendable {
-    let email: String
+  let documentType: String
+  let documentNumber: String
   
     enum CodingKeys: String, CodingKey {
-        case email = "correo"
+        case documentType = "tipoDocumento"
+        case documentNumber = "numDocumento"
     }
 }

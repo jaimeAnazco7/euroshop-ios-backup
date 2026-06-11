@@ -10,14 +10,11 @@ struct LoginUseCase {
         self.authSessionManager = authSessionManger
     }
 
-    func execute(email: String, password: String) async throws {
-        guard !email.isEmpty, !password.isEmpty else {
+    func execute(documentType: String, documentNumber: String, password: String) async throws {
+        guard !documentNumber.isEmpty, !password.isEmpty else {
             throw AuthError.emptyFields
         }
-        guard isValidEmail(email) else {
-            throw AuthError.invalidEmail
-        }
-        let credentials = AuthCredentials(email: email, password: password)
+        let credentials = AuthCredentials(documentType: documentType, documentNumber: documentNumber, password: password)
         let authSession = try await repository.login(with: credentials)
         authSessionManager.save(authSession)
     }

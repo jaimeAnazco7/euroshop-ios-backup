@@ -16,7 +16,11 @@ struct LogoutUseCase {
           throw AuthError.tokenExpired
         }
       
-        try await repository.logout(token: token)
-        authSessionManager.logout()
+        do {
+            try await repository.logout(token: token)
+            authSessionManager.logout()
+        } catch {
+            authSessionManager.logout()
+        }
     }
 }

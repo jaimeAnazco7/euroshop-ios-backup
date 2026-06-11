@@ -2,40 +2,68 @@ import SwiftUI
 import DesignSystem
 
 public struct EuroshopTextField: View {
-    private let label: String
     private let placeholder: String
     @Binding private var text: String
+    private let icon: Image?
     private let isSecure: Bool
     private let keyboardType: UIKeyboardType
     private let errorMessage: String?
+    private let forceShowErrors: Bool
 
     @Environment(\.theme) private var theme
     @FocusState private var isFocused: Bool
     @State private var isPasswordVisible = false
+    @State private var hasBeenFocused = false
+  
+    private var shouldShowTitle: Bool {
+        isFocused || !text.isEmpty
+    }
+  
+    private var shouldShowIcon: Bool {
+        icon != nil
+    }
 
     public init(
-        label: String,
         placeholder: String,
         text: Binding<String>,
+        icon: Image? = nil,
         isSecure: Bool = false,
         keyboardType: UIKeyboardType = .default,
-        errorMessage: String? = nil
+        errorMessage: String? = nil,
+        forceShowErrors: Bool = false
     ) {
-        self.label = label
         self.placeholder = placeholder
         self._text = text
+        self.icon = icon
         self.isSecure = isSecure
         self.keyboardType = keyboardType
         self.errorMessage = errorMessage
+        self.forceShowErrors = forceShowErrors
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: theme.spacing.xs) {
-            Text(label)
-                .font(theme.typography.input)
-                .foregroundStyle(theme.colors.textSecondary)
+            if shouldShowTitle {
+                Text(placeholder)
+                  .font(theme.typography.input)
+                  .foregroundStyle(theme.colors.textSecondary)
+                  .transition(.opacity.combined(with: .move(edge: .top)))
+                  .animation(
+                      .easeInOut(duration: 0.2),
+                      value: shouldShowTitle
+                  )
+            }
 
             HStack(spacing: theme.spacing.sm) {
+                if shouldShowIcon {
+                    icon?
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 20, height: 20)
+                        .foregroundStyle(theme.colors.dark.base)
+                }
+              
                 inputField
                     .font(theme.typography.bodyLarge)
                     .foregroundStyle(theme.colors.textPrimary)
@@ -45,12 +73,17 @@ public struct EuroshopTextField: View {
                     Button {
                         isPasswordVisible.toggle()
                     } label: {
-                        Image(systemName: isPasswordVisible ? "eye.slash" : "eye")
-                            .foregroundStyle(theme.colors.textSecondary)
+                        (isPasswordVisible ? theme.icons.auth.eyeClose : theme.icons.auth.eyeOpen)
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 20, height: 20)
+                        .foregroundStyle(theme.colors.grey.darkest)
                     }
                     .buttonStyle(.plain)
                 }
             }
+            .font(theme.typography.input)
             .padding(.horizontal, theme.spacing.md)
             .padding(.vertical, 14)
             .background(theme.colors.surface)
@@ -61,7 +94,7 @@ public struct EuroshopTextField: View {
             )
             .animation(.easeInOut(duration: 0.15), value: isFocused)
 
-            if let error = errorMessage {
+            if shouldShowError, let error = errorMessage {
                 Text(error)
                     .font(theme.typography.paragraphSmall)
                     .foregroundStyle(theme.colors.errorSemantic)
@@ -69,6 +102,11 @@ public struct EuroshopTextField: View {
             }
         }
         .animation(.easeInOut(duration: 0.15), value: errorMessage)
+        .onChange(of: isFocused) { focused in
+            if !focused {
+                hasBeenFocused = true
+            }
+        }
     }
 
     @ViewBuilder
@@ -84,7 +122,13 @@ public struct EuroshopTextField: View {
     }
 
     private var borderColor: Color {
-        if let _ = errorMessage { return theme.colors.errorSemantic }
+        if shouldShowError { return theme.colors.errorSemantic }
         return isFocused ? theme.colors.brand : theme.colors.border
+    }
+  
+    private var shouldShowError: Bool {
+        guard errorMessage != nil else { return false }
+
+        return forceShowErrors || hasBeenFocused
     }
 }

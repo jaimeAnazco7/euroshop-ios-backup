@@ -1,5 +1,6 @@
 import SwiftUI
 import DesignSystem
+import UIComponents
 
 struct LoginView: View {
     @State private var viewModel: LoginViewModel
@@ -33,7 +34,7 @@ struct LoginView: View {
                     inputFields
                         .padding(.top, 36)
 
-                    rememberRow
+                    forgotPasswordButton
                         .padding(.top, 16)
 
                     if viewModel.isAccountLocked {
@@ -73,6 +74,9 @@ struct LoginView: View {
         .onChange(of: viewModel.isAuthenticated) { _, isAuthenticated in
             if isAuthenticated { onSuccess() }
         }
+        .task {
+            await viewModel.getDocumentTypes()
+        }
     }
 
     // MARK: - Subviews
@@ -84,46 +88,33 @@ struct LoginView: View {
             Text("De Vuelta")
         }
         .font(theme.typography.title1)
-        .foregroundStyle(theme.colors.dark.base)
+        .foregroundStyle(theme.colors.textPrimary)
     }
 
     private var inputFields: some View {
         VStack(spacing: Metrics.inputSpacing) {
-            AuthTextField(
-                placeholder: "Correo",
-                text: $viewModel.email,
-                icon: theme.icons.auth.email,
-                keyboardType: .emailAddress
+            EuroshopDropdownField(
+              label: "Tipo de documento",
+              options: $viewModel.documentTypes,
+              selected: $viewModel.selectedDocumentType,
+              errorMessage: viewModel.documentTypeErrorMessage,
+              forceShowErrors: viewModel.showAllErrors
             )
-            AuthTextField(
+            EuroshopTextField(
+                placeholder: "Número de documento",
+                text: $viewModel.documentNumber,
+                keyboardType: .numberPad,
+                errorMessage: viewModel.documentNumberErrorMessage,
+                forceShowErrors: viewModel.showAllErrors
+            )
+            EuroshopTextField(
                 placeholder: "Contraseña",
                 text: $viewModel.password,
                 icon: theme.icons.auth.lockCircle,
-                isSecure: true
+                isSecure: true,
+                errorMessage: viewModel.passwordErrorMessage,
+                forceShowErrors: viewModel.showAllErrors
             )
-        }
-    }
-
-    private var rememberRow: some View {
-        HStack {
-            Button {
-                viewModel.rememberPassword.toggle()
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: viewModel.rememberPassword ? "checkmark.square.fill" : "square")
-                        .font(.system(size: 20))
-                        .foregroundStyle(viewModel.rememberPassword ? theme.colors.textPrimary : theme.colors.grey.darkest)
-                    Text("Recordar")
-                        .font(theme.typography.link)
-                        .foregroundStyle(theme.colors.grey.darkest)
-                }
-            }
-            .buttonStyle(.plain)
-            .animation(.easeInOut(duration: 0.15), value: viewModel.rememberPassword)
-
-            Spacer()
-
-            forgotPasswordButton
         }
     }
 
@@ -169,8 +160,8 @@ struct LoginView: View {
             .background(theme.colors.button.dark)
             .clipShape(RoundedRectangle(cornerRadius: 20))
         }
-        .disabled(!viewModel.isFormValid || viewModel.isLoading || viewModel.isAccountLocked)
-        //.opacity((!viewModel.isFormValid || viewModel.isAccountLocked) ? 0.55 : 1)
+        .disabled(!viewModel.isFormValid || !viewModel.isDocumentNumberValid || viewModel.isLoading || viewModel.isAccountLocked)
+        .opacity((!viewModel.isFormValid || !viewModel.isDocumentNumberValid || viewModel.isAccountLocked) ? 0.55 : 1)
         .animation(.easeInOut(duration: 0.15), value: viewModel.isLoading)
     }
 

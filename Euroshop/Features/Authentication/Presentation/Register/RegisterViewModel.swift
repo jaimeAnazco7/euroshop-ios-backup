@@ -1,4 +1,5 @@
 import Observation
+import UIComponents
 import Foundation
 
 @Observable
@@ -17,6 +18,9 @@ final class RegisterViewModel {
     var isLoading: Bool = false
     var isRegistered: Bool = false
     var errorMessage: String? = nil
+  
+    var documentTypes: [DropdownOption] = []
+    var selectedDocumentType: DropdownOption?
 
     var firstNameError: String? {
         guard !firstName.isEmpty else { return nil }
@@ -61,9 +65,22 @@ final class RegisterViewModel {
     }
 
     private let registerUseCase: RegisterUseCase
+    private let getMasterItemsUseCase: GetMasterItemsUseCase
 
-    init(registerUseCase: RegisterUseCase) {
+    init(registerUseCase: RegisterUseCase, getMasterItemsUseCase: GetMasterItemsUseCase) {
         self.registerUseCase = registerUseCase
+        self.getMasterItemsUseCase = getMasterItemsUseCase
+    }
+  
+    func getDocumentTypes() async {
+        do {
+            let items = try await getMasterItemsUseCase.execute(code: MastersCode.documentType)
+            documentTypes = items.map { $0.toDropdownOption() }
+        } catch let error as MastersError {
+            errorMessage = error.errorDescription
+        } catch {
+            errorMessage = "Ocurrió un error inesperado. Intenta de nuevo."
+        }
     }
 
     func toggleTerms() {
@@ -105,8 +122,9 @@ final class RegisterViewModel {
 }
 
 extension RegisterViewModel {
-    static func make(authRepository: AuthRepository) -> RegisterViewModel {
-        let useCase = RegisterUseCase(repository: authRepository)
-        return RegisterViewModel(registerUseCase: useCase)
+    static func make(authRepository: AuthRepository, mastersRepository: MastersRepository) -> RegisterViewModel {
+        let registerUseCase = RegisterUseCase(repository: authRepository)
+        let getMasterItemsUseCase = GetMasterItemsUseCase(repository: mastersRepository)
+        return RegisterViewModel(registerUseCase: registerUseCase, getMasterItemsUseCase: getMasterItemsUseCase)
     }
 }
