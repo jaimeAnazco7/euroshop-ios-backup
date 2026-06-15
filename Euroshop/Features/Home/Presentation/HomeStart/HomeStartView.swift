@@ -54,13 +54,13 @@ struct HomeStartView: View {
     private var startHeroHeader: some View {
         VStack(alignment: .center, spacing: Metrics.titleDescriptionGap) {
             Text(viewModel.selectedVehicle?.name ?? "Sin vehículo")
-                .font(din(39))
+                .font(activeTheme.typography.title1)
                 .foregroundStyle(activeTheme.colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
 
             Text(viewModel.selectedVehicle?.description ?? "")
-                .font(din(15))
+                .font(activeTheme.typography.bodyLarge)
                 .foregroundStyle(activeTheme.colors.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -120,14 +120,14 @@ struct HomeStartView: View {
                     .foregroundStyle(activeTheme.colors.textSecondary)
             }
             Text(value)
-                .font(din(32))
+                .font(activeTheme.typography.title2)
                 .foregroundStyle(activeTheme.colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
                 .minimumScaleFactor(0.8)
                 .lineLimit(1)
             Text(label)
-                .font(din(12))
+                .font(activeTheme.typography.bodySmall)
                 .foregroundStyle(activeTheme.colors.textSecondary)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
@@ -161,7 +161,7 @@ struct HomeStartView: View {
             .accessibilityLabel("Empieza ahora")
 
             Text("Empieza Ahora")
-                .font(din(15))
+                .font(activeTheme.typography.bodyLarge)
                 .foregroundStyle(activeTheme.colors.textSecondary)
         }
         .frame(maxWidth: .infinity)
@@ -180,7 +180,7 @@ struct HomeStartView: View {
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 16, height: 16)
                 Text("Cambiar")
-                    .font(din(14))
+                    .font(activeTheme.typography.bodyMedium)
             }
             .foregroundStyle(activeTheme.colors.textPrimary)
             .padding(.vertical, 6)
@@ -193,9 +193,5 @@ struct HomeStartView: View {
             )
         }
         .buttonStyle(.plain)
-    }
-
-    private func din(_ size: CGFloat) -> Font {
-        Font.custom("DIN2014-Regular", size: size)
     }
 }
