@@ -116,6 +116,18 @@
 		AH0002000000000000000008 /* AppointmentHistoryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */; };
 		AH0002000000000000000009 /* AppointmentHistoryDetailExpandedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */; };
 		AH0002000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */; };
+		HP0002000000000000000001 /* HelpContactOptionKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP0001000000000000000001 /* HelpContactOptionKind.swift */; };
+		HP0002000000000000000002 /* HelpContactOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP0001000000000000000002 /* HelpContactOption.swift */; };
+		HP0002000000000000000003 /* HelpFaqItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP0001000000000000000003 /* HelpFaqItem.swift */; };
+		HP0002000000000000000004 /* HelpContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP0001000000000000000004 /* HelpContent.swift */; };
+		HP0002000000000000000005 /* HelpRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP0001000000000000000005 /* HelpRepository.swift */; };
+		HP0002000000000000000006 /* GetHelpContentUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP0001000000000000000006 /* GetHelpContentUseCase.swift */; };
+		HP0002000000000000000007 /* HelpMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP0001000000000000000007 /* HelpMockDataSource.swift */; };
+		HP0002000000000000000008 /* HelpRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP0001000000000000000008 /* HelpRepositoryImpl.swift */; };
+		HP0002000000000000000009 /* HelpContactOptionRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP0001000000000000000009 /* HelpContactOptionRowView.swift */; };
+		HP000200000000000000000A /* HelpFaqSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP000100000000000000000A /* HelpFaqSectionView.swift */; };
+		HP000200000000000000000B /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP000100000000000000000B /* HelpView.swift */; };
+		HP000200000000000000000C /* HelpViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = HP000100000000000000000C /* HelpViewModel.swift */; };
 		BA0002000000000000000001 /* Vehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000001 /* Vehicle.swift */; };
 		BA0002000000000000000002 /* VehicleRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000002 /* VehicleRepository.swift */; };
 		BA0002000000000000000003 /* GetVehiclesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000003 /* GetVehiclesUseCase.swift */; };
@@ -262,6 +274,18 @@
 		AH0001000000000000000008 /* AppointmentHistoryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailViewModel.swift; sourceTree = "<group>"; };
 		AH0001000000000000000009 /* AppointmentHistoryDetailExpandedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedView.swift; sourceTree = "<group>"; };
 		AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppointmentHistoryDetailExpandedViewModel.swift; sourceTree = "<group>"; };
+		HP0001000000000000000001 /* HelpContactOptionKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpContactOptionKind.swift; sourceTree = "<group>"; };
+		HP0001000000000000000002 /* HelpContactOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpContactOption.swift; sourceTree = "<group>"; };
+		HP0001000000000000000003 /* HelpFaqItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpFaqItem.swift; sourceTree = "<group>"; };
+		HP0001000000000000000004 /* HelpContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpContent.swift; sourceTree = "<group>"; };
+		HP0001000000000000000005 /* HelpRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpRepository.swift; sourceTree = "<group>"; };
+		HP0001000000000000000006 /* GetHelpContentUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetHelpContentUseCase.swift; sourceTree = "<group>"; };
+		HP0001000000000000000007 /* HelpMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpMockDataSource.swift; sourceTree = "<group>"; };
+		HP0001000000000000000008 /* HelpRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpRepositoryImpl.swift; sourceTree = "<group>"; };
+		HP0001000000000000000009 /* HelpContactOptionRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpContactOptionRowView.swift; sourceTree = "<group>"; };
+		HP000100000000000000000A /* HelpFaqSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpFaqSectionView.swift; sourceTree = "<group>"; };
+		HP000100000000000000000B /* HelpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpView.swift; sourceTree = "<group>"; };
+		HP000100000000000000000C /* HelpViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpViewModel.swift; sourceTree = "<group>"; };
 		BA0001000000000000000001 /* Vehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vehicle.swift; sourceTree = "<group>"; };
 		BA0001000000000000000002 /* VehicleRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleRepository.swift; sourceTree = "<group>"; };
 		BA0001000000000000000003 /* GetVehiclesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetVehiclesUseCase.swift; sourceTree = "<group>"; };
@@ -559,6 +583,7 @@
 				AB0003000000000000000001 /* Appointments */,
 				AH0003000000000000000001 /* AppointmentHistory */,
 				CP0003000000000000000001 /* Coupons */,
+				HP0003000000000000000001 /* Help */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -974,6 +999,105 @@
 				AH0001000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift */,
 			);
 			path = DetailExpanded;
+			sourceTree = "<group>";
+		};
+		HP0003000000000000000001 /* Help */ = {
+			isa = PBXGroup;
+			children = (
+				HP0003000000000000000002 /* Domain */,
+				HP0003000000000000000006 /* Data */,
+				HP0003000000000000000009 /* Presentation */,
+			);
+			path = Help;
+			sourceTree = "<group>";
+		};
+		HP0003000000000000000002 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				HP0003000000000000000003 /* Entities */,
+				HP0003000000000000000004 /* Repositories */,
+				HP0003000000000000000005 /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		HP0003000000000000000003 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				HP0001000000000000000001 /* HelpContactOptionKind.swift */,
+				HP0001000000000000000002 /* HelpContactOption.swift */,
+				HP0001000000000000000003 /* HelpFaqItem.swift */,
+				HP0001000000000000000004 /* HelpContent.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		HP0003000000000000000004 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				HP0001000000000000000005 /* HelpRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		HP0003000000000000000005 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				HP0001000000000000000006 /* GetHelpContentUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		HP0003000000000000000006 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				HP0003000000000000000007 /* DataSources */,
+				HP0003000000000000000008 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		HP0003000000000000000007 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				HP0001000000000000000007 /* HelpMockDataSource.swift */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		HP0003000000000000000008 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				HP0001000000000000000008 /* HelpRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		HP0003000000000000000009 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				HP000300000000000000000A /* Components */,
+				HP000300000000000000000B /* Help */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		HP000300000000000000000A /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				HP0001000000000000000009 /* HelpContactOptionRowView.swift */,
+				HP000100000000000000000A /* HelpFaqSectionView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		HP000300000000000000000B /* Help */ = {
+			isa = PBXGroup;
+			children = (
+				HP000100000000000000000B /* HelpView.swift */,
+				HP000100000000000000000C /* HelpViewModel.swift */,
+			);
+			path = Help;
 			sourceTree = "<group>";
 		};
 		BA0003000000000000000001 /* Garage */ = {
@@ -1581,6 +1705,18 @@
 				AH0002000000000000000008 /* AppointmentHistoryDetailViewModel.swift in Sources */,
 				AH0002000000000000000009 /* AppointmentHistoryDetailExpandedView.swift in Sources */,
 				AH0002000000000000000010 /* AppointmentHistoryDetailExpandedViewModel.swift in Sources */,
+				HP0002000000000000000001 /* HelpContactOptionKind.swift in Sources */,
+				HP0002000000000000000002 /* HelpContactOption.swift in Sources */,
+				HP0002000000000000000003 /* HelpFaqItem.swift in Sources */,
+				HP0002000000000000000004 /* HelpContent.swift in Sources */,
+				HP0002000000000000000005 /* HelpRepository.swift in Sources */,
+				HP0002000000000000000006 /* GetHelpContentUseCase.swift in Sources */,
+				HP0002000000000000000007 /* HelpMockDataSource.swift in Sources */,
+				HP0002000000000000000008 /* HelpRepositoryImpl.swift in Sources */,
+				HP0002000000000000000009 /* HelpContactOptionRowView.swift in Sources */,
+				HP000200000000000000000A /* HelpFaqSectionView.swift in Sources */,
+				HP000200000000000000000B /* HelpView.swift in Sources */,
+				HP000200000000000000000C /* HelpViewModel.swift in Sources */,
 				CP0002000000000000000001 /* Coupon.swift in Sources */,
 				CP0002000000000000000002 /* CouponListTab.swift in Sources */,
 				CP0002000000000000000003 /* Coupon+Formatting.swift in Sources */,

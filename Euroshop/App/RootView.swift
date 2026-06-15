@@ -127,7 +127,7 @@ struct RootView: View {
                 viewModel: DependencyContainer.shared.makeMyCouponsViewModel()
             )
         case .help:
-            sideMenuPlaceholder(title: "Ayuda")
+            HelpView(viewModel: DependencyContainer.shared.makeHelpViewModel())
         case .settings:
             sideMenuPlaceholder(title: "Configuración")
         case .workshopsNearby:
