@@ -69,7 +69,7 @@ struct GarageVehiclePickerSheet: View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Cambiar vehículo")
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 24))
+                    .font(theme.typography.title2)
                     .foregroundStyle(theme.colors.textPrimary)
                 Text("Selecciona tu vehículo activo")
                     .font(theme.typography.bodyMedium)

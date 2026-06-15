@@ -39,7 +39,7 @@ struct GarageAddVehicleView: View {
 
             VStack(alignment: .leading, spacing: 24) {
                 Text("Añadir Carro")
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 35))
+                    .font(theme.typography.title2)
                     .foregroundStyle(FigmaColor.title)
                     .padding(.top, 56 + theme.spacing.lg)
 
