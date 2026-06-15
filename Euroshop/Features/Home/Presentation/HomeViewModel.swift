@@ -1,4 +1,5 @@
 import Foundation
+import Authentication
 import Observation
 
 /// First home landing (start hero); advances to the HU-010 dashboard shell after the primary CTA.
@@ -27,6 +28,7 @@ final class HomeViewModel {
     private(set) var selectedVehicle: Vehicle?
     private(set) var isLoaded = false
     private(set) var homePhase: HomeFlowPhase = .startHero
+    var errorMessage: String? = nil
     var showingPicker = false
     var pendingSelection: Vehicle?
     /// Shown over home while mock vehicle switch completes (Figma loading state).
@@ -46,9 +48,11 @@ final class HomeViewModel {
     var selectedMainTabIndex: Int = 0
 
     private let getVehiclesUseCase: GetVehiclesUseCase
+    private let logoutUseCase: LogoutUseCase
 
-    init(getVehiclesUseCase: GetVehiclesUseCase) {
+    init(getVehiclesUseCase: GetVehiclesUseCase, logoutUseCase: LogoutUseCase) {
         self.getVehiclesUseCase = getVehiclesUseCase
+        self.logoutUseCase = logoutUseCase
     }
 
     func loadVehicles() async {
@@ -57,6 +61,23 @@ final class HomeViewModel {
         if selectedVehicle == nil { selectedVehicle = list.first }
         pendingSelection = selectedVehicle
         isLoaded = true
+    }
+  
+    func logout() async {
+        isLoaded = false
+        errorMessage = nil
+
+        do {
+            try await logoutUseCase.execute()
+        } catch let error as AuthError {
+            errorMessage = error.errorDescription
+        } catch {
+            errorMessage = "Ocurrió un error inesperado. Intenta de nuevo."
+        }
+
+        isLoaded = false
+      
+        onSignOut?()
     }
 
     func confirmSelection() async {
@@ -116,9 +137,9 @@ final class HomeViewModel {
 }
 
 extension HomeViewModel {
-    static func make() -> HomeViewModel {
-        let repository = VehicleRepositoryImpl()
-        let useCase = GetVehiclesUseCase(repository: repository)
-        return HomeViewModel(getVehiclesUseCase: useCase)
+    static func make(vehicleRepository: VehicleRepository, authRepository: AuthRepository, authSesionManager: AuthSessionManager) -> HomeViewModel {
+        let getVehicleUseCase = GetVehiclesUseCase(repository: vehicleRepository)
+        let logoutUseCase = LogoutUseCase(repository: authRepository, authSessionManger: authSesionManager)
+        return HomeViewModel(getVehiclesUseCase: getVehicleUseCase, logoutUseCase: logoutUseCase)
     }
 }

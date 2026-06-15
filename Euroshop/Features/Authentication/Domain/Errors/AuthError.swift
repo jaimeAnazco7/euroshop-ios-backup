@@ -9,6 +9,7 @@ enum AuthError: LocalizedError, Sendable {
     case emailNotFound
     case accountLocked
     case tokenExpired
+    case accountNotVerified
     case unknown(String)
 
     var errorDescription: String? {
@@ -21,6 +22,7 @@ enum AuthError: LocalizedError, Sendable {
         case .emailNotFound:            return "No encontramos una cuenta con ese correo."
         case .accountLocked:            return "Cuenta bloqueada temporalmente. Intenta más tarde."
         case .tokenExpired:             return "El enlace ha expirado. Solicita uno nuevo."
+        case .accountNotVerified:       return "Aun no ha verificado su cuenta"
         case .unknown(let message):     return message
         }
     }

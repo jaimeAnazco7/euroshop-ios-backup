@@ -1,54 +1,45 @@
-// Replace the simulated implementation with a real APIClient call
-// once the Networking module is wired into DependencyContainer.
+import Networking
+import DeviceInfo
+
 protocol AuthRemoteDataSourceProtocol: Sendable {
     func login(request: LoginRequestDTO) async throws -> LoginResponseDTO
     func register(request: RegisterRequestDTO) async throws -> RegisterResponseDTO
-    func requestPasswordReset(request: ForgotPasswordRequestDTO) async throws
-    func resetPassword(request: ResetPasswordRequestDTO) async throws
+    func forgotPassword(request: ForgotPasswordRequestDTO) async throws -> ForgotPasswordResponseDTO
+    func changePassword(request: ResetPasswordRequestDTO) async throws -> ResetPasswordResponseDTO
+    func logout(request: LogoutRequestDTO) async throws -> Bool
 }
 
 final class AuthRemoteDataSource: AuthRemoteDataSourceProtocol, @unchecked Sendable {
+    private let api: APIClient
+    private let deviceInfoProvider: DeviceInfoProvider
+  
+    init(api: APIClient, deviceInfoProvider: DeviceInfoProvider) {
+        self.api = api
+        self.deviceInfoProvider = deviceInfoProvider
+    }
+  
     func login(request: LoginRequestDTO) async throws -> LoginResponseDTO {
-        try await Task.sleep(for: .seconds(1.5))
-
-        guard request.email == "demo@euroshop.com", request.password == "password123" else {
-            throw AuthError.invalidCredentials
-        }
-
-        return LoginResponseDTO(
-            userId: "usr-001",
-            accessToken: "mock-access-token",
-            refreshToken: "mock-refresh-token"
-        )
+        return try await api.request(AuthEndpoint.login(
+            deviceInfo: deviceInfoProvider.deviceInfo,
+            appVersion: deviceInfoProvider.appVersion,
+            canal: "app",
+            body: request
+        ), response: LoginResponseDTO.self)
     }
 
     func register(request: RegisterRequestDTO) async throws -> RegisterResponseDTO {
-        try await Task.sleep(for: .seconds(1.5))
-
-        if request.email == "registered@demo.com" {
-            throw AuthError.emailAlreadyRegistered
-        }
-
-        return RegisterResponseDTO(
-            userId: "usr-\(Int.random(in: 100...999))",
-            accessToken: "mock-access-token",
-            refreshToken: "mock-refresh-token"
-        )
+        return try await api.request(AuthEndpoint.register(request), response: RegisterResponseDTO.self)
     }
 
-    func requestPasswordReset(request: ForgotPasswordRequestDTO) async throws {
-        try await Task.sleep(for: .seconds(1.5))
-
-        if request.email == "noexiste@demo.com" {
-            throw AuthError.emailNotFound
-        }
+    func forgotPassword(request: ForgotPasswordRequestDTO) async throws -> ForgotPasswordResponseDTO {
+        return try await api.request(AuthEndpoint.forgotPassword(canal: "", body: request), response: ForgotPasswordResponseDTO.self)
     }
 
-    func resetPassword(request: ResetPasswordRequestDTO) async throws {
-        try await Task.sleep(for: .seconds(1.5))
-
-        if request.token == "expired-token" {
-            throw AuthError.tokenExpired
-        }
+    func changePassword(request: ResetPasswordRequestDTO) async throws -> ResetPasswordResponseDTO {
+        return try await api.request(AuthEndpoint.changePassword(request), response: ResetPasswordResponseDTO.self)
+    }
+  
+    func logout(request: LogoutRequestDTO) async throws -> Bool {
+        return try await api.request(AuthEndpoint.logout(request), response: Bool.self)
     }
 }

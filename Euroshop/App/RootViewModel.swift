@@ -15,14 +15,15 @@ final class RootViewModel {
 
     init(sessionManager: SessionManager) {
         self.sessionManager = sessionManager
+        self.sessionManager.restoreSession()
     }
 
     func handleSplashFinished() {
-        flow = .onboarding
+        flow = sessionManager.isAuthenticated ? .home : .onboarding
     }
 
     func handleOnboardingFinished() {
-        flow = sessionManager.isAuthenticated ? .home : .login
+        flow = .login
     }
 
     func userDidAuthenticate() {

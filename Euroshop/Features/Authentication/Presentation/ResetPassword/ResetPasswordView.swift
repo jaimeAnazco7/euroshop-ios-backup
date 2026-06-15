@@ -138,14 +138,18 @@ struct ResetPasswordView: View {
 
 #Preview("Light — Valid token") {
     NavigationStack {
-        ResetPasswordView(viewModel: .make(token: "valid-token"))
-            .applyTheme(.euroshop)
+        ResetPasswordView(
+            viewModel: DependencyContainer.shared.makeResetPassowrdViewModel(token: "valid-token")
+        )
+        .applyTheme(.euroshop)
     }
 }
 
 #Preview("Light — Expired token") {
     NavigationStack {
-        ResetPasswordView(viewModel: .make(token: "expired-token"))
-            .applyTheme(.euroshop)
+        ResetPasswordView(
+            viewModel: DependencyContainer.shared.makeResetPassowrdViewModel(token: "expired-token")
+        )
+        .applyTheme(.euroshop)
     }
 }

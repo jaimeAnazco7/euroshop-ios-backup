@@ -130,15 +130,19 @@ struct ForgotPasswordView: View {
 
 #Preview("Light") {
     NavigationStack {
-        ForgotPasswordView(viewModel: .make())
-            .applyTheme(.euroshop)
+        ForgotPasswordView(
+            viewModel: DependencyContainer.shared.makeForgotPassowrdViewModel()
+        )
+        .applyTheme(.euroshop)
     }
 }
 
 #Preview("Dark") {
     NavigationStack {
-        ForgotPasswordView(viewModel: .make())
-            .applyTheme(.euroshop)
-            .preferredColorScheme(.dark)
+        ForgotPasswordView(
+            viewModel: DependencyContainer.shared.makeForgotPassowrdViewModel()
+        )
+        .applyTheme(.euroshop)
+        .preferredColorScheme(.dark)
     }
 }

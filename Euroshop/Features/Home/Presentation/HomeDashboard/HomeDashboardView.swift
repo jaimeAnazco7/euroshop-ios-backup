@@ -75,7 +75,7 @@ struct HomeDashboardView: View {
         .alert("¿Cerrar sesión?", isPresented: $viewModel.showingLogoutConfirmation) {
             Button("Cancelar", role: .cancel) {}
             Button("Cerrar sesión", role: .destructive) {
-                viewModel.onSignOut?()
+                Task { await viewModel.logout() }
             }
         } message: {
             Text("Se cerrará tu sesión en la aplicación.")
@@ -140,7 +140,7 @@ struct HomeDashboardView: View {
                 .font(.system(size: 40))
                 .foregroundStyle(activeTheme.colors.grey.darkest)
         }
-        .accessibilityLabel("Perfil")
+        //.accessibilityLabel("Perfil")
     }
 
     private var dashboardVehicleBlock: some View {

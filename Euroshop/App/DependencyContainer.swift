@@ -1,17 +1,88 @@
 import Foundation
+import Maps
+import AppConfiguration
+import DeviceInfo
+import Preferences
 import UIComponents
+import Networking
+import Logging
+import Storage
+import Authentication
 
 @MainActor
 final class DependencyContainer: Sendable {
     static let shared = DependencyContainer()
+    
+    let apiClient: APIClient
+  
     let sessionManager: SessionManager
+    let preferencesManager: PreferencesManager
+    let authSessionManager: AuthSessionManager
+    
+    let deviceInfoProvider: DeviceInfoProvider
+    let appConfigurationProvider: AppConfigurationProvider
+  
+    let authRepository: AuthRepository
+    let mastersRepository: MastersRepository
+    let vehicleRepository: VehicleRepository
+  
+    lazy var mapSdk = MapsSdkInitializer(config: appConfigurationProvider)
 
     private init() {
-        sessionManager = SessionManager()
+        let userDefaultStorage = UserDefaultsStorage()
+        
+        // Device Info provider
+        deviceInfoProvider = DefaultDeviceInfoProvider()
+        // App Configuration provider
+        appConfigurationProvider = DefaultAppConfigurationProvider()
+      
+        // Auth Session Manager
+        let authLogger = OSLogger(subsystem: "Euroshop", category: "Authentication")
+        authSessionManager = AuthSessionManager(storage: userDefaultStorage, logger: authLogger)
+      
+        // Preferences App Manager
+        let preferencesLogger = OSLogger(subsystem: "Euroshop", category: "Preferences")
+        preferencesManager = PreferencesManager(storage: userDefaultStorage, logger: preferencesLogger)
+      
+        sessionManager = SessionManager(authSessionManager: authSessionManager)
+      
+        // API Client
+        let interceptor = AuthInterceptor(tokenProvider: authSessionManager)
+      
+        apiClient = DefaultAPIClient(baseUrl: appConfigurationProvider.baseUrlApi, interceptor: interceptor)
+      
+        // Datasources and repository
+        let authDataSource = AuthRemoteDataSource(api: apiClient, deviceInfoProvider: deviceInfoProvider)
+        authRepository = AuthRepositoryImpl(remoteDataSource: authDataSource)
+      
+        let mastersDataSource = MastersRemoteDataSource(api: apiClient)
+        mastersRepository = MastersRepositoryImpl(remoteDataSource: mastersDataSource)
+      
+        vehicleRepository = VehicleRepositoryImpl()
     }
 
     func makeRootViewModel() -> RootViewModel {
         RootViewModel(sessionManager: sessionManager)
+    }
+  
+    func makeLoginViewModel() -> LoginViewModel {
+        LoginViewModel.make(authRepository: authRepository, mastersRepository: mastersRepository, authSesionManager: authSessionManager)
+    }
+  
+    func makeRegisterViewModel() -> RegisterViewModel {
+        RegisterViewModel.make(authRepository: authRepository, mastersRepository: mastersRepository)
+    }
+    
+    func makeForgotPassowrdViewModel() -> ForgotPasswordViewModel {
+        ForgotPasswordViewModel.make(authRepository: authRepository)
+    }
+  
+    func makeResetPassowrdViewModel(token: String) -> ResetPasswordViewModel {
+        ResetPasswordViewModel.make(token: token, authRepository: authRepository)
+    }
+  
+    func makeHomeViewModel() -> HomeViewModel {
+        HomeViewModel.make(vehicleRepository: vehicleRepository, authRepository: authRepository, authSesionManager: authSessionManager)
     }
 
     func makeMapExploreViewModel() -> MapExploreViewModel {
@@ -76,6 +147,10 @@ final class DependencyContainer: Sendable {
         detail: AppointmentHistoryDetail
     ) -> AppointmentHistoryDetailExpandedViewModel {
         AppointmentHistoryDetailExpandedViewModel.make(detail: detail)
+    }
+
+    func makeMyCouponsViewModel() -> MyCouponsViewModel {
+        MyCouponsViewModel.make()
     }
 
     func makeHelpViewModel() -> HelpViewModel {

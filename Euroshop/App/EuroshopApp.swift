@@ -6,9 +6,7 @@ import UIComponents
 struct EuroshopApp: App {
     init() {
         DesignSystem.loadFonts()
-        if let apiKey = Bundle.main.object(forInfoDictionaryKey: "GOOGLE_MAPS_API_KEY") as? String {
-            MapsSDKBootstrap.configure(apiKey: apiKey)
-        }
+        DependencyContainer.shared.mapSdk.initalize()
     }
 
     var body: some Scene {

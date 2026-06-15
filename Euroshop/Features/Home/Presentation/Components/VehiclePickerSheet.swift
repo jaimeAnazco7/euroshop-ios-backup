@@ -6,7 +6,7 @@ struct VehiclePickerSheet: View {
     @Bindable var viewModel: HomeViewModel
     @Environment(\.theme) private var theme
 
-    private enum Metrics {
+    public enum Metrics {
         static let horizontalPadding: CGFloat = 24
         static let rowSpacing: CGFloat = 12
         static let rowPadding: CGFloat = 12
