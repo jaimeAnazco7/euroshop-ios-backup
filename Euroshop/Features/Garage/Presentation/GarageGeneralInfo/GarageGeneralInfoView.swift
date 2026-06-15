@@ -374,7 +374,7 @@ struct GarageGeneralInfoView: View {
                     .minimumScaleFactor(0.85)
 
                 Text(item.title)
-                    .font(.custom(TypographyTokens.FontName.din2014Regular, size: 20))
+                    .font(theme.typography.title2)
                     .foregroundStyle(FigmaColor.maintenanceTitle)
 
                 scheduleButton(label: item.scheduleButtonLabel)
