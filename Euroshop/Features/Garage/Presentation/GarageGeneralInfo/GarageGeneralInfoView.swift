@@ -140,7 +140,6 @@ struct GarageGeneralInfoView: View {
                 .font(.system(size: 40))
                 .foregroundStyle(theme.colors.grey.darkest)
         }
-        .accessibilityLabel("Perfil")
     }
 
     // MARK: - Vehicle block

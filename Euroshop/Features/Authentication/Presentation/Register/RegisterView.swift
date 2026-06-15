@@ -64,6 +64,9 @@ struct RegisterView: View {
             TermsAndConditionsView(isPresented: $showingTerms)
                 .applyTheme(.euroshop)
         }
+        .task {
+            await viewModel.getDocumentTypes()
+        }
     }
 
     // MARK: - Subviews
@@ -81,11 +84,19 @@ struct RegisterView: View {
         VStack(spacing: Metrics.inputSpacing) {
             fieldWithError(
                 AuthTextField(
-                    placeholder: "Nombre completo",
-                    text: $viewModel.fullName,
+                    placeholder: "Nombres",
+                    text: $viewModel.firstName,
                     icon: theme.icons.auth.profile
                 ),
-                error: viewModel.fullNameError
+                error: viewModel.firstName
+            )
+            fieldWithError(
+                AuthTextField(
+                    placeholder: "Apellidos",
+                    text: $viewModel.lastName,
+                    icon: theme.icons.auth.profile
+                ),
+                error: viewModel.lastNameError
             )
             fieldWithError(
                 AuthTextField(
@@ -213,15 +224,21 @@ struct RegisterView: View {
 
 #Preview("Light") {
     NavigationStack {
-        RegisterView(viewModel: .make(), onSuccess: {})
-            .applyTheme(.euroshop)
+        RegisterView(
+            viewModel: DependencyContainer.shared.makeRegisterViewModel(),
+            onSuccess: {}
+        )
+        .applyTheme(.euroshop)
     }
 }
 
 #Preview("Dark") {
     NavigationStack {
-        RegisterView(viewModel: .make(), onSuccess: {})
-            .applyTheme(.euroshop)
-            .preferredColorScheme(.dark)
+        RegisterView(
+            viewModel: DependencyContainer.shared.makeRegisterViewModel(),
+            onSuccess: {}
+        )
+        .applyTheme(.euroshop)
+        .preferredColorScheme(.dark)
     }
 }

@@ -40,7 +40,7 @@ struct RootView: View {
 
     private var authNavigationStack: some View {
         NavigationStack(path: $authRouter.path) {
-            LoginView(viewModel: .make()) {
+            LoginView(viewModel: DependencyContainer.shared.makeLoginViewModel()) {
                 viewModel.userDidAuthenticate()
             }
             .navigationDestination(for: AppRoute.self) { route in
@@ -52,12 +52,12 @@ struct RootView: View {
 
     private var mainNavigationStack: some View {
         NavigationStack(path: $router.path) {
-            HomeView(viewModel: .make()) {
+            HomeView(viewModel: DependencyContainer.shared.makeHomeViewModel()) {
                 viewModel.signOut()
             }
-                .navigationDestination(for: AppRoute.self) { route in
-                    routeDestination(for: route)
-                }
+            .navigationDestination(for: AppRoute.self) { route in
+                routeDestination(for: route)
+            }
         }
         .environment(router)
         .applyTheme(.euroshop)
@@ -67,15 +67,15 @@ struct RootView: View {
     private func authRouteDestination(for route: AppRoute) -> some View {
         switch route {
         case .register:
-            RegisterView(viewModel: .make()) {
+            RegisterView(viewModel: DependencyContainer.shared.makeRegisterViewModel()) {
                 viewModel.userDidAuthenticate()
             }
         case .forgotPassword:
-            ForgotPasswordView(viewModel: .make())
+            ForgotPasswordView(viewModel: DependencyContainer.shared.makeForgotPassowrdViewModel())
         case .forgotPasswordConfirmation(let email):
             ForgotPasswordConfirmationView(email: email)
         case .resetPassword(let token):
-            ResetPasswordView(viewModel: .make(token: token))
+            ResetPasswordView(viewModel: DependencyContainer.shared.makeResetPassowrdViewModel(token: token))
         default:
             EmptyView()
         }

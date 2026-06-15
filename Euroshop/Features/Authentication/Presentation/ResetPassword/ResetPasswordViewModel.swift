@@ -38,7 +38,7 @@ final class ResetPasswordViewModel {
 
         do {
             try await resetPasswordUseCase.execute(
-                token: token,
+                currentPassword: token,
                 newPassword: newPassword,
                 confirmPassword: confirmPassword
             )
@@ -54,10 +54,8 @@ final class ResetPasswordViewModel {
 }
 
 extension ResetPasswordViewModel {
-    static func make(token: String) -> ResetPasswordViewModel {
-        let dataSource = AuthRemoteDataSource()
-        let repository = AuthRepositoryImpl(remoteDataSource: dataSource)
-        let useCase = ResetPasswordUseCase(repository: repository)
+    static func make(token: String, authRepository: AuthRepository) -> ResetPasswordViewModel {
+        let useCase = ResetPasswordUseCase(repository: authRepository)
         return ResetPasswordViewModel(token: token, resetPasswordUseCase: useCase)
     }
 }
