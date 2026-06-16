@@ -13,20 +13,41 @@ enum PromotionMapper {
             title: (title?.isEmpty == false) ? title! : "Promoción",
             detail: detail,
             validUntil: validUntil,
-            discountPercent: discountPercent(from: dto),
+            discountBadgeLabel: discountBadgeLabel(from: dto),
             imageURL: imageURL(from: dto.imagenUrl),
             imageAssetName: nil
         )
     }
 
-    private static func discountPercent(from dto: PromotionDetailResponseDTO) -> Int? {
-        if let values = dto.descuentos?.compactMap({ Int($0.rounded()) }), let maxValue = values.max() {
-            return maxValue
+    private static func discountBadgeLabel(from dto: PromotionDetailResponseDTO) -> String? {
+        if let values = dto.descuentos?.compactMap({ Int($0.rounded()) }),
+           let maxValue = values.max(),
+           maxValue > 0 {
+            return "\(maxValue)% OFF"
         }
-        if let value = dto.valorDescuento {
-            return Int(value.rounded())
+
+        guard let value = dto.valorDescuento, value > 0 else { return nil }
+
+        if isPercentDiscount(dto.tipoDescuento) || value <= 100 {
+            return "\(Int(value.rounded()))% OFF"
         }
-        return nil
+
+        return "S/ \(formatAmount(value)) OFF"
+    }
+
+    private static func isPercentDiscount(_ tipo: PromotionCatalogoItemResponseDTO?) -> Bool {
+        let description = tipo?.descripcion?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased() ?? ""
+        return description.contains("porcent")
+            || description.contains("percent")
+            || description.contains("%")
+    }
+
+    private static func formatAmount(_ value: Double) -> String {
+        value.truncatingRemainder(dividingBy: 1) == 0
+            ? String(Int(value))
+            : String(format: "%.2f", value)
     }
 
     private static func imageURL(from value: String?) -> URL? {

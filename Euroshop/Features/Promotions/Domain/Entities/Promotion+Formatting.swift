@@ -5,11 +5,6 @@ extension Promotion {
         "Válido hasta: \(Self.spanishShortDate(validUntil))"
     }
 
-    var discountBadgeLabel: String? {
-        guard let discountPercent else { return nil }
-        return "\(discountPercent)% OFF"
-    }
-
     private static let spanishMonthsShort = [
         "ene", "feb", "mar", "abr", "may", "jun",
         "jul", "ago", "sep", "oct", "nov", "dic",

@@ -5,6 +5,8 @@ final class CouponRepositoryImpl: CouponRepository, @unchecked Sendable {
     private let remoteDataSource: (any CouponsRemoteDataSourceProtocol)?
     private let mockDataSource: CouponMockDataSource
 
+    private let pageSize = 50
+
     init(remoteDataSource: any CouponsRemoteDataSourceProtocol) {
         self.remoteDataSource = remoteDataSource
         self.mockDataSource = CouponMockDataSource()
@@ -32,11 +34,30 @@ final class CouponRepositoryImpl: CouponRepository, @unchecked Sendable {
         tab: CouponListTab
     ) async throws -> [Coupon] {
         do {
-            let response = try await remote.fetchCoupons(page: 1, pageSize: 50)
-            let coupons = (response.lista ?? []).compactMap { CouponMapper.toDomain($0) }
+            let dtos = try await fetchAllPages { page in
+                try await remote.fetchCoupons(page: page, pageSize: pageSize)
+            }
+            let coupons = dtos.compactMap { CouponMapper.toDomain($0) }
             return CouponMapper.filter(coupons, tab: tab)
         } catch let error as NetworkError {
             throw CouponsErrorMapper.map(error)
         }
+    }
+
+    private func fetchAllPages(
+        _ fetchPage: (Int) async throws -> CouponPagedResponseDTO
+    ) async throws -> [CouponDetailResponseDTO] {
+        var page = 1
+        var items: [CouponDetailResponseDTO] = []
+
+        while true {
+            let response = try await fetchPage(page)
+            items.append(contentsOf: response.lista ?? [])
+            let totalPages = max(response.totalPaginas ?? 1, 1)
+            if page >= totalPages { break }
+            page += 1
+        }
+
+        return items
     }
 }

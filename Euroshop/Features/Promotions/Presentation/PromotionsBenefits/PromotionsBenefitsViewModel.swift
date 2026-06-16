@@ -28,12 +28,12 @@ final class PromotionsBenefitsViewModel {
         errorMessage = nil
         defer { isLoading = false }
 
-        let vehicleId: String? = selectedScope == .allVehicles ? selectedVehicle?.id : nil
+        let brandId: String? = selectedScope == .allVehicles ? selectedVehicle?.brandId : nil
 
         do {
             promotions = try await getPromotions.execute(
                 scope: selectedScope,
-                vehicleId: vehicleId
+                brandId: brandId
             )
         } catch {
             promotions = []

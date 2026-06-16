@@ -9,8 +9,8 @@ struct GetPromotionsUseCase: Sendable {
 
     func execute(
         scope: PromotionVehicleScope,
-        vehicleId: String? = nil
+        brandId: String? = nil
     ) async throws -> [Promotion] {
-        try await repository.fetchPromotions(scope: scope, vehicleId: vehicleId)
+        try await repository.fetchPromotions(scope: scope, brandId: brandId)
     }
 }

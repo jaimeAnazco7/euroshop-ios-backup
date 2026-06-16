@@ -3,6 +3,6 @@ import Foundation
 protocol PromotionRepository: Sendable {
     func fetchPromotions(
         scope: PromotionVehicleScope,
-        vehicleId: String?
+        brandId: String?
     ) async throws -> [Promotion]
 }

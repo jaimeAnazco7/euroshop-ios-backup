@@ -5,6 +5,8 @@ final class PromotionRepositoryImpl: PromotionRepository, @unchecked Sendable {
     private let remoteDataSource: (any PromotionsRemoteDataSourceProtocol)?
     private let mockDataSource: PromotionMockDataSource
 
+    private let pageSize = 50
+
     init(remoteDataSource: any PromotionsRemoteDataSourceProtocol) {
         self.remoteDataSource = remoteDataSource
         self.mockDataSource = PromotionMockDataSource()
@@ -22,29 +24,48 @@ final class PromotionRepositoryImpl: PromotionRepository, @unchecked Sendable {
 
     func fetchPromotions(
         scope: PromotionVehicleScope,
-        vehicleId: String?
+        brandId: String?
     ) async throws -> [Promotion] {
         if let remoteDataSource {
-            return try await fetchFromRemote(remoteDataSource, scope: scope, vehicleId: vehicleId)
+            return try await fetchFromRemote(remoteDataSource, scope: scope, brandId: brandId)
         }
-        return await mockDataSource.fetchPromotions(scope: scope, vehicleId: vehicleId)
+        return await mockDataSource.fetchPromotions(scope: scope, brandId: brandId)
     }
 
     private func fetchFromRemote(
         _ remote: any PromotionsRemoteDataSourceProtocol,
         scope: PromotionVehicleScope,
-        vehicleId: String?
+        brandId: String?
     ) async throws -> [Promotion] {
         do {
-            let brandIds: [String]? = scope == .allVehicles ? vehicleId.map { [$0] } : nil
-            let response = try await remote.fetchPromotions(
-                page: 1,
-                pageSize: 50,
-                brandIds: brandIds
-            )
-            return (response.lista ?? []).compactMap { PromotionMapper.toDomain($0) }
+            let brandIds: [String]? = scope == .allVehicles ? brandId.map { [$0] } : nil
+            let dtos = try await fetchAllPages { page in
+                try await remote.fetchPromotions(
+                    page: page,
+                    pageSize: pageSize,
+                    brandIds: brandIds
+                )
+            }
+            return dtos.compactMap { PromotionMapper.toDomain($0) }
         } catch let error as NetworkError {
             throw PromotionsErrorMapper.map(error)
         }
+    }
+
+    private func fetchAllPages(
+        _ fetchPage: (Int) async throws -> PromotionPagedResponseDTO
+    ) async throws -> [PromotionDetailResponseDTO] {
+        var page = 1
+        var items: [PromotionDetailResponseDTO] = []
+
+        while true {
+            let response = try await fetchPage(page)
+            items.append(contentsOf: response.lista ?? [])
+            let totalPages = max(response.totalPaginas ?? 1, 1)
+            if page >= totalPages { break }
+            page += 1
+        }
+
+        return items
     }
 }
