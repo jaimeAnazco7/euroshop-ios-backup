@@ -115,6 +115,12 @@ struct MyCouponsView: View {
                 .font(theme.typography.bodyMedium)
                 .foregroundStyle(theme.colors.textSecondary)
                 .frame(maxWidth: .infinity, minHeight: 120)
+        } else if let errorMessage = viewModel.errorMessage {
+            Text(errorMessage)
+                .font(theme.typography.bodyMedium)
+                .foregroundStyle(theme.colors.textSecondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, minHeight: 120)
         } else if viewModel.coupons.isEmpty {
             Text(emptyStateMessage)
                 .font(theme.typography.bodyMedium)
@@ -142,6 +148,6 @@ struct MyCouponsView: View {
 }
 
 #Preview {
-    MyCouponsView(viewModel: .make())
+    MyCouponsView(viewModel: .preview())
         .applyTheme(.euroshop)
 }
