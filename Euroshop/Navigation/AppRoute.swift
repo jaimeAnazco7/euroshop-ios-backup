@@ -13,6 +13,7 @@ enum AppRoute: Hashable {
     case appointmentHistoryDetailExpanded(detail: AppointmentHistoryDetail)
     case profile
     case promotions
+    case store
     case discounts
     case help
     case settings
