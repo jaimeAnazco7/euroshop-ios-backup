@@ -25,6 +25,7 @@ final class DependencyContainer: Sendable {
     let authRepository: AuthRepository
     let mastersRepository: MastersRepository
     let vehicleRepository: VehicleRepository
+    let accessoryRepository: AccessoryRepository
   
     lazy var mapSdk = MapsSdkInitializer(config: appConfigurationProvider)
 
@@ -59,6 +60,12 @@ final class DependencyContainer: Sendable {
         mastersRepository = MastersRepositoryImpl(remoteDataSource: mastersDataSource)
       
         vehicleRepository = VehicleRepositoryImpl()
+
+        let accessoriesRemoteDataSource = AccessoriesRemoteDataSource(api: apiClient)
+        accessoryRepository = AccessoryRepositoryImpl(
+            remoteDataSource: accessoriesRemoteDataSource,
+            assetsBaseURL: appConfigurationProvider.baseUrlApi
+        )
     }
 
     func makeRootViewModel() -> RootViewModel {
@@ -151,6 +158,10 @@ final class DependencyContainer: Sendable {
 
     func makeMyCouponsViewModel() -> MyCouponsViewModel {
         MyCouponsViewModel.make()
+    }
+
+    func makeStoreViewModel() -> StoreViewModel {
+        StoreViewModel.make(repository: accessoryRepository)
     }
 
     func makeHelpViewModel() -> HelpViewModel {

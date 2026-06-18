@@ -170,6 +170,24 @@
 		CP000200000000000000000A /* CouponCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000A /* CouponCardView.swift */; };
 		CP000200000000000000000B /* MyCouponsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000B /* MyCouponsView.swift */; };
 		CP000200000000000000000C /* MyCouponsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000C /* MyCouponsViewModel.swift */; };
+		ST0002000000000000000001 /* AccessoryDetailResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000001 /* AccessoryDetailResponseDTO.swift */; };
+		ST0002000000000000000002 /* AccessoryPagedResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000002 /* AccessoryPagedResponseDTO.swift */; };
+		ST0002000000000000000003 /* AccessoriesEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000003 /* AccessoriesEndpoint.swift */; };
+		ST0002000000000000000004 /* AccessoriesRemoteDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000004 /* AccessoriesRemoteDataSource.swift */; };
+		ST0002000000000000000005 /* AccessoryMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000005 /* AccessoryMapper.swift */; };
+		ST0002000000000000000006 /* AccessoriesErrorMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000006 /* AccessoriesErrorMapper.swift */; };
+		ST0002000000000000000007 /* AccessoryMockDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000007 /* AccessoryMockDefaults.swift */; };
+		ST0002000000000000000008 /* AccessoryMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000008 /* AccessoryMockDataSource.swift */; };
+		ST0002000000000000000009 /* AccessoryRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000009 /* AccessoryRepositoryImpl.swift */; };
+		ST000200000000000000000A /* AccessoriesError.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000A /* AccessoriesError.swift */; };
+		ST000200000000000000000B /* Accessory.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000B /* Accessory.swift */; };
+		ST000200000000000000000C /* AccessoryListFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000C /* AccessoryListFilter.swift */; };
+		ST000200000000000000000D /* Accessory+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000D /* Accessory+Formatting.swift */; };
+		ST000200000000000000000E /* AccessoryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000E /* AccessoryRepository.swift */; };
+		ST000200000000000000000F /* GetAccessoriesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000F /* GetAccessoriesUseCase.swift */; };
+		ST0002000000000000000010 /* AccessoryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000010 /* AccessoryCardView.swift */; };
+		ST0002000000000000000011 /* StoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000011 /* StoreView.swift */; };
+		ST0002000000000000000012 /* StoreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000012 /* StoreViewModel.swift */; };
 		WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000001 /* WorkshopServiceCategory.swift */; };
 		WC0002000000000000000002 /* Workshop.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000002 /* Workshop.swift */; };
 		WC0002000000000000000003 /* WorkshopRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = WC0001000000000000000003 /* WorkshopRepository.swift */; };
@@ -328,6 +346,24 @@
 		CP000100000000000000000A /* CouponCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponCardView.swift; sourceTree = "<group>"; };
 		CP000100000000000000000B /* MyCouponsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyCouponsView.swift; sourceTree = "<group>"; };
 		CP000100000000000000000C /* MyCouponsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyCouponsViewModel.swift; sourceTree = "<group>"; };
+		ST0001000000000000000001 /* AccessoryDetailResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryDetailResponseDTO.swift; sourceTree = "<group>"; };
+		ST0001000000000000000002 /* AccessoryPagedResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryPagedResponseDTO.swift; sourceTree = "<group>"; };
+		ST0001000000000000000003 /* AccessoriesEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoriesEndpoint.swift; sourceTree = "<group>"; };
+		ST0001000000000000000004 /* AccessoriesRemoteDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoriesRemoteDataSource.swift; sourceTree = "<group>"; };
+		ST0001000000000000000005 /* AccessoryMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryMapper.swift; sourceTree = "<group>"; };
+		ST0001000000000000000006 /* AccessoriesErrorMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoriesErrorMapper.swift; sourceTree = "<group>"; };
+		ST0001000000000000000007 /* AccessoryMockDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryMockDefaults.swift; sourceTree = "<group>"; };
+		ST0001000000000000000008 /* AccessoryMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryMockDataSource.swift; sourceTree = "<group>"; };
+		ST0001000000000000000009 /* AccessoryRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryRepositoryImpl.swift; sourceTree = "<group>"; };
+		ST000100000000000000000A /* AccessoriesError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoriesError.swift; sourceTree = "<group>"; };
+		ST000100000000000000000B /* Accessory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Accessory.swift; sourceTree = "<group>"; };
+		ST000100000000000000000C /* AccessoryListFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryListFilter.swift; sourceTree = "<group>"; };
+		ST000100000000000000000D /* Accessory+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Accessory+Formatting.swift"; sourceTree = "<group>"; };
+		ST000100000000000000000E /* AccessoryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryRepository.swift; sourceTree = "<group>"; };
+		ST000100000000000000000F /* GetAccessoriesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAccessoriesUseCase.swift; sourceTree = "<group>"; };
+		ST0001000000000000000010 /* AccessoryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryCardView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000011 /* StoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000012 /* StoreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreViewModel.swift; sourceTree = "<group>"; };
 		WC0001000000000000000001 /* WorkshopServiceCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopServiceCategory.swift; sourceTree = "<group>"; };
 		WC0001000000000000000002 /* Workshop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workshop.swift; sourceTree = "<group>"; };
 		WC0001000000000000000003 /* WorkshopRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopRepository.swift; sourceTree = "<group>"; };
@@ -583,6 +619,7 @@
 				AB0003000000000000000001 /* Appointments */,
 				AH0003000000000000000001 /* AppointmentHistory */,
 				CP0003000000000000000001 /* Coupons */,
+				ST0003000000000000000001 /* Store */,
 				HP0003000000000000000001 /* Help */,
 			);
 			path = Features;
@@ -1417,6 +1454,143 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
+		ST0003000000000000000001 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				ST0003000000000000000002 /* Data */,
+				ST0003000000000000000008 /* Domain */,
+				ST000300000000000000000D /* Presentation */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000002 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000007 /* AccessoryMockDefaults.swift */,
+				ST0003000000000000000003 /* DataSources */,
+				ST0003000000000000000006 /* DTOs */,
+				ST0003000000000000000007 /* Mappers */,
+				ST0003000000000000000005 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000003 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000008 /* AccessoryMockDataSource.swift */,
+				ST0003000000000000000004 /* Remote */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000004 /* Remote */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000003 /* AccessoriesEndpoint.swift */,
+				ST0001000000000000000004 /* AccessoriesRemoteDataSource.swift */,
+			);
+			path = Remote;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000005 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000009 /* AccessoryRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000006 /* DTOs */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000001 /* AccessoryDetailResponseDTO.swift */,
+				ST0001000000000000000002 /* AccessoryPagedResponseDTO.swift */,
+			);
+			path = DTOs;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000007 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000005 /* AccessoryMapper.swift */,
+				ST0001000000000000000006 /* AccessoriesErrorMapper.swift */,
+			);
+			path = Mappers;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000008 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				ST0003000000000000000009 /* Entities */,
+				ST000300000000000000000A /* Errors */,
+				ST000300000000000000000B /* Repositories */,
+				ST000300000000000000000C /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000009 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000000B /* Accessory.swift */,
+				ST000100000000000000000C /* AccessoryListFilter.swift */,
+				ST000100000000000000000D /* Accessory+Formatting.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000A /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000000A /* AccessoriesError.swift */,
+			);
+			path = Errors;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000B /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000000E /* AccessoryRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000C /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000000F /* GetAccessoriesUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000D /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				ST000300000000000000000F /* Components */,
+				ST000300000000000000000E /* Store */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000E /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000011 /* StoreView.swift */,
+				ST0001000000000000000012 /* StoreViewModel.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000F /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000010 /* AccessoryCardView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		WC0003000000000000000001 /* Workshops */ = {
 			isa = PBXGroup;
 			children = (
@@ -1729,6 +1903,24 @@
 				CP000200000000000000000A /* CouponCardView.swift in Sources */,
 				CP000200000000000000000B /* MyCouponsView.swift in Sources */,
 				CP000200000000000000000C /* MyCouponsViewModel.swift in Sources */,
+				ST0002000000000000000001 /* AccessoryDetailResponseDTO.swift in Sources */,
+				ST0002000000000000000002 /* AccessoryPagedResponseDTO.swift in Sources */,
+				ST0002000000000000000003 /* AccessoriesEndpoint.swift in Sources */,
+				ST0002000000000000000004 /* AccessoriesRemoteDataSource.swift in Sources */,
+				ST0002000000000000000005 /* AccessoryMapper.swift in Sources */,
+				ST0002000000000000000006 /* AccessoriesErrorMapper.swift in Sources */,
+				ST0002000000000000000007 /* AccessoryMockDefaults.swift in Sources */,
+				ST0002000000000000000008 /* AccessoryMockDataSource.swift in Sources */,
+				ST0002000000000000000009 /* AccessoryRepositoryImpl.swift in Sources */,
+				ST000200000000000000000A /* AccessoriesError.swift in Sources */,
+				ST000200000000000000000B /* Accessory.swift in Sources */,
+				ST000200000000000000000C /* AccessoryListFilter.swift in Sources */,
+				ST000200000000000000000D /* Accessory+Formatting.swift in Sources */,
+				ST000200000000000000000E /* AccessoryRepository.swift in Sources */,
+				ST000200000000000000000F /* GetAccessoriesUseCase.swift in Sources */,
+				ST0002000000000000000010 /* AccessoryCardView.swift in Sources */,
+				ST0002000000000000000011 /* StoreView.swift in Sources */,
+				ST0002000000000000000012 /* StoreViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
