@@ -37,7 +37,7 @@ final class CouponRepositoryImpl: CouponRepository, @unchecked Sendable {
         do {
             let response = try await remote.fetchCoupons(page: firstPage, pageSize: pageSize)
             let coupons = (response.items ?? []).compactMap { CouponMapper.toDomain($0) }
-            return CouponMapper.filter(coupons, tab: tab)
+            return Coupon.filtered(coupons, tab: tab)
         } catch let error as NetworkError {
             throw CouponsErrorMapper.map(error)
         }

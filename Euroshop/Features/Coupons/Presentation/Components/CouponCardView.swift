@@ -36,7 +36,7 @@ struct CouponCardView: View {
             }
 
             VStack(alignment: .leading, spacing: theme.spacing.sm) {
-                Text(coupon.title)
+                Text(coupon.displayTitle)
                     .font(theme.typography.bodyLarge.weight(.bold))
                     .foregroundStyle(theme.colors.dark.darkest)
                     .fixedSize(horizontal: false, vertical: true)

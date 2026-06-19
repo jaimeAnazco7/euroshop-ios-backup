@@ -7,7 +7,4 @@ enum CouponMockDefaults {
             from: DateComponents(year: year, month: month, day: day)
         ) ?? .now
     }
-
-    /// Figma "Cupones - Por vencer" — single card preview.
-    static let expiringSoonPreviewDays = 3
 }
