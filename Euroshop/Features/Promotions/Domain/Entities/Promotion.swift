@@ -7,8 +7,10 @@ struct Promotion: Identifiable, Sendable, Hashable {
     let validUntil: Date
     /// Promotion coupon code from API (`codigo`); nil → hide «Código de cupón» row.
     let couponCode: String?
-    /// When non-nil, show badge e.g. "28% OFF" or "S/ 50 OFF".
-    let discountBadgeLabel: String?
+    let discountValue: Double?
+    let discountValues: [Double]?
+    /// Raw catalog label from API (`tipoDescuento.descripcion`).
+    let discountTypeDescription: String?
     /// Remote hero image URL from API.
     let imageURL: URL?
     /// Asset catalog name for hero image; nil → placeholder block.

@@ -73,7 +73,7 @@ struct PromotionCardView: View {
     private var contentBlock: some View {
         VStack(alignment: .leading, spacing: theme.spacing.sm + theme.spacing.xs) {
             VStack(alignment: .leading, spacing: theme.spacing.sm) {
-                Text(promotion.title)
+                Text(promotion.displayTitle)
                     .font(theme.typography.bodyLarge.weight(.bold))
                     .foregroundStyle(theme.colors.dark.darkest)
                     .fixedSize(horizontal: false, vertical: true)
@@ -144,7 +144,7 @@ struct PromotionCardView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(
             promotion.couponCode.map { "Usar cupón \($0)" }
-                ?? "Usar cupón para \(promotion.title)"
+                ?? "Usar cupón para \(promotion.displayTitle)"
         )
     }
 
