@@ -11,15 +11,8 @@ struct PromotionSelectedVehicleBarView: View {
         static let iconChange = "PromotionsIconChangeVehicle"
     }
 
-    private enum FigmaColor {
-        static let vehicleName = Color(hex: "#404649")
-        static let changeText = Color(hex: "#242930")
-        static let changeBackground = Color(hex: "#F8FDFF")
-    }
-
     private enum Metrics {
         static let changeHeight: CGFloat = 36
-        static let changeRadius: CGFloat = 12
         static let iconSize: CGFloat = 16
     }
 
@@ -27,13 +20,13 @@ struct PromotionSelectedVehicleBarView: View {
         HStack(alignment: .center) {
             Text(vehicleName)
                 .font(theme.typography.bodyLarge)
-                .foregroundStyle(FigmaColor.vehicleName)
+                .foregroundStyle(theme.colors.textPrimary)
                 .lineLimit(1)
 
-            Spacer(minLength: 12)
+            Spacer(minLength: theme.spacing.sm + theme.spacing.xs)
 
             Button(action: onChangeTapped) {
-                HStack(spacing: 4) {
+                HStack(spacing: theme.spacing.xs) {
                     Image(Asset.iconChange)
                         .resizable()
                         .renderingMode(.template)
@@ -42,15 +35,15 @@ struct PromotionSelectedVehicleBarView: View {
                     Text("Cambiar")
                         .font(theme.typography.bodyMedium)
                 }
-                .foregroundStyle(FigmaColor.changeText)
-                .padding(.horizontal, 12)
+                .foregroundStyle(theme.colors.button.base)
+                .padding(.horizontal, theme.spacing.sm + theme.spacing.xs)
                 .padding(.vertical, 6)
-                .background(FigmaColor.changeBackground)
-                .clipShape(RoundedRectangle(cornerRadius: Metrics.changeRadius, style: .continuous))
+                .background(theme.colors.button.light)
+                .clipShape(RoundedRectangle(cornerRadius: theme.radius.md, style: .continuous))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Cambiar vehículo")
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, theme.spacing.sm)
     }
 }

@@ -7,22 +7,13 @@ struct PromotionCardView: View {
     let onUseCoupon: () -> Void
     @Environment(\.theme) private var theme
 
-    private enum FigmaColor {
-        static let title = Color(hex: "#0C0E10")
-        static let detail = Color(hex: "#525252")
-        static let validity = Color(hex: "#6A7282")
-        static let imagePlaceholder = Color(hex: "#E5E7EB")
+    /// Figma-only accent without a semantic theme token yet.
+    private enum FigmaAccent {
         static let discountBadge = Color(hex: "#EE5A61")
-        static let primaryButton = Color(hex: "#28303F")
-        static let footerDivider = Color(hex: "#F3F4F6")
     }
 
     private enum Metrics {
-        static let radius: CGFloat = 14
         static let imageHeight: CGFloat = 165
-        static let contentHPadding: CGFloat = 24
-        static let contentVPadding: CGFloat = 12
-        static let buttonRadius: CGFloat = 10
         static let buttonHeight: CGFloat = 36
     }
 
@@ -32,7 +23,7 @@ struct PromotionCardView: View {
             contentBlock
         }
         .background(theme.colors.surface)
-        .clipShape(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: theme.radius.lg, style: .continuous))
         .shadow(color: Color.black.opacity(0.1), radius: 1, x: 0, y: 1)
     }
 
@@ -46,13 +37,13 @@ struct PromotionCardView: View {
             if let badge = promotion.discountBadgeLabel {
                 Text(badge)
                     .font(theme.typography.bodySmall.weight(.bold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 4)
-                    .background(FigmaColor.discountBadge)
+                    .foregroundStyle(theme.colors.textOnPrimary)
+                    .padding(.horizontal, theme.spacing.sm + theme.spacing.xs)
+                    .padding(.vertical, theme.spacing.xs)
+                    .background(FigmaAccent.discountBadge)
                     .clipShape(Capsule())
                     .shadow(color: Color.black.opacity(0.1), radius: 3, x: 0, y: 2)
-                    .padding(12)
+                    .padding(theme.spacing.sm + theme.spacing.xs)
             }
         }
     }
@@ -67,7 +58,7 @@ struct PromotionCardView: View {
                         .resizable()
                         .scaledToFill()
                 default:
-                    FigmaColor.imagePlaceholder
+                    theme.colors.grey.light
                 }
             }
         } else if let asset = promotion.imageAssetName, UIImage(named: asset) != nil {
@@ -75,52 +66,64 @@ struct PromotionCardView: View {
                 .resizable()
                 .scaledToFill()
         } else {
-            FigmaColor.imagePlaceholder
+            theme.colors.grey.light
         }
     }
 
     private var contentBlock: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: theme.spacing.sm + theme.spacing.xs) {
+            VStack(alignment: .leading, spacing: theme.spacing.sm) {
                 Text(promotion.title)
                     .font(theme.typography.bodyLarge.weight(.bold))
-                    .foregroundStyle(FigmaColor.title)
+                    .foregroundStyle(theme.colors.dark.darkest)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text(promotion.detail)
                     .font(theme.typography.bodyMedium)
-                    .foregroundStyle(FigmaColor.detail)
+                    .foregroundStyle(theme.colors.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack(alignment: .center) {
-                Text(promotion.formattedValidUntilLabel)
-                    .font(theme.typography.bodySmall)
-                    .foregroundStyle(FigmaColor.validity)
-
-                Spacer(minLength: 8)
-
-                Button(action: onUseCoupon) {
-                    Text("Usar cupón")
-                        .font(theme.typography.button)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 20)
-                        .frame(height: Metrics.buttonHeight)
-                        .background(FigmaColor.primaryButton)
-                        .clipShape(RoundedRectangle(cornerRadius: Metrics.buttonRadius, style: .continuous))
-                        .shadow(color: Color.black.opacity(0.1), radius: 2, x: 0, y: 2)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Usar cupón para \(promotion.title)")
+            HStack {
+                Spacer(minLength: 0)
+                useCouponButton
             }
-            .padding(.top, 4)
+            .padding(.top, theme.spacing.md)
             .overlay(alignment: .top) {
-                Rectangle()
-                    .fill(FigmaColor.footerDivider)
-                    .frame(height: 1)
+                dividerLine
             }
+
+            Text(promotion.formattedValidUntilLabel)
+                .font(theme.typography.bodySmall)
+                .foregroundStyle(theme.colors.textSecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, theme.spacing.sm + theme.spacing.xs)
+                .overlay(alignment: .top) {
+                    dividerLine
+                }
         }
-        .padding(.horizontal, Metrics.contentHPadding)
-        .padding(.vertical, Metrics.contentVPadding)
+        .padding(.horizontal, theme.spacing.lg)
+        .padding(.vertical, theme.spacing.sm + theme.spacing.xs)
+    }
+
+    private var useCouponButton: some View {
+        Button(action: onUseCoupon) {
+            Text("Usar cupón")
+                .font(theme.typography.button)
+                .foregroundStyle(theme.colors.textOnPrimary)
+                .padding(.horizontal, 20)
+                .frame(height: Metrics.buttonHeight)
+                .background(theme.colors.button.base)
+                .clipShape(RoundedRectangle(cornerRadius: theme.radius.md, style: .continuous))
+                .shadow(color: Color.black.opacity(0.1), radius: 2, x: 0, y: 2)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Usar cupón para \(promotion.title)")
+    }
+
+    private var dividerLine: some View {
+        Rectangle()
+            .fill(theme.colors.divider)
+            .frame(height: 1)
     }
 }

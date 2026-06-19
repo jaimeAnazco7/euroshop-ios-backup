@@ -14,27 +14,19 @@ struct PromotionVehiclePickerSheet: View {
     }
 
     private enum Metrics {
-        static let horizontalPadding: CGFloat = 24
-        static let rowSpacing: CGFloat = 12
         static let closeSize: CGFloat = 32
         static let confirmHeight: CGFloat = 52
-        static let confirmRadius: CGFloat = 16
-    }
-
-    private enum FigmaColor {
-        static let selectedRow = Color(hex: "#E9E9E9")
-        static let subtitle = Color(hex: "#898D9E")
     }
 
     var body: some View {
         VStack(spacing: 0) {
             header
-                .padding(.horizontal, Metrics.horizontalPadding)
-                .padding(.top, 12)
+                .padding(.horizontal, theme.spacing.lg)
+                .padding(.top, theme.spacing.sm + theme.spacing.xs)
                 .padding(.bottom, 20)
 
             ScrollView {
-                VStack(spacing: Metrics.rowSpacing) {
+                VStack(spacing: theme.spacing.sm + theme.spacing.xs) {
                     ForEach(vehicles) { vehicle in
                         PromotionVehiclePickerRow(
                             vehicle: vehicle,
@@ -44,15 +36,15 @@ struct PromotionVehiclePickerSheet: View {
                         }
                     }
                 }
-                .padding(.horizontal, Metrics.horizontalPadding)
-                .padding(.bottom, 16)
+                .padding(.horizontal, theme.spacing.lg)
+                .padding(.bottom, theme.spacing.md)
             }
             .scrollBounceBehavior(.basedOnSize)
 
             confirmButton
-                .padding(.horizontal, Metrics.horizontalPadding)
-                .padding(.bottom, 32)
-                .padding(.top, 8)
+                .padding(.horizontal, theme.spacing.lg)
+                .padding(.bottom, theme.spacing.xl)
+                .padding(.top, theme.spacing.sm)
         }
         .background(theme.colors.background)
         .task {
@@ -66,15 +58,15 @@ struct PromotionVehiclePickerSheet: View {
 
     private var header: some View {
         HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: theme.spacing.xs) {
                 Text("Cambiar vehículo")
                     .font(theme.typography.title2)
                     .foregroundStyle(theme.colors.textPrimary)
                 Text("Selecciona tu vehículo activo")
                     .font(theme.typography.bodyMedium)
-                    .foregroundStyle(FigmaColor.subtitle)
+                    .foregroundStyle(theme.colors.textSecondary)
             }
-            Spacer(minLength: 8)
+            Spacer(minLength: theme.spacing.sm)
             Button {
                 viewModel.cancelVehiclePicker()
                 dismiss()
@@ -103,11 +95,11 @@ struct PromotionVehiclePickerSheet: View {
         } label: {
             Text("Ver promociones")
                 .font(theme.typography.button)
-                .foregroundStyle(.white)
+                .foregroundStyle(theme.colors.textOnPrimary)
                 .frame(maxWidth: .infinity)
                 .frame(height: Metrics.confirmHeight)
-                .background(Color.black)
-                .clipShape(RoundedRectangle(cornerRadius: Metrics.confirmRadius, style: .continuous))
+                .background(theme.colors.button.base)
+                .clipShape(RoundedRectangle(cornerRadius: theme.radius.lg, style: .continuous))
         }
         .buttonStyle(.plain)
         .disabled(viewModel.pendingVehicleId == nil)
@@ -124,20 +116,14 @@ private struct PromotionVehiclePickerRow: View {
     @Environment(\.theme) private var theme
 
     private enum Metrics {
-        static let rowPadding: CGFloat = 12
         static let thumbWidth: CGFloat = 80
         static let thumbHeight: CGFloat = 47
         static let selectionMarkSize: CGFloat = 20
     }
 
-    private enum FigmaColor {
-        static let selectedRow = Color(hex: "#E9E9E9")
-        static let subtitle = Color(hex: "#898D9E")
-    }
-
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 12) {
+            HStack(spacing: theme.spacing.sm + theme.spacing.xs) {
                 thumbnail
                 VStack(alignment: .leading, spacing: 2) {
                     Text(vehicle.name)
@@ -145,17 +131,17 @@ private struct PromotionVehiclePickerRow: View {
                         .foregroundStyle(theme.colors.textPrimary)
                     Text("\(vehicle.year) · \(vehicle.color)")
                         .font(theme.typography.bodySmall)
-                        .foregroundStyle(FigmaColor.subtitle)
+                        .foregroundStyle(theme.colors.textSecondary)
                     Text(vehicle.plate)
                         .font(theme.typography.bodySmall)
-                        .foregroundStyle(FigmaColor.subtitle)
+                        .foregroundStyle(theme.colors.textSecondary)
                 }
-                Spacer(minLength: 8)
+                Spacer(minLength: theme.spacing.sm)
                 selectionMark
             }
-            .padding(Metrics.rowPadding)
-            .background(isSelected ? FigmaColor.selectedRow : theme.colors.surface)
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .padding(theme.spacing.sm + theme.spacing.xs)
+            .background(isSelected ? theme.colors.surfaceVariant : theme.colors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: theme.radius.lg, style: .continuous))
             .shadow(
                 color: isSelected ? Color.black.opacity(0.15) : .clear,
                 radius: 0,
@@ -170,7 +156,7 @@ private struct PromotionVehiclePickerRow: View {
     @ViewBuilder
     private var thumbnail: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: theme.radius.lg, style: .continuous)
                 .fill(theme.colors.surfaceVariant)
             if let name = vehicle.thumbnailAssetName, UIImage(named: name) != nil {
                 Image(name)
@@ -182,7 +168,7 @@ private struct PromotionVehiclePickerRow: View {
             }
         }
         .frame(width: Metrics.thumbWidth, height: Metrics.thumbHeight)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: theme.radius.lg, style: .continuous))
     }
 
     @ViewBuilder
@@ -190,14 +176,14 @@ private struct PromotionVehiclePickerRow: View {
         ZStack {
             if isSelected {
                 Circle()
-                    .fill(Color.black)
+                    .fill(theme.colors.button.base)
                     .frame(width: Metrics.selectionMarkSize, height: Metrics.selectionMarkSize)
                 Image(systemName: "checkmark")
                     .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(theme.colors.textOnPrimary)
             } else {
                 Circle()
-                    .stroke(Color.black, lineWidth: 1)
+                    .stroke(theme.colors.button.base, lineWidth: 1)
                     .frame(width: Metrics.selectionMarkSize, height: Metrics.selectionMarkSize)
             }
         }

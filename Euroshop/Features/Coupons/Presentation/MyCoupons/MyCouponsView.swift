@@ -15,18 +15,9 @@ struct MyCouponsView: View {
         static let iconBack = "GarageIconBack"
     }
 
-    private enum FigmaColor {
-        static let screenTitle = Color(hex: "#404649")
-        static let subtitle = Color(hex: "#525252")
-        static let activeDot = Color(hex: "#0C0E10")
-        static let inactiveDot = Color(hex: "#DDE2E5")
-    }
-
     private enum Metrics {
-        static let hPad: CGFloat = 16
         static let backSize: CGFloat = 60
         static let contentLeadingInset: CGFloat = 76
-        static let listSpacing: CGFloat = 16
     }
 
     var body: some View {
@@ -44,7 +35,7 @@ struct MyCouponsView: View {
                     couponList
                 }
                 .padding(.leading, Metrics.contentLeadingInset)
-                .padding(.trailing, Metrics.hPad)
+                .padding(.trailing, theme.spacing.md)
                 .padding(.top, 8)
                 .padding(.bottom, theme.spacing.xl)
             }
@@ -73,7 +64,7 @@ struct MyCouponsView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Volver")
-        .padding(.leading, Metrics.hPad)
+        .padding(.leading, theme.spacing.md)
         .padding(.top, 15)
     }
 
@@ -81,11 +72,11 @@ struct MyCouponsView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Mis Cupones")
                 .font(theme.typography.title2)
-                .foregroundStyle(FigmaColor.screenTitle)
+                .foregroundStyle(theme.colors.textPrimary)
 
             Text("Aprovecha tus descuentos y beneficios")
                 .font(theme.typography.bodyMedium)
-                .foregroundStyle(FigmaColor.subtitle)
+                .foregroundStyle(theme.colors.textSecondary)
 
             progressDots
         }
@@ -93,15 +84,15 @@ struct MyCouponsView: View {
     }
 
     private var progressDots: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: theme.spacing.xs) {
             Capsule()
-                .fill(FigmaColor.activeDot)
+                .fill(theme.colors.dark.darkest)
                 .frame(width: 32, height: 6)
             Capsule()
-                .fill(FigmaColor.inactiveDot)
+                .fill(theme.colors.grey.base)
                 .frame(width: 14, height: 6)
             Capsule()
-                .fill(FigmaColor.inactiveDot)
+                .fill(theme.colors.grey.base)
                 .frame(width: 14, height: 6)
         }
         .padding(.top, 2)
@@ -127,7 +118,7 @@ struct MyCouponsView: View {
                 .foregroundStyle(theme.colors.textSecondary)
                 .frame(maxWidth: .infinity, minHeight: 120)
         } else {
-            LazyVStack(spacing: Metrics.listSpacing) {
+            LazyVStack(spacing: theme.spacing.md) {
                 ForEach(viewModel.coupons) { coupon in
                     CouponCardView(coupon: coupon) {
                         viewModel.useCoupon(coupon)

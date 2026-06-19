@@ -15,18 +15,9 @@ struct PromotionsBenefitsView: View {
         static let iconBack = "GarageIconBack"
     }
 
-    private enum FigmaColor {
-        static let screenTitle = Color(hex: "#404649")
-        static let subtitle = Color(hex: "#525252")
-        static let activeDot = Color(hex: "#0C0E10")
-        static let inactiveDot = Color(hex: "#DDE2E5")
-    }
-
     private enum Metrics {
-        static let hPad: CGFloat = 16
         static let backSize: CGFloat = 60
         static let contentLeadingInset: CGFloat = 76
-        static let listSpacing: CGFloat = 16
     }
 
     var body: some View {
@@ -35,7 +26,7 @@ struct PromotionsBenefitsView: View {
                 .ignoresSafeArea()
 
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: theme.spacing.lg) {
                     headerBlock
                     PromotionScopeTabPickerView(selectedScope: Binding(
                         get: { viewModel.selectedScope },
@@ -45,7 +36,7 @@ struct PromotionsBenefitsView: View {
                     promotionList
                 }
                 .padding(.leading, Metrics.contentLeadingInset)
-                .padding(.trailing, Metrics.hPad)
+                .padding(.trailing, theme.spacing.md)
                 .padding(.top, 8)
                 .padding(.bottom, theme.spacing.xl)
             }
@@ -80,7 +71,7 @@ struct PromotionsBenefitsView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Volver")
-        .padding(.leading, Metrics.hPad)
+        .padding(.leading, theme.spacing.md)
         .padding(.top, 15)
     }
 
@@ -88,12 +79,12 @@ struct PromotionsBenefitsView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Promociones y Beneficios")
                 .font(theme.typography.title2)
-                .foregroundStyle(FigmaColor.screenTitle)
+                .foregroundStyle(theme.colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text("Aprovecha tus descuentos y beneficios")
                 .font(theme.typography.bodyMedium)
-                .foregroundStyle(FigmaColor.subtitle)
+                .foregroundStyle(theme.colors.textSecondary)
 
             progressDots
         }
@@ -101,15 +92,15 @@ struct PromotionsBenefitsView: View {
     }
 
     private var progressDots: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: theme.spacing.xs) {
             Capsule()
-                .fill(FigmaColor.activeDot)
+                .fill(theme.colors.dark.darkest)
                 .frame(width: 32, height: 6)
             Capsule()
-                .fill(FigmaColor.inactiveDot)
+                .fill(theme.colors.grey.base)
                 .frame(width: 14, height: 6)
             Capsule()
-                .fill(FigmaColor.inactiveDot)
+                .fill(theme.colors.grey.base)
                 .frame(width: 14, height: 6)
         }
         .padding(.top, 2)
@@ -153,7 +144,7 @@ struct PromotionsBenefitsView: View {
                 .frame(maxWidth: .infinity, minHeight: 120)
                 .multilineTextAlignment(.leading)
         } else {
-            LazyVStack(spacing: Metrics.listSpacing) {
+            LazyVStack(spacing: theme.spacing.md) {
                 ForEach(viewModel.promotions) { promotion in
                     PromotionCardView(promotion: promotion) {
                         viewModel.usePromotion(promotion)
