@@ -182,7 +182,6 @@
 		PR0002000000000000000003 /* Promotion+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000003 /* Promotion+Formatting.swift */; };
 		PR0002000000000000000004 /* PromotionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000004 /* PromotionRepository.swift */; };
 		PR0002000000000000000005 /* GetPromotionsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000005 /* GetPromotionsUseCase.swift */; };
-		PR0002000000000000000006 /* PromotionMockDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000006 /* PromotionMockDefaults.swift */; };
 		PR0002000000000000000007 /* PromotionMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000007 /* PromotionMockDataSource.swift */; };
 		PR0002000000000000000008 /* PromotionRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000008 /* PromotionRepositoryImpl.swift */; };
 		PR0002000000000000000009 /* PromotionScopeTabPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000009 /* PromotionScopeTabPickerView.swift */; };
@@ -373,7 +372,6 @@
 		PR0001000000000000000003 /* Promotion+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Promotion+Formatting.swift"; sourceTree = "<group>"; };
 		PR0001000000000000000004 /* PromotionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionRepository.swift; sourceTree = "<group>"; };
 		PR0001000000000000000005 /* GetPromotionsUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetPromotionsUseCase.swift; sourceTree = "<group>"; };
-		PR0001000000000000000006 /* PromotionMockDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionMockDefaults.swift; sourceTree = "<group>"; };
 		PR0001000000000000000007 /* PromotionMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionMockDataSource.swift; sourceTree = "<group>"; };
 		PR0001000000000000000008 /* PromotionRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionRepositoryImpl.swift; sourceTree = "<group>"; };
 		PR0001000000000000000009 /* PromotionScopeTabPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromotionScopeTabPickerView.swift; sourceTree = "<group>"; };
@@ -1180,7 +1178,6 @@
 		PR0003000000000000000002 /* Data */ = {
 			isa = PBXGroup;
 			children = (
-				PR0001000000000000000006 /* PromotionMockDefaults.swift */,
 				PR0003000000000000000003 /* DataSources */,
 				PR000300000000000000000C /* DTOs */,
 				PR000300000000000000000D /* Mappers */,
@@ -1992,7 +1989,6 @@
 				PR0002000000000000000003 /* Promotion+Formatting.swift in Sources */,
 				PR0002000000000000000004 /* PromotionRepository.swift in Sources */,
 				PR0002000000000000000005 /* GetPromotionsUseCase.swift in Sources */,
-				PR0002000000000000000006 /* PromotionMockDefaults.swift in Sources */,
 				PR0002000000000000000007 /* PromotionMockDataSource.swift in Sources */,
 				PR0002000000000000000008 /* PromotionRepositoryImpl.swift in Sources */,
 				PR0002000000000000000009 /* PromotionScopeTabPickerView.swift in Sources */,
