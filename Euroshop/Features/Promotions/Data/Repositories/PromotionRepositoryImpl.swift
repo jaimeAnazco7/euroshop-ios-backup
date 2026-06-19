@@ -5,6 +5,7 @@ final class PromotionRepositoryImpl: PromotionRepository, @unchecked Sendable {
     private let remoteDataSource: (any PromotionsRemoteDataSourceProtocol)?
     private let mockDataSource: PromotionMockDataSource
 
+    private let firstPage = 1
     private let pageSize = 50
 
     init(remoteDataSource: any PromotionsRemoteDataSourceProtocol) {
@@ -39,33 +40,14 @@ final class PromotionRepositoryImpl: PromotionRepository, @unchecked Sendable {
     ) async throws -> [Promotion] {
         do {
             let brandIds: [String]? = scope == .allVehicles ? brandId.map { [$0] } : nil
-            let dtos = try await fetchAllPages { page in
-                try await remote.fetchPromotions(
-                    page: page,
-                    pageSize: pageSize,
-                    brandIds: brandIds
-                )
-            }
-            return dtos.compactMap { PromotionMapper.toDomain($0) }
+            let response = try await remote.fetchPromotions(
+                page: firstPage,
+                pageSize: pageSize,
+                brandIds: brandIds
+            )
+            return (response.items ?? []).compactMap { PromotionMapper.toDomain($0) }
         } catch let error as NetworkError {
             throw PromotionsErrorMapper.map(error)
         }
-    }
-
-    private func fetchAllPages(
-        _ fetchPage: (Int) async throws -> PromotionPagedResponseDTO
-    ) async throws -> [PromotionDetailResponseDTO] {
-        var page = 1
-        var items: [PromotionDetailResponseDTO] = []
-
-        while true {
-            let response = try await fetchPage(page)
-            items.append(contentsOf: response.items ?? [])
-            let totalPages = max(response.totalPages ?? 1, 1)
-            if page >= totalPages { break }
-            page += 1
-        }
-
-        return items
     }
 }
