@@ -20,7 +20,8 @@ final class PromotionMockDataSource: Sendable {
             id: "promo-maintenance-package",
             title: "Paquete de mantenimiento completo",
             detail: "Cambio de aceite, filtros, revisión de frenos y rotación de llantas",
-            validUntil: PromotionMockDefaults.date(year: 2026, month: 5, day: 30),
+            validUntil: PromotionMockDefaults.date(year: 2026, month: 5, day: 24),
+            couponCode: "ACEITE20",
             discountBadgeLabel: "28% OFF",
             imageURL: nil,
             imageAssetName: "PromotionsImageMaintenancePackage"
@@ -30,6 +31,7 @@ final class PromotionMockDataSource: Sendable {
             title: "Próxima promoción",
             detail: "Contenido de ejemplo para segunda tarjeta del listado.",
             validUntil: PromotionMockDefaults.date(year: 2026, month: 6, day: 15),
+            couponCode: nil,
             discountBadgeLabel: nil,
             imageURL: nil,
             imageAssetName: nil
@@ -43,6 +45,7 @@ final class PromotionMockDataSource: Sendable {
                 title: "Aire acondicionado: servicio premium",
                 detail: "Recarga de gas, limpieza de sistema y cambio de filtro de cabina",
                 validUntil: PromotionMockDefaults.date(year: 2026, month: 5, day: 30),
+                couponCode: nil,
                 discountBadgeLabel: "48% OFF",
                 imageURL: nil,
                 imageAssetName: nil
@@ -54,6 +57,7 @@ final class PromotionMockDataSource: Sendable {
                 title: "Diagnóstico computarizado",
                 detail: "Escaneo completo del sistema electrónico sin costo adicional.",
                 validUntil: PromotionMockDefaults.date(year: 2026, month: 6, day: 1),
+                couponCode: nil,
                 discountBadgeLabel: "15% OFF",
                 imageURL: nil,
                 imageAssetName: nil
@@ -65,6 +69,7 @@ final class PromotionMockDataSource: Sendable {
                 title: "Pastillas de freno con instalación",
                 detail: "Incluye revisión del sistema de frenos y líquido de frenos.",
                 validUntil: PromotionMockDefaults.date(year: 2026, month: 7, day: 10),
+                couponCode: nil,
                 discountBadgeLabel: "20% OFF",
                 imageURL: nil,
                 imageAssetName: nil

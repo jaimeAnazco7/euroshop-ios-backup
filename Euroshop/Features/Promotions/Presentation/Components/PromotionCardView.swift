@@ -84,8 +84,20 @@ struct PromotionCardView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack {
-                Spacer(minLength: 0)
+            HStack(alignment: .center) {
+                if let couponCode = promotion.couponCode {
+                    VStack(alignment: .leading, spacing: theme.spacing.xs) {
+                        Text("Código de cupón")
+                            .font(theme.typography.bodySmall)
+                            .foregroundStyle(theme.colors.textSecondary)
+                        Text(couponCode)
+                            .font(theme.typography.bodyLarge.weight(.bold))
+                            .foregroundStyle(theme.colors.dark.darkest)
+                    }
+                }
+
+                Spacer(minLength: theme.spacing.md)
+
                 useCouponButton
             }
             .padding(.top, theme.spacing.md)
@@ -118,7 +130,10 @@ struct PromotionCardView: View {
                 .shadow(color: Color.black.opacity(0.1), radius: 2, x: 0, y: 2)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Usar cupón para \(promotion.title)")
+        .accessibilityLabel(
+            promotion.couponCode.map { "Usar cupón \($0)" }
+                ?? "Usar cupón para \(promotion.title)"
+        )
     }
 
     private var dividerLine: some View {

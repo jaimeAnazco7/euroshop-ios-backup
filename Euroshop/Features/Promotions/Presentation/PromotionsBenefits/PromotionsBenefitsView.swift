@@ -77,7 +77,7 @@ struct PromotionsBenefitsView: View {
 
     private var headerBlock: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Promociones y Beneficios")
+            Text("Promociones")
                 .font(theme.typography.title2)
                 .foregroundStyle(theme.colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -85,26 +85,8 @@ struct PromotionsBenefitsView: View {
             Text("Aprovecha tus descuentos y beneficios")
                 .font(theme.typography.bodyMedium)
                 .foregroundStyle(theme.colors.textSecondary)
-
-            progressDots
         }
         .padding(.leading, 6)
-    }
-
-    private var progressDots: some View {
-        HStack(spacing: theme.spacing.xs) {
-            Capsule()
-                .fill(theme.colors.dark.darkest)
-                .frame(width: 32, height: 6)
-            Capsule()
-                .fill(theme.colors.grey.base)
-                .frame(width: 14, height: 6)
-            Capsule()
-                .fill(theme.colors.grey.base)
-                .frame(width: 14, height: 6)
-        }
-        .padding(.top, 2)
-        .accessibilityHidden(true)
     }
 
     @ViewBuilder

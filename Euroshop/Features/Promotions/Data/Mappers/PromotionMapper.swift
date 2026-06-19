@@ -7,12 +7,14 @@ enum PromotionMapper {
         let validUntil = parseDate(dto.fechaFin) ?? .distantFuture
         let title = dto.nombre?.trimmingCharacters(in: .whitespacesAndNewlines)
         let detail = dto.descripcion?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let couponCode = dto.codigo?.trimmingCharacters(in: .whitespacesAndNewlines)
 
         return Promotion(
             id: id,
             title: (title?.isEmpty == false) ? title! : "Promoción",
             detail: detail,
             validUntil: validUntil,
+            couponCode: (couponCode?.isEmpty == false) ? couponCode : nil,
             discountBadgeLabel: discountBadgeLabel(from: dto),
             imageURL: imageURL(from: dto.imagenUrl),
             imageAssetName: nil
