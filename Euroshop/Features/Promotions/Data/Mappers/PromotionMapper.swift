@@ -4,10 +4,10 @@ enum PromotionMapper {
     static func toDomain(_ dto: PromotionDetailResponseDTO) -> Promotion? {
         guard let id = dto.id, !id.isEmpty else { return nil }
 
-        let validUntil = parseDate(dto.fechaFin) ?? .distantFuture
-        let title = dto.nombre?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let detail = dto.descripcion?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let couponCode = dto.codigo?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let validUntil = parseDate(dto.endDate) ?? .distantFuture
+        let title = dto.name?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let detail = dto.description?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let couponCode = dto.code?.trimmingCharacters(in: .whitespacesAndNewlines)
 
         return Promotion(
             id: id,
@@ -16,29 +16,29 @@ enum PromotionMapper {
             validUntil: validUntil,
             couponCode: (couponCode?.isEmpty == false) ? couponCode : nil,
             discountBadgeLabel: discountBadgeLabel(from: dto),
-            imageURL: imageURL(from: dto.imagenUrl),
+            imageURL: imageURL(from: dto.imageURL),
             imageAssetName: nil
         )
     }
 
     private static func discountBadgeLabel(from dto: PromotionDetailResponseDTO) -> String? {
-        if let values = dto.descuentos?.compactMap({ Int($0.rounded()) }),
+        if let values = dto.discounts?.compactMap({ Int($0.rounded()) }),
            let maxValue = values.max(),
            maxValue > 0 {
             return "\(maxValue)% OFF"
         }
 
-        guard let value = dto.valorDescuento, value > 0 else { return nil }
+        guard let value = dto.discountValue, value > 0 else { return nil }
 
-        if isPercentDiscount(dto.tipoDescuento) || value <= 100 {
+        if isPercentDiscount(dto.discountType) || value <= 100 {
             return "\(Int(value.rounded()))% OFF"
         }
 
         return "S/ \(formatAmount(value)) OFF"
     }
 
-    private static func isPercentDiscount(_ tipo: PromotionCatalogoItemResponseDTO?) -> Bool {
-        let description = tipo?.descripcion?
+    private static func isPercentDiscount(_ type: PromotionCatalogItemResponseDTO?) -> Bool {
+        let description = type?.description?
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .lowercased() ?? ""
         return description.contains("porcent")

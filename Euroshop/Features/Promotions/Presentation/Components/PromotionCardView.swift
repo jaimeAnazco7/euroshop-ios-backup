@@ -84,38 +84,50 @@ struct PromotionCardView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack(alignment: .center) {
-                if let couponCode = promotion.couponCode {
-                    VStack(alignment: .leading, spacing: theme.spacing.xs) {
-                        Text("Código de cupón")
-                            .font(theme.typography.bodySmall)
-                            .foregroundStyle(theme.colors.textSecondary)
-                        Text(couponCode)
-                            .font(theme.typography.bodyLarge.weight(.bold))
-                            .foregroundStyle(theme.colors.dark.darkest)
+            actionRow
+
+            if promotion.couponCode != nil {
+                Text(promotion.formattedValidUntilLabel)
+                    .font(theme.typography.bodySmall)
+                    .foregroundStyle(theme.colors.textSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, theme.spacing.sm + theme.spacing.xs)
+                    .overlay(alignment: .top) {
+                        dividerLine
                     }
-                }
-
-                Spacer(minLength: theme.spacing.md)
-
-                useCouponButton
             }
-            .padding(.top, theme.spacing.md)
-            .overlay(alignment: .top) {
-                dividerLine
-            }
-
-            Text(promotion.formattedValidUntilLabel)
-                .font(theme.typography.bodySmall)
-                .foregroundStyle(theme.colors.textSecondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, theme.spacing.sm + theme.spacing.xs)
-                .overlay(alignment: .top) {
-                    dividerLine
-                }
         }
         .padding(.horizontal, theme.spacing.lg)
         .padding(.vertical, theme.spacing.sm + theme.spacing.xs)
+    }
+
+    @ViewBuilder
+    private var actionRow: some View {
+        HStack(alignment: .center) {
+            if let couponCode = promotion.couponCode {
+                VStack(alignment: .leading, spacing: theme.spacing.xs) {
+                    Text("Código de cupón")
+                        .font(theme.typography.bodySmall)
+                        .foregroundStyle(theme.colors.textSecondary)
+                    Text(couponCode)
+                        .font(theme.typography.bodyLarge.weight(.bold))
+                        .foregroundStyle(theme.colors.dark.darkest)
+                }
+            } else {
+                Text(promotion.formattedValidUntilLabel)
+                    .font(theme.typography.bodySmall)
+                    .foregroundStyle(theme.colors.textSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            Spacer(minLength: theme.spacing.md)
+
+            useCouponButton
+        }
+        .padding(.top, theme.spacing.md)
+        .overlay(alignment: .top) {
+            dividerLine
+        }
     }
 
     private var useCouponButton: some View {

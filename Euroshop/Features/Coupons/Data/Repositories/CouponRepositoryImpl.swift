@@ -52,8 +52,8 @@ final class CouponRepositoryImpl: CouponRepository, @unchecked Sendable {
 
         while true {
             let response = try await fetchPage(page)
-            items.append(contentsOf: response.lista ?? [])
-            let totalPages = max(response.totalPaginas ?? 1, 1)
+            items.append(contentsOf: response.items ?? [])
+            let totalPages = max(response.totalPages ?? 1, 1)
             if page >= totalPages { break }
             page += 1
         }
