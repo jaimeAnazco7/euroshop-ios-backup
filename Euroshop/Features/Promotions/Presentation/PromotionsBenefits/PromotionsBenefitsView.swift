@@ -1,0 +1,152 @@
+import DesignSystem
+import SwiftUI
+
+/// Promociones y Beneficios — Figma vehículo actual, sheet «Cambiar vehículo» y todos los vehículos.
+struct PromotionsBenefitsView: View {
+    @State private var viewModel: PromotionsBenefitsViewModel
+    @Environment(\.theme) private var theme
+    @Environment(\.dismiss) private var dismiss
+
+    init(viewModel: PromotionsBenefitsViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
+
+    private enum Asset {
+        static let iconBack = "GarageIconBack"
+    }
+
+    private enum Metrics {
+        static let backSize: CGFloat = 60
+        static let contentLeadingInset: CGFloat = 76
+    }
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            theme.colors.background
+                .ignoresSafeArea()
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: theme.spacing.lg) {
+                    headerBlock
+                    PromotionScopeTabPickerView(selectedScope: Binding(
+                        get: { viewModel.selectedScope },
+                        set: { viewModel.selectScope($0) }
+                    ))
+                    selectedVehicleBar
+                    promotionList
+                }
+                .padding(.leading, Metrics.contentLeadingInset)
+                .padding(.trailing, theme.spacing.md)
+                .padding(.top, 8)
+                .padding(.bottom, theme.spacing.xl)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
+
+            backButton
+        }
+        .navigationBarHidden(true)
+        .toolbar(.hidden, for: .navigationBar)
+        .task { await viewModel.load() }
+        .sheet(isPresented: $viewModel.showingVehiclePicker) {
+            PromotionVehiclePickerSheet(viewModel: viewModel)
+                .applyTheme(.euroshop)
+                .presentationDetents([.fraction(0.72)])
+                .presentationDragIndicator(.visible)
+        }
+    }
+
+    private var backButton: some View {
+        Button { dismiss() } label: {
+            Image(Asset.iconBack)
+                .resizable()
+                .renderingMode(.template)
+                .scaledToFit()
+                .frame(width: 20, height: 20)
+                .foregroundStyle(theme.colors.textPrimary)
+                .frame(width: Metrics.backSize, height: Metrics.backSize)
+                .background(theme.colors.surface)
+                .clipShape(Circle())
+                .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 1)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Volver")
+        .padding(.leading, theme.spacing.md)
+        .padding(.top, 15)
+    }
+
+    private var headerBlock: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Promociones")
+                .font(theme.typography.title2)
+                .foregroundStyle(theme.colors.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text("Aprovecha tus descuentos y beneficios")
+                .font(theme.typography.bodyMedium)
+                .foregroundStyle(theme.colors.textSecondary)
+        }
+        .padding(.leading, 6)
+    }
+
+    @ViewBuilder
+    private var selectedVehicleBar: some View {
+        if viewModel.selectedScope == .allVehicles,
+           let vehicle = viewModel.selectedVehicle
+        {
+            PromotionSelectedVehicleBarView(vehicleName: vehicle.name) {
+                viewModel.openVehiclePicker()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var promotionList: some View {
+        if viewModel.selectedScope == .allVehicles,
+           viewModel.selectedVehicle == nil,
+           viewModel.showingVehiclePicker || viewModel.promotions.isEmpty
+        {
+            Color.clear
+                .frame(maxWidth: .infinity, minHeight: 1)
+        } else if viewModel.isLoading {
+            ProgressView("Cargando promociones…")
+                .font(theme.typography.bodyMedium)
+                .foregroundStyle(theme.colors.textSecondary)
+                .frame(maxWidth: .infinity, minHeight: 120)
+        } else if let errorMessage = viewModel.errorMessage {
+            Text(errorMessage)
+                .font(theme.typography.bodyMedium)
+                .foregroundStyle(theme.colors.textSecondary)
+                .frame(maxWidth: .infinity, minHeight: 120)
+                .multilineTextAlignment(.leading)
+        } else if viewModel.promotions.isEmpty {
+            Text(emptyStateMessage)
+                .font(theme.typography.bodyMedium)
+                .foregroundStyle(theme.colors.textSecondary)
+                .frame(maxWidth: .infinity, minHeight: 120)
+                .multilineTextAlignment(.leading)
+        } else {
+            LazyVStack(spacing: theme.spacing.md) {
+                ForEach(viewModel.promotions) { promotion in
+                    PromotionCardView(promotion: promotion) {
+                        viewModel.usePromotion(promotion)
+                    }
+                }
+            }
+        }
+    }
+
+    private var emptyStateMessage: String {
+        switch viewModel.selectedScope {
+        case .currentVehicle:
+            "No hay promociones para tu vehículo actual."
+        case .allVehicles:
+            "Selecciona un vehículo para ver sus promociones."
+        }
+    }
+}
+
+#Preview {
+    PromotionsBenefitsView(viewModel: .preview())
+        .applyTheme(.euroshop)
+}

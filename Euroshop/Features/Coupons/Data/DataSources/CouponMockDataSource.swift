@@ -17,16 +17,14 @@ final class CouponMockDataSource: Sendable {
             title: "20% de descuento en cambio de aceite",
             detail: "Válido para servicio completo de cambio de aceite sintético",
             code: "ACEITE20",
-            validUntil: CouponMockDefaults.date(year: 2026, month: 5, day: 24),
-            daysUntilExpiry: nil
+            validUntil: CouponMockDefaults.date(year: 2026, month: 8, day: 24)
         ),
         Coupon(
             id: "coupon-free-inspection",
             title: "Revisión gratuita de 20 puntos",
             detail: "Inspección completa del vehículo sin costo y sin nada de precios.",
             code: "REVISION20",
-            validUntil: CouponMockDefaults.date(year: 2026, month: 5, day: 29),
-            daysUntilExpiry: nil
+            validUntil: CouponMockDefaults.date(year: 2026, month: 7, day: 29)
         ),
     ]
 
@@ -36,8 +34,7 @@ final class CouponMockDataSource: Sendable {
             title: "Alineación y balanceo gratis",
             detail: "Al comprar 4 llantas nuevas",
             code: "LLANTAS2026",
-            validUntil: CouponMockDefaults.date(year: 2026, month: 5, day: 14),
-            daysUntilExpiry: CouponMockDefaults.expiringSoonPreviewDays
+            validUntil: CouponMockDefaults.date(year: 2026, month: 6, day: 18)
         ),
     ]
 }
