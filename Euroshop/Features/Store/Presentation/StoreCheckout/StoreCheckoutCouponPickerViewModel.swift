@@ -147,7 +147,7 @@ extension StoreCheckoutCouponPickerViewModel {
             discountCode: "",
             appliedDiscount: 0,
             getAccessoryDetail: GetAccessoryDetailUseCase(repository: AccessoryRepositoryImpl.preview),
-            getCoupons: GetCouponsUseCase(repository: CouponRepositoryImpl())
+            getCoupons: GetCouponsUseCase(repository: CouponRepositoryImpl.preview)
         )
     }
 }

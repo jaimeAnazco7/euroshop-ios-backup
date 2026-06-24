@@ -6,6 +6,7 @@ import Observation
 final class MyCouponsViewModel {
     private(set) var coupons: [Coupon] = []
     private(set) var isLoading = false
+    private(set) var errorMessage: String?
     var selectedTab: CouponListTab = .active
 
     private let getCoupons: GetCouponsUseCase
@@ -16,12 +17,15 @@ final class MyCouponsViewModel {
 
     func load() async {
         isLoading = true
+        errorMessage = nil
         defer { isLoading = false }
 
         do {
             coupons = try await getCoupons.execute(tab: selectedTab)
         } catch {
             coupons = []
+            errorMessage = (error as? LocalizedError)?.errorDescription
+                ?? "No se pudieron cargar los cupones."
         }
     }
 
@@ -32,15 +36,16 @@ final class MyCouponsViewModel {
     }
 
     func useCoupon(_ coupon: Coupon) {
-        // Maquetación: redeem flow will call a UseCase when API exists.
         _ = coupon
     }
 }
 
 extension MyCouponsViewModel {
-    static func make() -> MyCouponsViewModel {
-        let repository = CouponRepositoryImpl()
-        let useCase = GetCouponsUseCase(repository: repository)
-        return MyCouponsViewModel(getCoupons: useCase)
+    static func make(repository: CouponRepository) -> MyCouponsViewModel {
+        MyCouponsViewModel(getCoupons: GetCouponsUseCase(repository: repository))
+    }
+
+    static func preview() -> MyCouponsViewModel {
+        MyCouponsViewModel(getCoupons: GetCouponsUseCase(repository: CouponRepositoryImpl.preview))
     }
 }

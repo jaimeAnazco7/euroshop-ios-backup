@@ -121,7 +121,9 @@ struct RootView: View {
         case .profile:
             ProfileView(viewModel: DependencyContainer.shared.makeProfileViewModel())
         case .promotions:
-            sideMenuPlaceholder(title: "Promociones y beneficios")
+            PromotionsBenefitsView(
+                viewModel: DependencyContainer.shared.makePromotionsBenefitsViewModel()
+            )
         case .store:
             StoreView(viewModel: DependencyContainer.shared.makeStoreViewModel())
         case .storeAccessoryDetail(let accessoryId):
