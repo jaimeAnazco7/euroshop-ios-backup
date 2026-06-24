@@ -10,20 +10,13 @@ struct CouponTabPickerView: View {
         static let tabExpiring = "CouponsIconTabExpiring"
     }
 
-    private enum FigmaColor {
-        static let selectedBackground = Color(hex: "#28303F")
-        static let unselectedBorder = Color(hex: "#E5E7EB")
-        static let unselectedText = Color(hex: "#364153")
-    }
-
     private enum Metrics {
         static let height: CGFloat = 40
-        static let radius: CGFloat = 10
         static let iconSize: CGFloat = 20
     }
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: theme.spacing.sm + theme.spacing.xs) {
             tabButton(tab: .active, title: "Activos", iconAsset: Asset.tabActive)
             tabButton(tab: .expiringSoon, title: "Por vencer", iconAsset: Asset.tabExpiring)
         }
@@ -35,7 +28,7 @@ struct CouponTabPickerView: View {
         return Button {
             selectedTab = tab
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: theme.spacing.sm) {
                 Image(iconAsset)
                     .resizable()
                     .renderingMode(.template)
@@ -44,15 +37,15 @@ struct CouponTabPickerView: View {
                 Text(title)
                     .font(theme.typography.bodyLarge.weight(.medium))
             }
-            .foregroundStyle(isSelected ? Color.white : FigmaColor.unselectedText)
+            .foregroundStyle(isSelected ? theme.colors.textOnPrimary : theme.colors.dark.base)
             .frame(maxWidth: .infinity)
             .frame(height: Metrics.height)
-            .background(isSelected ? FigmaColor.selectedBackground : Color.white)
-            .clipShape(RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous))
+            .background(isSelected ? theme.colors.button.base : theme.colors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: theme.radius.md, style: .continuous))
             .overlay {
                 if !isSelected {
-                    RoundedRectangle(cornerRadius: Metrics.radius, style: .continuous)
-                        .stroke(FigmaColor.unselectedBorder, lineWidth: 1)
+                    RoundedRectangle(cornerRadius: theme.radius.md, style: .continuous)
+                        .stroke(theme.colors.grey.light, lineWidth: 1)
                 }
             }
             .shadow(
