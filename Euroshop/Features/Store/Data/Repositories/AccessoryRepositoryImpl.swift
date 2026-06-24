@@ -32,6 +32,20 @@ final class AccessoryRepositoryImpl: AccessoryRepository, @unchecked Sendable {
         return await mockDataSource.fetchAccessories(filter: filter)
     }
 
+    func fetchAccessory(id: String) async throws -> Accessory {
+        if let remoteDataSource {
+            let items = try await fetchFromRemote(remoteDataSource, filter: nil)
+            if let match = items.first(where: { $0.id == id }) {
+                return match
+            }
+            throw AccessoriesError.notFound
+        }
+        guard let accessory = await mockDataSource.fetchAccessory(id: id) else {
+            throw AccessoriesError.notFound
+        }
+        return accessory
+    }
+
     private func fetchFromRemote(
         _ remote: any AccessoriesRemoteDataSourceProtocol,
         filter: AccessoryListFilter?

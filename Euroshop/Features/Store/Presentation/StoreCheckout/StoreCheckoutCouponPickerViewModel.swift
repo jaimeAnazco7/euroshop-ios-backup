@@ -1,0 +1,153 @@
+import Foundation
+import Observation
+
+@Observable
+@MainActor
+final class StoreCheckoutCouponPickerViewModel {
+    let accessoryId: String
+    var discountCode: String
+    private(set) var appliedDiscount: Double
+    private(set) var accessory: Accessory?
+    private(set) var coupons: [Coupon] = []
+    private(set) var isLoading = false
+    var selectedTab: StoreCheckoutBenefitTab = .coupons
+
+    private let getAccessoryDetail: GetAccessoryDetailUseCase
+    private let getCoupons: GetCouponsUseCase
+
+    init(
+        accessoryId: String,
+        discountCode: String,
+        appliedDiscount: Double,
+        getAccessoryDetail: GetAccessoryDetailUseCase,
+        getCoupons: GetCouponsUseCase
+    ) {
+        self.accessoryId = accessoryId
+        self.discountCode = discountCode
+        self.appliedDiscount = appliedDiscount
+        self.getAccessoryDetail = getAccessoryDetail
+        self.getCoupons = getCoupons
+    }
+
+    func load() async {
+        isLoading = true
+        defer { isLoading = false }
+
+        async let detailTask = getAccessoryDetail.execute(id: accessoryId)
+        async let couponsTask = getCoupons.execute(tab: .active)
+
+        do {
+            accessory = try await detailTask
+        } catch {
+            accessory = nil
+        }
+
+        do {
+            coupons = try await couponsTask
+        } catch {
+            coupons = []
+        }
+    }
+
+    func selectTab(_ tab: StoreCheckoutBenefitTab) {
+        guard selectedTab != tab else { return }
+        selectedTab = tab
+    }
+
+    func applyDiscountCode() {
+        let code = discountCode.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !code.isEmpty else {
+            appliedDiscount = 0
+            return
+        }
+        appliedDiscount = StoreCheckoutMockDefaults.mockDiscountAmount
+    }
+
+    func makeSelection(for coupon: Coupon) -> StoreCheckoutCouponSelection {
+        StoreCheckoutCouponSelection(
+            code: coupon.code,
+            discountAmount: StoreCheckoutMockDefaults.mockDiscountAmount
+        )
+    }
+
+    func makeSelection(for promotion: StoreCheckoutPromotion) -> StoreCheckoutCouponSelection {
+        StoreCheckoutCouponSelection(
+            code: promotion.promoCode,
+            discountAmount: promotion.discountAmount
+        )
+    }
+
+    var promotions: [StoreCheckoutPromotion] {
+        StoreCheckoutMockDefaults.checkoutPromotions
+    }
+
+    var productNameLine: String {
+        guard let name = accessory?.name else { return "Nombre Producto x1" }
+        return "\(name) x1"
+    }
+
+    var productImageURL: URL? {
+        if let imageURL = accessory?.imageURL {
+            return imageURL
+        }
+        return accessory?.imageURLs.first
+    }
+
+    var subtotalAmount: Double {
+        accessory?.finalPrice ?? accessory?.price ?? 200
+    }
+
+    var totalAmount: Double {
+        max(subtotalAmount - appliedDiscount, 0)
+    }
+
+    var formattedSubtotal: String {
+        formatCurrency(subtotalAmount)
+    }
+
+    var formattedTotal: String {
+        formatCurrency(totalAmount)
+    }
+
+    var formattedCouponDiscount: String? {
+        guard appliedDiscount > 0 else { return nil }
+        return "- \(formatCurrency(appliedDiscount))"
+    }
+
+    private func formatCurrency(_ amount: Double) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.minimumFractionDigits = 2
+        formatter.maximumFractionDigits = 2
+        let value = formatter.string(from: NSNumber(value: amount)) ?? String(format: "%.2f", amount)
+        return "s/\(value)"
+    }
+}
+
+extension StoreCheckoutCouponPickerViewModel {
+    static func make(
+        accessoryId: String,
+        discountCode: String,
+        appliedDiscount: Double,
+        accessoryRepository: AccessoryRepository,
+        couponRepository: CouponRepository
+    ) -> StoreCheckoutCouponPickerViewModel {
+        StoreCheckoutCouponPickerViewModel(
+            accessoryId: accessoryId,
+            discountCode: discountCode,
+            appliedDiscount: appliedDiscount,
+            getAccessoryDetail: GetAccessoryDetailUseCase(repository: accessoryRepository),
+            getCoupons: GetCouponsUseCase(repository: couponRepository)
+        )
+    }
+
+    static func preview() -> StoreCheckoutCouponPickerViewModel {
+        StoreCheckoutCouponPickerViewModel(
+            accessoryId: "mock-accessory-2",
+            discountCode: "",
+            appliedDiscount: 0,
+            getAccessoryDetail: GetAccessoryDetailUseCase(repository: AccessoryRepositoryImpl.preview),
+            getCoupons: GetCouponsUseCase(repository: CouponRepositoryImpl())
+        )
+    }
+}

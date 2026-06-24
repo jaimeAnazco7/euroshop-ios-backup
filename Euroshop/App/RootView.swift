@@ -124,6 +124,38 @@ struct RootView: View {
             sideMenuPlaceholder(title: "Promociones y beneficios")
         case .store:
             StoreView(viewModel: DependencyContainer.shared.makeStoreViewModel())
+        case .storeAccessoryDetail(let accessoryId):
+            StoreAccessoryDetailView(
+                viewModel: DependencyContainer.shared.makeStoreAccessoryDetailViewModel(accessoryId: accessoryId)
+            )
+        case .storeCheckout(let accessoryId):
+            StoreCheckoutView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutViewModel(accessoryId: accessoryId)
+            )
+        case .storeCheckoutSelectCoupon(let accessoryId, let discountCode, let appliedDiscount):
+            StoreCheckoutCouponPickerView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutCouponPickerViewModel(
+                    accessoryId: accessoryId,
+                    discountCode: discountCode,
+                    appliedDiscount: appliedDiscount
+                )
+            )
+        case .storeCheckoutSuccess(let accessoryId, let appliedDiscount):
+            StoreCheckoutSuccessView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutSuccessViewModel(
+                    accessoryId: accessoryId,
+                    appliedDiscount: appliedDiscount
+                )
+            )
+        case .storeCheckoutSuccessDetail(let accessoryId, let appliedDiscount):
+            StoreCheckoutSuccessDetailView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutSuccessDetailViewModel(
+                    accessoryId: accessoryId,
+                    appliedDiscount: appliedDiscount
+                )
+            )
+        case .storeCheckoutFailure(let accessoryId):
+            StoreCheckoutFailureView(accessoryId: accessoryId)
         case .discounts:
             MyCouponsView(
                 viewModel: DependencyContainer.shared.makeMyCouponsViewModel()

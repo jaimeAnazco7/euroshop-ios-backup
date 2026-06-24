@@ -21,4 +21,17 @@ extension Accessory {
         guard let stock else { return "Stock no disponible" }
         return stock > 0 ? "En stock (\(stock))" : "Sin stock"
     }
+
+    /// Grid card price label — Figma "Tienda - Home" (`s/150.00`).
+    var storeGridPriceLabel: String {
+        let amount = finalPrice ?? price
+        guard let amount else { return "—" }
+
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.minimumFractionDigits = 2
+        formatter.maximumFractionDigits = 2
+        let value = formatter.string(from: NSNumber(value: amount)) ?? String(format: "%.2f", amount)
+        return "s/\(value)"
+    }
 }

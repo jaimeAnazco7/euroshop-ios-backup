@@ -4,10 +4,15 @@ enum AccessoryMapper {
     static func toDomain(_ dto: AccessoryDetailResponseDTO, assetsBaseURL: URL?) -> Accessory? {
         guard let id = dto.id, !id.isEmpty else { return nil }
 
-        let imagePath = dto.imagenes?
+        let sortedImages = (dto.imagenes ?? [])
             .sorted { ($0.ordenVisualizacion ?? 0) < ($1.ordenVisualizacion ?? 0) }
-            .first(where: { $0.esPrincipal == true })?.urlImagen
-            ?? dto.imagenes?.first?.urlImagen
+
+        let imageURLs = sortedImages.compactMap {
+            resolveImageURL($0.urlImagen, assetsBaseURL: assetsBaseURL)
+        }
+
+        let imagePath = sortedImages.first(where: { $0.esPrincipal == true })?.urlImagen
+            ?? sortedImages.first?.urlImagen
 
         return Accessory(
             id: id,
@@ -22,6 +27,7 @@ enum AccessoryMapper {
             brandLabel: dto.marca?.descripcion ?? dto.marcaAccesorio,
             modelLabel: dto.modelo?.descripcion,
             imageURL: resolveImageURL(imagePath, assetsBaseURL: assetsBaseURL),
+            imageURLs: imageURLs,
             categoryLabels: (dto.categorias ?? []).compactMap(\.descripcion),
             isInStock: (dto.stock ?? 0) > 0
         )

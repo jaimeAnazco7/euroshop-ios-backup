@@ -14,6 +14,12 @@ enum AppRoute: Hashable {
     case profile
     case promotions
     case store
+    case storeAccessoryDetail(accessoryId: String)
+    case storeCheckout(accessoryId: String)
+    case storeCheckoutSelectCoupon(accessoryId: String, discountCode: String, appliedDiscount: Double)
+    case storeCheckoutSuccess(accessoryId: String, appliedDiscount: Double)
+    case storeCheckoutSuccessDetail(accessoryId: String, appliedDiscount: Double)
+    case storeCheckoutFailure(accessoryId: String)
     case discounts
     case help
     case settings

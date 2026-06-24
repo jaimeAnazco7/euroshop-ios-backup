@@ -26,6 +26,7 @@ final class DependencyContainer: Sendable {
     let mastersRepository: MastersRepository
     let vehicleRepository: VehicleRepository
     let accessoryRepository: AccessoryRepository
+    let couponRepository: CouponRepository
   
     lazy var mapSdk = MapsSdkInitializer(config: appConfigurationProvider)
 
@@ -66,6 +67,8 @@ final class DependencyContainer: Sendable {
             remoteDataSource: accessoriesRemoteDataSource,
             assetsBaseURL: appConfigurationProvider.baseUrlApi
         )
+
+        couponRepository = CouponRepositoryImpl()
     }
 
     func makeRootViewModel() -> RootViewModel {
@@ -162,6 +165,46 @@ final class DependencyContainer: Sendable {
 
     func makeStoreViewModel() -> StoreViewModel {
         StoreViewModel.make(repository: accessoryRepository)
+    }
+
+    func makeStoreAccessoryDetailViewModel(accessoryId: String) -> StoreAccessoryDetailViewModel {
+        StoreAccessoryDetailViewModel.make(accessoryId: accessoryId, repository: accessoryRepository)
+    }
+
+    func makeStoreCheckoutViewModel(accessoryId: String) -> StoreCheckoutViewModel {
+        StoreCheckoutViewModel.make(accessoryId: accessoryId, repository: accessoryRepository)
+    }
+
+    func makeStoreCheckoutCouponPickerViewModel(
+        accessoryId: String,
+        discountCode: String,
+        appliedDiscount: Double
+    ) -> StoreCheckoutCouponPickerViewModel {
+        StoreCheckoutCouponPickerViewModel.make(
+            accessoryId: accessoryId,
+            discountCode: discountCode,
+            appliedDiscount: appliedDiscount,
+            accessoryRepository: accessoryRepository,
+            couponRepository: couponRepository
+        )
+    }
+
+    func makeStoreCheckoutSuccessViewModel(
+        accessoryId: String,
+        appliedDiscount: Double
+    ) -> StoreCheckoutSuccessViewModel {
+        StoreCheckoutSuccessViewModel.make(accessoryId: accessoryId, appliedDiscount: appliedDiscount)
+    }
+
+    func makeStoreCheckoutSuccessDetailViewModel(
+        accessoryId: String,
+        appliedDiscount: Double
+    ) -> StoreCheckoutSuccessDetailViewModel {
+        StoreCheckoutSuccessDetailViewModel.make(
+            accessoryId: accessoryId,
+            appliedDiscount: appliedDiscount,
+            repository: accessoryRepository
+        )
     }
 
     func makeHelpViewModel() -> HelpViewModel {

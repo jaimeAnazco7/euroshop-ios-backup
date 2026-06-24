@@ -7,14 +7,19 @@ final class StoreViewModel {
     private(set) var accessories: [Accessory] = []
     private(set) var isLoading = false
     private(set) var errorMessage: String?
-    var searchText: String = ""
-    var inStockOnly = false
+
+    let filterOptions: [StoreCatalogFilterOption]
+    var selectedFilterID: String
 
     private let getAccessories: GetAccessoriesUseCase
-    private var searchTask: Task<Void, Never>?
 
-    init(getAccessories: GetAccessoriesUseCase) {
+    init(
+        getAccessories: GetAccessoriesUseCase,
+        filterOptions: [StoreCatalogFilterOption] = StoreCatalogFilterOption.figmaDefaults
+    ) {
         self.getAccessories = getAccessories
+        self.filterOptions = filterOptions
+        self.selectedFilterID = filterOptions.first?.id ?? "newest"
     }
 
     func load() async {
@@ -31,26 +36,17 @@ final class StoreViewModel {
         }
     }
 
-    func submitSearch() {
-        searchTask?.cancel()
-        searchTask = Task {
-            try? await Task.sleep(for: .milliseconds(350))
-            guard !Task.isCancelled else { return }
-            await load()
-        }
-    }
-
-    func toggleInStockOnly() {
-        inStockOnly.toggle()
-        Task { await load() }
+    func selectFilter(_ id: String) {
+        selectedFilterID = id
+        // Chip → API `Categorias` mapping pending functional definition.
     }
 
     private var currentFilter: AccessoryListFilter {
         AccessoryListFilter(
-            searchText: searchText,
+            searchText: nil,
             brandId: nil,
             modelId: nil,
-            inStockOnly: inStockOnly ? true : nil
+            inStockOnly: nil
         )
     }
 }

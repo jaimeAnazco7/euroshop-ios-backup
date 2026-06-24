@@ -60,10 +60,24 @@ struct CouponCardView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                Text(coupon.title)
-                    .font(theme.typography.bodyLarge.weight(.bold))
-                    .foregroundStyle(titleColor)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .top, spacing: 8) {
+                    Text(coupon.title)
+                        .font(theme.typography.bodyLarge.weight(.bold))
+                        .foregroundStyle(titleColor)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Spacer(minLength: 8)
+
+                    if let badgeLabel = coupon.badgeLabel {
+                        Text(badgeLabel)
+                            .font(theme.typography.bodySmall.weight(.medium))
+                            .foregroundStyle(FigmaColor.codeLabel)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(Color(hex: "#F3F4F6"))
+                            .clipShape(Capsule())
+                    }
+                }
 
                 Text(coupon.detail)
                     .font(theme.typography.bodyMedium)

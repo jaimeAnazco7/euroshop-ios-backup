@@ -11,6 +11,8 @@ struct Accessory: Identifiable, Hashable, Sendable {
     let brandLabel: String?
     let modelLabel: String?
     let imageURL: URL?
+    /// All gallery images (primary first). From API `imagenes[]`.
+    let imageURLs: [URL]
     let categoryLabels: [String]
     let isInStock: Bool
 }
