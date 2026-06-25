@@ -4,31 +4,31 @@ enum AccessoryMapper {
     static func toDomain(_ dto: AccessoryDetailResponseDTO, assetsBaseURL: URL?) -> Accessory? {
         guard let id = dto.id, !id.isEmpty else { return nil }
 
-        let sortedImages = (dto.imagenes ?? [])
-            .sorted { ($0.ordenVisualizacion ?? 0) < ($1.ordenVisualizacion ?? 0) }
+        let sortedImages = (dto.images ?? [])
+            .sorted { ($0.displayOrder ?? 0) < ($1.displayOrder ?? 0) }
 
         let imageURLs = sortedImages.compactMap {
-            resolveImageURL($0.urlImagen, assetsBaseURL: assetsBaseURL)
+            resolveImageURL($0.imageURL, assetsBaseURL: assetsBaseURL)
         }
 
-        let imagePath = sortedImages.first(where: { $0.esPrincipal == true })?.urlImagen
-            ?? sortedImages.first?.urlImagen
+        let imagePath = sortedImages.first(where: { $0.isPrimary == true })?.imageURL
+            ?? sortedImages.first?.imageURL
 
         return Accessory(
             id: id,
-            name: dto.nombre?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
-                ? dto.nombre!.trimmingCharacters(in: .whitespacesAndNewlines)
+            name: dto.name?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+                ? dto.name!.trimmingCharacters(in: .whitespacesAndNewlines)
                 : "Accesorio",
-            description: dto.descripcion?.trimmingCharacters(in: .whitespacesAndNewlines),
-            price: dto.precio,
-            finalPrice: dto.precioFinal ?? dto.precio,
+            description: dto.description?.trimmingCharacters(in: .whitespacesAndNewlines),
+            price: dto.price,
+            finalPrice: dto.finalPrice ?? dto.price,
             stock: dto.stock,
-            currencyLabel: dto.moneda?.descripcion,
-            brandLabel: dto.marca?.descripcion ?? dto.marcaAccesorio,
-            modelLabel: dto.modelo?.descripcion,
+            currencyLabel: dto.currency?.description,
+            brandLabel: dto.brand?.description ?? dto.accessoryBrand,
+            modelLabel: dto.model?.description,
             imageURL: resolveImageURL(imagePath, assetsBaseURL: assetsBaseURL),
             imageURLs: imageURLs,
-            categoryLabels: (dto.categorias ?? []).compactMap(\.descripcion),
+            categoryLabels: (dto.categories ?? []).compactMap(\.description),
             isInStock: (dto.stock ?? 0) > 0
         )
     }

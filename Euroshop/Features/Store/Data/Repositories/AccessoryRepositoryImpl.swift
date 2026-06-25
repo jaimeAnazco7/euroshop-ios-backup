@@ -6,6 +6,7 @@ final class AccessoryRepositoryImpl: AccessoryRepository, @unchecked Sendable {
     private let mockDataSource: AccessoryMockDataSource
     private let assetsBaseURL: URL?
 
+    private let firstPage = 1
     private let pageSize = 50
 
     init(remoteDataSource: any AccessoriesRemoteDataSourceProtocol, assetsBaseURL: URL) {
@@ -51,31 +52,16 @@ final class AccessoryRepositoryImpl: AccessoryRepository, @unchecked Sendable {
         filter: AccessoryListFilter?
     ) async throws -> [Accessory] {
         do {
-            let dtos = try await fetchAllPages(filter: filter) { page in
-                try await remote.fetchAccessories(page: page, pageSize: pageSize, filter: filter)
+            let response = try await remote.fetchAccessories(
+                page: firstPage,
+                pageSize: pageSize,
+                filter: filter
+            )
+            return (response.items ?? []).compactMap {
+                AccessoryMapper.toDomain($0, assetsBaseURL: assetsBaseURL)
             }
-            return dtos.compactMap { AccessoryMapper.toDomain($0, assetsBaseURL: assetsBaseURL) }
         } catch let error as NetworkError {
             throw AccessoriesErrorMapper.map(error)
         }
-    }
-
-    private func fetchAllPages(
-        filter: AccessoryListFilter?,
-        _ fetchPage: (Int) async throws -> AccessoryPagedResponseDTO
-    ) async throws -> [AccessoryDetailResponseDTO] {
-        _ = filter
-        var page = 1
-        var items: [AccessoryDetailResponseDTO] = []
-
-        while true {
-            let response = try await fetchPage(page)
-            items.append(contentsOf: response.lista ?? [])
-            let totalPages = max(response.totalPaginas ?? 1, 1)
-            if page >= totalPages { break }
-            page += 1
-        }
-
-        return items
     }
 }
