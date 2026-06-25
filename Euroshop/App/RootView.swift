@@ -142,22 +142,14 @@ struct RootView: View {
                     appliedDiscount: appliedDiscount
                 )
             )
-        case .storeCheckoutSuccess(let accessoryId, let appliedDiscount):
-            StoreCheckoutSuccessView(
-                viewModel: DependencyContainer.shared.makeStoreCheckoutSuccessViewModel(
+        case .storeCheckoutResult(let accessoryId, let appliedDiscount, let outcome):
+            StoreCheckoutResultView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutResultViewModel(
                     accessoryId: accessoryId,
-                    appliedDiscount: appliedDiscount
+                    appliedDiscount: appliedDiscount,
+                    outcome: outcome
                 )
             )
-        case .storeCheckoutSuccessDetail(let accessoryId, let appliedDiscount):
-            StoreCheckoutSuccessDetailView(
-                viewModel: DependencyContainer.shared.makeStoreCheckoutSuccessDetailViewModel(
-                    accessoryId: accessoryId,
-                    appliedDiscount: appliedDiscount
-                )
-            )
-        case .storeCheckoutFailure(let accessoryId):
-            StoreCheckoutFailureView(accessoryId: accessoryId)
         case .discounts:
             MyCouponsView(
                 viewModel: DependencyContainer.shared.makeMyCouponsViewModel()

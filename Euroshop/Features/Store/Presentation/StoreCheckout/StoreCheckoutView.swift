@@ -66,12 +66,17 @@ struct StoreCheckoutView: View {
             guard let result else { return }
             switch result {
             case .success:
-                router.push(.storeCheckoutSuccess(
+                router.push(.storeCheckoutResult(
                     accessoryId: viewModel.accessoryId,
-                    appliedDiscount: viewModel.appliedDiscount
+                    appliedDiscount: viewModel.appliedDiscount,
+                    outcome: .success
                 ))
             case .failure:
-                router.push(.storeCheckoutFailure(accessoryId: viewModel.accessoryId))
+                router.push(.storeCheckoutResult(
+                    accessoryId: viewModel.accessoryId,
+                    appliedDiscount: viewModel.appliedDiscount,
+                    outcome: .failure
+                ))
             }
             viewModel.clearPaymentResult()
         }

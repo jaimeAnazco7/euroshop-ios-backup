@@ -203,20 +203,15 @@ final class DependencyContainer: Sendable {
         )
     }
 
-    func makeStoreCheckoutSuccessViewModel(
+    func makeStoreCheckoutResultViewModel(
         accessoryId: String,
-        appliedDiscount: Double
-    ) -> StoreCheckoutSuccessViewModel {
-        StoreCheckoutSuccessViewModel.make(accessoryId: accessoryId, appliedDiscount: appliedDiscount)
-    }
-
-    func makeStoreCheckoutSuccessDetailViewModel(
-        accessoryId: String,
-        appliedDiscount: Double
-    ) -> StoreCheckoutSuccessDetailViewModel {
-        StoreCheckoutSuccessDetailViewModel.make(
+        appliedDiscount: Double,
+        outcome: StorePaymentResult
+    ) -> StoreCheckoutResultViewModel {
+        StoreCheckoutResultViewModel.make(
             accessoryId: accessoryId,
             appliedDiscount: appliedDiscount,
+            outcome: outcome,
             repository: accessoryRepository
         )
     }

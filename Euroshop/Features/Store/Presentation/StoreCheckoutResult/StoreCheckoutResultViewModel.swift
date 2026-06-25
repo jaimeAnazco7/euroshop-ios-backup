@@ -3,9 +3,12 @@ import Observation
 
 @Observable
 @MainActor
-final class StoreCheckoutSuccessDetailViewModel {
+final class StoreCheckoutResultViewModel {
     let accessoryId: String
     let appliedDiscount: Double
+    let outcome: StorePaymentResult
+
+    var isOrderDetailExpanded = false
 
     private(set) var accessory: Accessory?
     private(set) var isLoading = false
@@ -13,13 +16,43 @@ final class StoreCheckoutSuccessDetailViewModel {
 
     private let getAccessoryDetail: GetAccessoryDetailUseCase
 
-    init(accessoryId: String, appliedDiscount: Double, getAccessoryDetail: GetAccessoryDetailUseCase) {
+    init(
+        accessoryId: String,
+        appliedDiscount: Double,
+        outcome: StorePaymentResult,
+        getAccessoryDetail: GetAccessoryDetailUseCase
+    ) {
         self.accessoryId = accessoryId
         self.appliedDiscount = appliedDiscount
+        self.outcome = outcome
         self.getAccessoryDetail = getAccessoryDetail
     }
 
-    func load() async {
+    var isSuccess: Bool {
+        outcome == .success
+    }
+
+    var title: String {
+        isSuccess ? StoreCheckoutMockDefaults.successTitle : StoreCheckoutMockDefaults.failureTitle
+    }
+
+    var subtitle: String {
+        isSuccess ? StoreCheckoutMockDefaults.successSubtitle : StoreCheckoutMockDefaults.failureSubtitle
+    }
+
+    func toggleOrderDetails() async {
+        guard isSuccess else { return }
+        isOrderDetailExpanded.toggle()
+        if isOrderDetailExpanded, accessory == nil, errorMessage == nil {
+            await loadAccessory()
+        }
+    }
+
+    func collapseOrderDetails() {
+        isOrderDetailExpanded = false
+    }
+
+    private func loadAccessory() async {
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
@@ -79,23 +112,35 @@ final class StoreCheckoutSuccessDetailViewModel {
     }
 }
 
-extension StoreCheckoutSuccessDetailViewModel {
+extension StoreCheckoutResultViewModel {
     static func make(
         accessoryId: String,
         appliedDiscount: Double,
+        outcome: StorePaymentResult,
         repository: AccessoryRepository
-    ) -> StoreCheckoutSuccessDetailViewModel {
-        StoreCheckoutSuccessDetailViewModel(
+    ) -> StoreCheckoutResultViewModel {
+        StoreCheckoutResultViewModel(
             accessoryId: accessoryId,
             appliedDiscount: appliedDiscount,
+            outcome: outcome,
             getAccessoryDetail: GetAccessoryDetailUseCase(repository: repository)
         )
     }
 
-    static func preview() -> StoreCheckoutSuccessDetailViewModel {
-        StoreCheckoutSuccessDetailViewModel(
+    static func previewSuccess() -> StoreCheckoutResultViewModel {
+        StoreCheckoutResultViewModel(
             accessoryId: "mock-accessory-2",
             appliedDiscount: StoreCheckoutMockDefaults.mockDiscountAmount,
+            outcome: .success,
+            getAccessoryDetail: GetAccessoryDetailUseCase(repository: AccessoryRepositoryImpl.preview)
+        )
+    }
+
+    static func previewFailure() -> StoreCheckoutResultViewModel {
+        StoreCheckoutResultViewModel(
+            accessoryId: "mock-accessory-2",
+            appliedDiscount: 0,
+            outcome: .failure,
             getAccessoryDetail: GetAccessoryDetailUseCase(repository: AccessoryRepositoryImpl.preview)
         )
     }
