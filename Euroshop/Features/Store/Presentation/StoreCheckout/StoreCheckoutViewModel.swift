@@ -14,15 +14,22 @@ final class StoreCheckoutViewModel {
     var cardholderName = ""
     var expiry = ""
     var cvv = ""
-    var discountCode = ""
-    private(set) var appliedDiscount: Double = 0
+    let discountCode: String
+    private(set) var appliedDiscount: Double
     private(set) var isPaying = false
     private(set) var paymentResult: StorePaymentResult?
 
     private let getAccessoryDetail: GetAccessoryDetailUseCase
 
-    init(accessoryId: String, getAccessoryDetail: GetAccessoryDetailUseCase) {
+    init(
+        accessoryId: String,
+        discountCode: String,
+        appliedDiscount: Double,
+        getAccessoryDetail: GetAccessoryDetailUseCase
+    ) {
         self.accessoryId = accessoryId
+        self.discountCode = discountCode
+        self.appliedDiscount = appliedDiscount
         self.getAccessoryDetail = getAccessoryDetail
     }
 
@@ -38,26 +45,6 @@ final class StoreCheckoutViewModel {
             errorMessage = (error as? LocalizedError)?.errorDescription
                 ?? "No se pudo cargar el resumen de compra."
         }
-    }
-
-    func applyDiscountCode() {
-        let code = discountCode.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !code.isEmpty else {
-            appliedDiscount = 0
-            return
-        }
-        appliedDiscount = StoreCheckoutMockDefaults.mockDiscountAmount
-    }
-
-    func applyCouponSelection(_ selection: StoreCheckoutCouponSelection) {
-        discountCode = selection.code
-        appliedDiscount = selection.discountAmount
-    }
-
-    func consumePendingCouponSelection(from router: AppRouter) {
-        guard let pending = router.pendingCheckoutCouponSelection else { return }
-        applyCouponSelection(pending)
-        router.pendingCheckoutCouponSelection = nil
     }
 
     func pay() async {
@@ -127,9 +114,16 @@ final class StoreCheckoutViewModel {
 }
 
 extension StoreCheckoutViewModel {
-    static func make(accessoryId: String, repository: AccessoryRepository) -> StoreCheckoutViewModel {
+    static func make(
+        accessoryId: String,
+        discountCode: String,
+        appliedDiscount: Double,
+        repository: AccessoryRepository
+    ) -> StoreCheckoutViewModel {
         StoreCheckoutViewModel(
             accessoryId: accessoryId,
+            discountCode: discountCode,
+            appliedDiscount: appliedDiscount,
             getAccessoryDetail: GetAccessoryDetailUseCase(repository: repository)
         )
     }
@@ -137,18 +131,18 @@ extension StoreCheckoutViewModel {
     static func preview() -> StoreCheckoutViewModel {
         StoreCheckoutViewModel(
             accessoryId: "mock-accessory-2",
+            discountCode: "",
+            appliedDiscount: 0,
             getAccessoryDetail: GetAccessoryDetailUseCase(repository: AccessoryRepositoryImpl.preview)
         )
     }
 
     static func previewCouponApplied() -> StoreCheckoutViewModel {
-        let viewModel = preview()
-        viewModel.applyCouponSelection(
-            StoreCheckoutCouponSelection(
-                code: "ACEITE20",
-                discountAmount: StoreCheckoutMockDefaults.mockDiscountAmount
-            )
+        StoreCheckoutViewModel(
+            accessoryId: "mock-accessory-2",
+            discountCode: "ACEITE20",
+            appliedDiscount: StoreCheckoutMockDefaults.mockDiscountAmount,
+            getAccessoryDetail: GetAccessoryDetailUseCase(repository: AccessoryRepositoryImpl.preview)
         )
-        return viewModel
     }
 }

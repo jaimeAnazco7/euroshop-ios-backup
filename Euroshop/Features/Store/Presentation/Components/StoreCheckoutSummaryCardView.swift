@@ -10,6 +10,8 @@ struct StoreCheckoutSummaryCardView: View {
     let summarySubtitle: String
     let totalLabel: String
     var formattedCouponDiscount: String?
+    var showsDiscountControls: Bool = true
+
     @Binding var discountCode: String
     let onApplyDiscount: () -> Void
     let onSelectCoupon: () -> Void
@@ -78,14 +80,16 @@ struct StoreCheckoutSummaryCardView: View {
 
             discountRow
 
-            Button(action: onSelectCoupon) {
-                Text("Seleccionar Cupón")
-                    .font(theme.typography.bodyMedium)
-                    .foregroundStyle(FigmaColor.link)
-                    .underline()
+            if showsDiscountControls {
+                Button(action: onSelectCoupon) {
+                    Text("Seleccionar Cupón")
+                        .font(theme.typography.bodyMedium)
+                        .foregroundStyle(FigmaColor.link)
+                        .underline()
+                }
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity, alignment: .center)
             }
-            .buttonStyle(.plain)
-            .frame(maxWidth: .infinity, alignment: .center)
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
@@ -148,27 +152,31 @@ struct StoreCheckoutSummaryCardView: View {
     }
 
     private var discountRow: some View {
-        HStack(spacing: 8) {
-            TextField("Ingresa código de descuento", text: $discountCode)
-                .font(theme.typography.bodyMedium)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                .background(theme.colors.background)
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(theme.colors.border, lineWidth: 1)
-                )
+        Group {
+            if showsDiscountControls {
+                HStack(spacing: 8) {
+                    TextField("Ingresa código de descuento", text: $discountCode)
+                        .font(theme.typography.bodyMedium)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 12)
+                        .background(theme.colors.background)
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .stroke(theme.colors.border, lineWidth: 1)
+                        )
 
-            Button(action: onApplyDiscount) {
-                Text("Aplicar")
-                    .font(theme.typography.bodyMedium.weight(.semibold))
-                    .foregroundStyle(Color.white)
-                    .frame(width: Metrics.applyWidth, height: Metrics.applyHeight)
-                    .background(FigmaColor.applyButton)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    Button(action: onApplyDiscount) {
+                        Text("Aplicar")
+                            .font(theme.typography.bodyMedium.weight(.semibold))
+                            .foregroundStyle(Color.white)
+                            .frame(width: Metrics.applyWidth, height: Metrics.applyHeight)
+                            .background(FigmaColor.applyButton)
+                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
             }
-            .buttonStyle(.plain)
         }
     }
 }

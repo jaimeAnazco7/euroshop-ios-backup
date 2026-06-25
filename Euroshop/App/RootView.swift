@@ -130,13 +130,13 @@ struct RootView: View {
             StoreAccessoryDetailView(
                 viewModel: DependencyContainer.shared.makeStoreAccessoryDetailViewModel(accessoryId: accessoryId)
             )
-        case .storeCheckout(let accessoryId):
-            StoreCheckoutView(
-                viewModel: DependencyContainer.shared.makeStoreCheckoutViewModel(accessoryId: accessoryId)
+        case .storeCheckoutSummary(let accessoryId):
+            StoreCheckoutSummaryView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutSummaryViewModel(accessoryId: accessoryId)
             )
-        case .storeCheckoutSelectCoupon(let accessoryId, let discountCode, let appliedDiscount):
-            StoreCheckoutCouponPickerView(
-                viewModel: DependencyContainer.shared.makeStoreCheckoutCouponPickerViewModel(
+        case .storeCheckout(let accessoryId, let discountCode, let appliedDiscount):
+            StoreCheckoutView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutViewModel(
                     accessoryId: accessoryId,
                     discountCode: discountCode,
                     appliedDiscount: appliedDiscount

@@ -3,7 +3,7 @@ import Observation
 
 @Observable
 @MainActor
-final class StoreCheckoutCouponPickerViewModel {
+final class StoreCheckoutSummaryViewModel {
     let accessoryId: String
     var discountCode: String
     private(set) var appliedDiscount: Double
@@ -17,14 +17,12 @@ final class StoreCheckoutCouponPickerViewModel {
 
     init(
         accessoryId: String,
-        discountCode: String,
-        appliedDiscount: Double,
         getAccessoryDetail: GetAccessoryDetailUseCase,
         getCoupons: GetCouponsUseCase
     ) {
         self.accessoryId = accessoryId
-        self.discountCode = discountCode
-        self.appliedDiscount = appliedDiscount
+        self.discountCode = ""
+        self.appliedDiscount = 0
         self.getAccessoryDetail = getAccessoryDetail
         self.getCoupons = getCoupons
     }
@@ -61,6 +59,18 @@ final class StoreCheckoutCouponPickerViewModel {
             return
         }
         appliedDiscount = StoreCheckoutMockDefaults.mockDiscountAmount
+    }
+
+    func applyCoupon(_ coupon: Coupon) {
+        let selection = makeSelection(for: coupon)
+        discountCode = selection.code
+        appliedDiscount = selection.discountAmount
+    }
+
+    func applyPromotion(_ promotion: StoreCheckoutPromotion) {
+        let selection = makeSelection(for: promotion)
+        discountCode = selection.code
+        appliedDiscount = selection.discountAmount
     }
 
     func makeSelection(for coupon: Coupon) -> StoreCheckoutCouponSelection {
@@ -124,28 +134,22 @@ final class StoreCheckoutCouponPickerViewModel {
     }
 }
 
-extension StoreCheckoutCouponPickerViewModel {
+extension StoreCheckoutSummaryViewModel {
     static func make(
         accessoryId: String,
-        discountCode: String,
-        appliedDiscount: Double,
         accessoryRepository: AccessoryRepository,
         couponRepository: CouponRepository
-    ) -> StoreCheckoutCouponPickerViewModel {
-        StoreCheckoutCouponPickerViewModel(
+    ) -> StoreCheckoutSummaryViewModel {
+        StoreCheckoutSummaryViewModel(
             accessoryId: accessoryId,
-            discountCode: discountCode,
-            appliedDiscount: appliedDiscount,
             getAccessoryDetail: GetAccessoryDetailUseCase(repository: accessoryRepository),
             getCoupons: GetCouponsUseCase(repository: couponRepository)
         )
     }
 
-    static func preview() -> StoreCheckoutCouponPickerViewModel {
-        StoreCheckoutCouponPickerViewModel(
+    static func preview() -> StoreCheckoutSummaryViewModel {
+        StoreCheckoutSummaryViewModel(
             accessoryId: "mock-accessory-2",
-            discountCode: "",
-            appliedDiscount: 0,
             getAccessoryDetail: GetAccessoryDetailUseCase(repository: AccessoryRepositoryImpl.preview),
             getCoupons: GetCouponsUseCase(repository: CouponRepositoryImpl.preview)
         )

@@ -7,7 +7,6 @@ import UIComponents
 struct StoreCheckoutView: View {
     @State private var viewModel: StoreCheckoutViewModel
     @Environment(\.theme) private var theme
-    @Environment(\.dismiss) private var dismiss
     @Environment(AppRouter.self) private var router
 
     init(viewModel: StoreCheckoutViewModel) {
@@ -71,15 +70,10 @@ struct StoreCheckoutView: View {
                             summarySubtitle: StoreCheckoutMockDefaults.summarySubtitle,
                             totalLabel: viewModel.summaryTotalLabel,
                             formattedCouponDiscount: viewModel.formattedCouponDiscount,
-                            discountCode: $viewModel.discountCode,
-                            onApplyDiscount: { viewModel.applyDiscountCode() },
-                            onSelectCoupon: {
-                                router.push(.storeCheckoutSelectCoupon(
-                                    accessoryId: viewModel.accessoryId,
-                                    discountCode: viewModel.discountCode,
-                                    appliedDiscount: viewModel.appliedDiscount
-                                ))
-                            }
+                            showsDiscountControls: false,
+                            discountCode: .constant(viewModel.discountCode),
+                            onApplyDiscount: { },
+                            onSelectCoupon: { }
                         )
                         .padding(.horizontal, Metrics.hPad)
                         .padding(.bottom, theme.spacing.xl)
@@ -94,7 +88,6 @@ struct StoreCheckoutView: View {
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .task { await viewModel.load() }
-        .onAppear { viewModel.consumePendingCouponSelection(from: router) }
         .onChange(of: viewModel.paymentResult) { _, result in
             guard let result else { return }
             switch result {
@@ -125,7 +118,7 @@ struct StoreCheckoutView: View {
     }
 
     private var backButton: some View {
-        Button { dismiss() } label: {
+        Button { router.pop() } label: {
             Image(Asset.iconBack)
                 .resizable()
                 .renderingMode(.template)

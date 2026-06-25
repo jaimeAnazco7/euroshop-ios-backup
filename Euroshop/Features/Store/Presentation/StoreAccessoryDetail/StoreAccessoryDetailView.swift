@@ -107,7 +107,7 @@ struct StoreAccessoryDetailView: View {
 
     private var buyButton: some View {
         Button {
-            router.push(.storeCheckout(accessoryId: viewModel.accessoryId))
+            router.push(.storeCheckoutSummary(accessoryId: viewModel.accessoryId))
         } label: {
             Text("Comprar Ahora")
                 .font(theme.typography.button)

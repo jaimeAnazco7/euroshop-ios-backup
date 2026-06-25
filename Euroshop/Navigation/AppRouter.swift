@@ -5,8 +5,6 @@ final class AppRouter {
     var path: NavigationPath = NavigationPath()
     /// Set before popping back to garage so the dashboard reloads the new vehicle.
     var pendingGarageVehicleIdAfterAdd: String?
-    /// Set when user picks a coupon in checkout (screen 7) before popping to payment.
-    var pendingCheckoutCouponSelection: StoreCheckoutCouponSelection?
 
     func push(_ route: AppRoute) {
         path.append(route)

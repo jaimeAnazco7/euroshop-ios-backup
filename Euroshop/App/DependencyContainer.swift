@@ -183,21 +183,24 @@ final class DependencyContainer: Sendable {
         StoreAccessoryDetailViewModel.make(accessoryId: accessoryId, repository: accessoryRepository)
     }
 
-    func makeStoreCheckoutViewModel(accessoryId: String) -> StoreCheckoutViewModel {
-        StoreCheckoutViewModel.make(accessoryId: accessoryId, repository: accessoryRepository)
+    func makeStoreCheckoutSummaryViewModel(accessoryId: String) -> StoreCheckoutSummaryViewModel {
+        StoreCheckoutSummaryViewModel.make(
+            accessoryId: accessoryId,
+            accessoryRepository: accessoryRepository,
+            couponRepository: couponRepository
+        )
     }
 
-    func makeStoreCheckoutCouponPickerViewModel(
+    func makeStoreCheckoutViewModel(
         accessoryId: String,
         discountCode: String,
         appliedDiscount: Double
-    ) -> StoreCheckoutCouponPickerViewModel {
-        StoreCheckoutCouponPickerViewModel.make(
+    ) -> StoreCheckoutViewModel {
+        StoreCheckoutViewModel.make(
             accessoryId: accessoryId,
             discountCode: discountCode,
             appliedDiscount: appliedDiscount,
-            accessoryRepository: accessoryRepository,
-            couponRepository: couponRepository
+            repository: accessoryRepository
         )
     }
 

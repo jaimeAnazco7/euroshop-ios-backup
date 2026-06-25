@@ -198,7 +198,7 @@
 		ST000200000000000000001B /* StoreCheckoutMockDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001B /* StoreCheckoutMockDefaults.swift */; };
 		ST000200000000000000001C /* StoreCheckoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001C /* StoreCheckoutView.swift */; };
 		ST000200000000000000001D /* StoreCheckoutViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001D /* StoreCheckoutViewModel.swift */; };
-		ST000200000000000000001E /* StoreCheckoutCouponPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001E /* StoreCheckoutCouponPickerView.swift */; };
+		ST000200000000000000001E /* StoreCheckoutSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001E /* StoreCheckoutSummaryView.swift */; };
 		ST000200000000000000001F /* StoreCheckoutSummaryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001F /* StoreCheckoutSummaryCardView.swift */; };
 		ST0002000000000000000020 /* StorePaymentResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000020 /* StorePaymentResult.swift */; };
 		ST0002000000000000000021 /* StoreCheckoutSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000021 /* StoreCheckoutSuccessView.swift */; };
@@ -210,7 +210,7 @@
 		ST0002000000000000000027 /* StoreCheckoutBenefitTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000027 /* StoreCheckoutBenefitTab.swift */; };
 		ST0002000000000000000028 /* StoreCheckoutCouponSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000028 /* StoreCheckoutCouponSelection.swift */; };
 		ST0002000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift */; };
-		ST000200000000000000002A /* StoreCheckoutCouponPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002A /* StoreCheckoutCouponPickerViewModel.swift */; };
+		ST000200000000000000002A /* StoreCheckoutSummaryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002A /* StoreCheckoutSummaryViewModel.swift */; };
 		ST000200000000000000002B /* StoreCheckoutPromotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002B /* StoreCheckoutPromotion.swift */; };
 		ST000200000000000000002C /* StoreCheckoutPromotionCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002C /* StoreCheckoutPromotionCardView.swift */; };
 		ST000200000000000000002D /* StoreCheckoutCouponSelectedBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002D /* StoreCheckoutCouponSelectedBannerView.swift */; };
@@ -432,7 +432,7 @@
 		ST000100000000000000001B /* StoreCheckoutMockDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutMockDefaults.swift; sourceTree = "<group>"; };
 		ST000100000000000000001C /* StoreCheckoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutView.swift; sourceTree = "<group>"; };
 		ST000100000000000000001D /* StoreCheckoutViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutViewModel.swift; sourceTree = "<group>"; };
-		ST000100000000000000001E /* StoreCheckoutCouponPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutCouponPickerView.swift; sourceTree = "<group>"; };
+		ST000100000000000000001E /* StoreCheckoutSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSummaryView.swift; sourceTree = "<group>"; };
 		ST000100000000000000001F /* StoreCheckoutSummaryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSummaryCardView.swift; sourceTree = "<group>"; };
 		ST0001000000000000000020 /* StorePaymentResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorePaymentResult.swift; sourceTree = "<group>"; };
 		ST0001000000000000000021 /* StoreCheckoutSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSuccessView.swift; sourceTree = "<group>"; };
@@ -444,7 +444,7 @@
 		ST0001000000000000000027 /* StoreCheckoutBenefitTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutBenefitTab.swift; sourceTree = "<group>"; };
 		ST0001000000000000000028 /* StoreCheckoutCouponSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutCouponSelection.swift; sourceTree = "<group>"; };
 		ST0001000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutBenefitTabPickerView.swift; sourceTree = "<group>"; };
-		ST000100000000000000002A /* StoreCheckoutCouponPickerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutCouponPickerViewModel.swift; sourceTree = "<group>"; };
+		ST000100000000000000002A /* StoreCheckoutSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSummaryViewModel.swift; sourceTree = "<group>"; };
 		ST000100000000000000002B /* StoreCheckoutPromotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutPromotion.swift; sourceTree = "<group>"; };
 		ST000100000000000000002C /* StoreCheckoutPromotionCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutPromotionCardView.swift; sourceTree = "<group>"; };
 		ST000100000000000000002D /* StoreCheckoutCouponSelectedBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutCouponSelectedBannerView.swift; sourceTree = "<group>"; };
@@ -1879,6 +1879,7 @@
 				ST000300000000000000000E /* Store */,
 				ST0003000000000000000010 /* StoreAccessoryDetail */,
 				ST0003000000000000000011 /* StoreCheckout */,
+				ST0003000000000000000013 /* StoreCheckoutSummary */,
 				ST0003000000000000000012 /* StoreCheckoutSuccess */,
 			);
 			path = Presentation;
@@ -1907,10 +1908,17 @@
 			children = (
 				ST000100000000000000001C /* StoreCheckoutView.swift */,
 				ST000100000000000000001D /* StoreCheckoutViewModel.swift */,
-				ST000100000000000000001E /* StoreCheckoutCouponPickerView.swift */,
-				ST000100000000000000002A /* StoreCheckoutCouponPickerViewModel.swift */,
 			);
 			path = StoreCheckout;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000013 /* StoreCheckoutSummary */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000001E /* StoreCheckoutSummaryView.swift */,
+				ST000100000000000000002A /* StoreCheckoutSummaryViewModel.swift */,
+			);
+			path = StoreCheckoutSummary;
 			sourceTree = "<group>";
 		};
 		ST0003000000000000000012 /* StoreCheckoutSuccess */ = {
@@ -2281,7 +2289,7 @@
 				ST000200000000000000001B /* StoreCheckoutMockDefaults.swift in Sources */,
 				ST000200000000000000001C /* StoreCheckoutView.swift in Sources */,
 				ST000200000000000000001D /* StoreCheckoutViewModel.swift in Sources */,
-				ST000200000000000000001E /* StoreCheckoutCouponPickerView.swift in Sources */,
+				ST000200000000000000001E /* StoreCheckoutSummaryView.swift in Sources */,
 				ST000200000000000000001F /* StoreCheckoutSummaryCardView.swift in Sources */,
 				ST0002000000000000000020 /* StorePaymentResult.swift in Sources */,
 				ST0002000000000000000021 /* StoreCheckoutSuccessView.swift in Sources */,
@@ -2293,7 +2301,7 @@
 				ST0002000000000000000027 /* StoreCheckoutBenefitTab.swift in Sources */,
 				ST0002000000000000000028 /* StoreCheckoutCouponSelection.swift in Sources */,
 				ST0002000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift in Sources */,
-				ST000200000000000000002A /* StoreCheckoutCouponPickerViewModel.swift in Sources */,
+				ST000200000000000000002A /* StoreCheckoutSummaryViewModel.swift in Sources */,
 				ST000200000000000000002B /* StoreCheckoutPromotion.swift in Sources */,
 				ST000200000000000000002C /* StoreCheckoutPromotionCardView.swift in Sources */,
 				ST000200000000000000002D /* StoreCheckoutCouponSelectedBannerView.swift in Sources */,
