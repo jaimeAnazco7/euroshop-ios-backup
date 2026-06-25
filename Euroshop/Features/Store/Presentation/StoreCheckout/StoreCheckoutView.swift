@@ -3,7 +3,7 @@ import SwiftUI
 import UIKit
 import UIComponents
 
-/// Figma screens 3 + 9 — checkout / «Pagar Compra» (screen 9 = coupon applied state).
+/// Figma screen 3 / 9 — payment only («Pagar Compra»). Order summary lives in `StoreCheckoutSummaryView`.
 struct StoreCheckoutView: View {
     @State private var viewModel: StoreCheckoutViewModel
     @Environment(\.theme) private var theme
@@ -37,57 +37,31 @@ struct StoreCheckoutView: View {
             theme.colors.background
                 .ignoresSafeArea()
 
-            if viewModel.isLoading && viewModel.accessory == nil {
-                ProgressView()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if let errorMessage = viewModel.errorMessage, viewModel.accessory == nil {
-                Text(errorMessage)
-                    .font(theme.typography.bodyMedium)
-                    .foregroundStyle(theme.colors.error.base)
-                    .padding(.horizontal, Metrics.hPad)
-                    .padding(.top, 100)
-            } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: theme.spacing.lg) {
-                        Spacer(minLength: Metrics.backSize)
+            ScrollView {
+                VStack(alignment: .leading, spacing: theme.spacing.lg) {
+                    Spacer(minLength: Metrics.backSize)
 
-                        checkoutHeader
-                            .padding(.horizontal, Metrics.hPad)
+                    checkoutHeader
+                        .padding(.horizontal, Metrics.hPad)
 
-                        paymentForm
-                            .padding(.horizontal, Metrics.hPad)
+                    paymentForm
+                        .padding(.horizontal, Metrics.hPad)
 
-                        trustBadges
-                            .padding(.horizontal, Metrics.hPad)
+                    trustBadges
+                        .padding(.horizontal, Metrics.hPad)
 
-                        payButton
-                            .padding(.horizontal, Metrics.hPad)
-
-                        StoreCheckoutSummaryCardView(
-                            productName: viewModel.productNameLine,
-                            productPrice: viewModel.formattedSubtotal,
-                            productImageURL: viewModel.productImageURL,
-                            summarySubtitle: StoreCheckoutMockDefaults.summarySubtitle,
-                            totalLabel: viewModel.summaryTotalLabel,
-                            formattedCouponDiscount: viewModel.formattedCouponDiscount,
-                            showsDiscountControls: false,
-                            discountCode: .constant(viewModel.discountCode),
-                            onApplyDiscount: { },
-                            onSelectCoupon: { }
-                        )
+                    payButton
                         .padding(.horizontal, Metrics.hPad)
                         .padding(.bottom, theme.spacing.xl)
-                    }
                 }
-                .scrollBounceBehavior(.basedOnSize)
-                .scrollIndicators(.hidden)
             }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
 
             backButton
         }
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .navigationBar)
-        .task { await viewModel.load() }
         .onChange(of: viewModel.paymentResult) { _, result in
             guard let result else { return }
             switch result {

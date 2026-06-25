@@ -199,8 +199,7 @@ final class DependencyContainer: Sendable {
         StoreCheckoutViewModel.make(
             accessoryId: accessoryId,
             discountCode: discountCode,
-            appliedDiscount: appliedDiscount,
-            repository: accessoryRepository
+            appliedDiscount: appliedDiscount
         )
     }
 

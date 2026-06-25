@@ -199,7 +199,6 @@
 		ST000200000000000000001C /* StoreCheckoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001C /* StoreCheckoutView.swift */; };
 		ST000200000000000000001D /* StoreCheckoutViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001D /* StoreCheckoutViewModel.swift */; };
 		ST000200000000000000001E /* StoreCheckoutSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001E /* StoreCheckoutSummaryView.swift */; };
-		ST000200000000000000001F /* StoreCheckoutSummaryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001F /* StoreCheckoutSummaryCardView.swift */; };
 		ST0002000000000000000020 /* StorePaymentResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000020 /* StorePaymentResult.swift */; };
 		ST0002000000000000000021 /* StoreCheckoutSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000021 /* StoreCheckoutSuccessView.swift */; };
 		ST0002000000000000000022 /* StoreCheckoutSuccessViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000022 /* StoreCheckoutSuccessViewModel.swift */; };
@@ -433,7 +432,6 @@
 		ST000100000000000000001C /* StoreCheckoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutView.swift; sourceTree = "<group>"; };
 		ST000100000000000000001D /* StoreCheckoutViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutViewModel.swift; sourceTree = "<group>"; };
 		ST000100000000000000001E /* StoreCheckoutSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSummaryView.swift; sourceTree = "<group>"; };
-		ST000100000000000000001F /* StoreCheckoutSummaryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSummaryCardView.swift; sourceTree = "<group>"; };
 		ST0001000000000000000020 /* StorePaymentResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorePaymentResult.swift; sourceTree = "<group>"; };
 		ST0001000000000000000021 /* StoreCheckoutSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSuccessView.swift; sourceTree = "<group>"; };
 		ST0001000000000000000022 /* StoreCheckoutSuccessViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSuccessViewModel.swift; sourceTree = "<group>"; };
@@ -1940,7 +1938,6 @@
 				ST0001000000000000000014 /* StoreFilterChipRowView.swift */,
 				ST0001000000000000000015 /* StoreAccessoryGridCardView.swift */,
 				ST000100000000000000001A /* StoreAccessoryImageGalleryView.swift */,
-				ST000100000000000000001F /* StoreCheckoutSummaryCardView.swift */,
 				ST0001000000000000000026 /* StoreCheckoutOrderSummaryCardView.swift */,
 				ST0001000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift */,
 				ST000100000000000000002C /* StoreCheckoutPromotionCardView.swift */,
@@ -2290,7 +2287,6 @@
 				ST000200000000000000001C /* StoreCheckoutView.swift in Sources */,
 				ST000200000000000000001D /* StoreCheckoutViewModel.swift in Sources */,
 				ST000200000000000000001E /* StoreCheckoutSummaryView.swift in Sources */,
-				ST000200000000000000001F /* StoreCheckoutSummaryCardView.swift in Sources */,
 				ST0002000000000000000020 /* StorePaymentResult.swift in Sources */,
 				ST0002000000000000000021 /* StoreCheckoutSuccessView.swift in Sources */,
 				ST0002000000000000000022 /* StoreCheckoutSuccessViewModel.swift in Sources */,
