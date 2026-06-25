@@ -63,7 +63,7 @@ struct StoreAccessoryDetailView: View {
                                 .font(theme.typography.title2)
                                 .foregroundStyle(FigmaColor.title)
 
-                            Text(accessory.detailDescriptionText)
+                            Text(accessory.displayDescription)
                                 .font(theme.typography.bodyMedium)
                                 .foregroundStyle(FigmaColor.description)
                                 .fixedSize(horizontal: false, vertical: true)

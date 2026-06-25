@@ -192,7 +192,6 @@
 		ST0002000000000000000014 /* StoreFilterChipRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000014 /* StoreFilterChipRowView.swift */; };
 		ST0002000000000000000015 /* StoreAccessoryGridCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000015 /* StoreAccessoryGridCardView.swift */; };
 		ST0002000000000000000016 /* GetAccessoryDetailUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000016 /* GetAccessoryDetailUseCase.swift */; };
-		ST0002000000000000000017 /* Accessory+Detail.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000017 /* Accessory+Detail.swift */; };
 		ST0002000000000000000018 /* StoreAccessoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000018 /* StoreAccessoryDetailView.swift */; };
 		ST0002000000000000000019 /* StoreAccessoryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000019 /* StoreAccessoryDetailViewModel.swift */; };
 		ST000200000000000000001A /* StoreAccessoryImageGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001A /* StoreAccessoryImageGalleryView.swift */; };
@@ -427,7 +426,6 @@
 		ST0001000000000000000014 /* StoreFilterChipRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreFilterChipRowView.swift; sourceTree = "<group>"; };
 		ST0001000000000000000015 /* StoreAccessoryGridCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreAccessoryGridCardView.swift; sourceTree = "<group>"; };
 		ST0001000000000000000016 /* GetAccessoryDetailUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAccessoryDetailUseCase.swift; sourceTree = "<group>"; };
-		ST0001000000000000000017 /* Accessory+Detail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Accessory+Detail.swift"; sourceTree = "<group>"; };
 		ST0001000000000000000018 /* StoreAccessoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreAccessoryDetailView.swift; sourceTree = "<group>"; };
 		ST0001000000000000000019 /* StoreAccessoryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreAccessoryDetailViewModel.swift; sourceTree = "<group>"; };
 		ST000100000000000000001A /* StoreAccessoryImageGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreAccessoryImageGalleryView.swift; sourceTree = "<group>"; };
@@ -1841,7 +1839,6 @@
 				ST000100000000000000000C /* AccessoryListFilter.swift */,
 				ST000100000000000000000D /* Accessory+Formatting.swift */,
 				ST0001000000000000000013 /* StoreCatalogFilterOption.swift */,
-				ST0001000000000000000017 /* Accessory+Detail.swift */,
 				ST0001000000000000000020 /* StorePaymentResult.swift */,
 				ST0001000000000000000027 /* StoreCheckoutBenefitTab.swift */,
 				ST0001000000000000000028 /* StoreCheckoutCouponSelection.swift */,
@@ -2278,7 +2275,6 @@
 				ST0002000000000000000014 /* StoreFilterChipRowView.swift in Sources */,
 				ST0002000000000000000015 /* StoreAccessoryGridCardView.swift in Sources */,
 				ST0002000000000000000016 /* GetAccessoryDetailUseCase.swift in Sources */,
-				ST0002000000000000000017 /* Accessory+Detail.swift in Sources */,
 				ST0002000000000000000018 /* StoreAccessoryDetailView.swift in Sources */,
 				ST0002000000000000000019 /* StoreAccessoryDetailViewModel.swift in Sources */,
 				ST000200000000000000001A /* StoreAccessoryImageGalleryView.swift in Sources */,
