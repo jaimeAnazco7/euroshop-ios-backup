@@ -158,6 +158,20 @@
 		BA0002000000000000000024 /* ProfileNotificationPreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000024 /* ProfileNotificationPreference.swift */; };
 		BA0002000000000000000025 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000025 /* ProfileView.swift */; };
 		BA0002000000000000000026 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0001000000000000000026 /* ProfileViewModel.swift */; };
+		PR0002000000000000000001 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000001 /* Profile.swift */; };
+		PR0002000000000000000002 /* Profile+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000002 /* Profile+Formatting.swift */; };
+		PR0002000000000000000003 /* ProfileVehicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000003 /* ProfileVehicle.swift */; };
+		PR0002000000000000000004 /* ProfileAppointment.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000004 /* ProfileAppointment.swift */; };
+		PR0002000000000000000005 /* ProfileRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000005 /* ProfileRepository.swift */; };
+		PR0002000000000000000006 /* GetProfileUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000006 /* GetProfileUseCase.swift */; };
+		PR0002000000000000000007 /* ProfileError.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000007 /* ProfileError.swift */; };
+		PR0002000000000000000008 /* ProfileDetailResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000008 /* ProfileDetailResponseDTO.swift */; };
+		PR0002000000000000000009 /* ProfileEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000009 /* ProfileEndpoint.swift */; };
+		PR000200000000000000000A /* ProfileRemoteDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000A /* ProfileRemoteDataSource.swift */; };
+		PR000200000000000000000B /* ProfileMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000B /* ProfileMapper.swift */; };
+		PR000200000000000000000C /* ProfileErrorMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000C /* ProfileErrorMapper.swift */; };
+		PR000200000000000000000D /* ProfileMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000D /* ProfileMockDataSource.swift */; };
+		PR000200000000000000000E /* ProfileRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000E /* ProfileRepositoryImpl.swift */; };
 		CP0002000000000000000001 /* Coupon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000001 /* Coupon.swift */; };
 		CP0002000000000000000002 /* CouponListTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000002 /* CouponListTab.swift */; };
 		CP0002000000000000000003 /* Coupon+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000003 /* Coupon+Formatting.swift */; };
@@ -389,6 +403,20 @@
 		BA0001000000000000000024 /* ProfileNotificationPreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileNotificationPreference.swift; sourceTree = "<group>"; };
 		BA0001000000000000000025 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		BA0001000000000000000026 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		PR0001000000000000000001 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		PR0001000000000000000002 /* Profile+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Profile+Formatting.swift"; sourceTree = "<group>"; };
+		PR0001000000000000000003 /* ProfileVehicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileVehicle.swift; sourceTree = "<group>"; };
+		PR0001000000000000000004 /* ProfileAppointment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileAppointment.swift; sourceTree = "<group>"; };
+		PR0001000000000000000005 /* ProfileRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRepository.swift; sourceTree = "<group>"; };
+		PR0001000000000000000006 /* GetProfileUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetProfileUseCase.swift; sourceTree = "<group>"; };
+		PR0001000000000000000007 /* ProfileError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileError.swift; sourceTree = "<group>"; };
+		PR0001000000000000000008 /* ProfileDetailResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileDetailResponseDTO.swift; sourceTree = "<group>"; };
+		PR0001000000000000000009 /* ProfileEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEndpoint.swift; sourceTree = "<group>"; };
+		PR000100000000000000000A /* ProfileRemoteDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRemoteDataSource.swift; sourceTree = "<group>"; };
+		PR000100000000000000000B /* ProfileMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMapper.swift; sourceTree = "<group>"; };
+		PR000100000000000000000C /* ProfileErrorMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileErrorMapper.swift; sourceTree = "<group>"; };
+		PR000100000000000000000D /* ProfileMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMockDataSource.swift; sourceTree = "<group>"; };
+		PR000100000000000000000E /* ProfileRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRepositoryImpl.swift; sourceTree = "<group>"; };
 		CP0001000000000000000001 /* Coupon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coupon.swift; sourceTree = "<group>"; };
 		CP0001000000000000000002 /* CouponListTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponListTab.swift; sourceTree = "<group>"; };
 		CP0001000000000000000003 /* Coupon+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Coupon+Formatting.swift"; sourceTree = "<group>"; };
@@ -1579,16 +1607,74 @@
 		BA0003000000000000000028 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
+				PR0003000000000000000001 /* Data */,
 				BA0003000000000000000029 /* Domain */,
 				BA000300000000000000002A /* Presentation */,
 			);
 			path = Profile;
 			sourceTree = "<group>";
 		};
+		PR0003000000000000000001 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				PR0003000000000000000002 /* DataSources */,
+				PR0003000000000000000003 /* DTOs */,
+				PR0003000000000000000004 /* Mappers */,
+				PR0003000000000000000005 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		PR0003000000000000000002 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				PR000100000000000000000D /* ProfileMockDataSource.swift */,
+				PR0003000000000000000006 /* Remote */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		PR0003000000000000000003 /* DTOs */ = {
+			isa = PBXGroup;
+			children = (
+				PR0001000000000000000008 /* ProfileDetailResponseDTO.swift */,
+			);
+			path = DTOs;
+			sourceTree = "<group>";
+		};
+		PR0003000000000000000004 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				PR000100000000000000000B /* ProfileMapper.swift */,
+				PR000100000000000000000C /* ProfileErrorMapper.swift */,
+			);
+			path = Mappers;
+			sourceTree = "<group>";
+		};
+		PR0003000000000000000005 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				PR000100000000000000000E /* ProfileRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		PR0003000000000000000006 /* Remote */ = {
+			isa = PBXGroup;
+			children = (
+				PR0001000000000000000009 /* ProfileEndpoint.swift */,
+				PR000100000000000000000A /* ProfileRemoteDataSource.swift */,
+			);
+			path = Remote;
+			sourceTree = "<group>";
+		};
 		BA0003000000000000000029 /* Domain */ = {
 			isa = PBXGroup;
 			children = (
 				BA000300000000000000002B /* Entities */,
+				PR0003000000000000000007 /* Repositories */,
+				PR0003000000000000000008 /* UseCases */,
+				PR0003000000000000000009 /* Errors */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -1605,9 +1691,37 @@
 		BA000300000000000000002B /* Entities */ = {
 			isa = PBXGroup;
 			children = (
+				PR0001000000000000000001 /* Profile.swift */,
+				PR0001000000000000000002 /* Profile+Formatting.swift */,
+				PR0001000000000000000003 /* ProfileVehicle.swift */,
+				PR0001000000000000000004 /* ProfileAppointment.swift */,
 				BA0001000000000000000024 /* ProfileNotificationPreference.swift */,
 			);
 			path = Entities;
+			sourceTree = "<group>";
+		};
+		PR0003000000000000000007 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				PR0001000000000000000005 /* ProfileRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		PR0003000000000000000008 /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				PR0001000000000000000006 /* GetProfileUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		PR0003000000000000000009 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				PR0001000000000000000007 /* ProfileError.swift */,
+			);
+			path = Errors;
 			sourceTree = "<group>";
 		};
 		CP0003000000000000000001 /* Coupons */ = {
@@ -2185,6 +2299,20 @@
 				BA0002000000000000000024 /* ProfileNotificationPreference.swift in Sources */,
 				BA0002000000000000000025 /* ProfileView.swift in Sources */,
 				BA0002000000000000000026 /* ProfileViewModel.swift in Sources */,
+				PR0002000000000000000001 /* Profile.swift in Sources */,
+				PR0002000000000000000002 /* Profile+Formatting.swift in Sources */,
+				PR0002000000000000000003 /* ProfileVehicle.swift in Sources */,
+				PR0002000000000000000004 /* ProfileAppointment.swift in Sources */,
+				PR0002000000000000000005 /* ProfileRepository.swift in Sources */,
+				PR0002000000000000000006 /* GetProfileUseCase.swift in Sources */,
+				PR0002000000000000000007 /* ProfileError.swift in Sources */,
+				PR0002000000000000000008 /* ProfileDetailResponseDTO.swift in Sources */,
+				PR0002000000000000000009 /* ProfileEndpoint.swift in Sources */,
+				PR000200000000000000000A /* ProfileRemoteDataSource.swift in Sources */,
+				PR000200000000000000000B /* ProfileMapper.swift in Sources */,
+				PR000200000000000000000C /* ProfileErrorMapper.swift in Sources */,
+				PR000200000000000000000D /* ProfileMockDataSource.swift in Sources */,
+				PR000200000000000000000E /* ProfileRepositoryImpl.swift in Sources */,
 				WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */,
 				WC0002000000000000000002 /* Workshop.swift in Sources */,
 				WC0002000000000000000003 /* WorkshopRepository.swift in Sources */,
