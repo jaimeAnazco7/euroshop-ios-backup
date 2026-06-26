@@ -65,6 +65,12 @@ struct ProfileView: View {
         }
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .navigationBar)
+        .task { await viewModel.load() }
+        .overlay {
+            if viewModel.isLoading, viewModel.profile == nil {
+                ProgressView("Cargando perfil…")
+            }
+        }
     }
 
     private var backButton: some View {
@@ -111,6 +117,14 @@ struct ProfileView: View {
                 .font(theme.typography.title2)
                 .fontWeight(.bold)
                 .foregroundStyle(FigmaColor.name)
+
+            if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+                    .font(theme.typography.bodySmall)
+                    .foregroundStyle(theme.colors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+            }
 
             profilePagerDots
         }
