@@ -346,6 +346,9 @@ struct HomeDashboardView: View {
         let isOn = viewModel.selectedMainTabIndex == index
         return Button {
             viewModel.selectedMainTabIndex = index
+            if index == 2 {
+                router.push(.store)
+            }
         } label: {
             Image(asset)
                 .resizable()

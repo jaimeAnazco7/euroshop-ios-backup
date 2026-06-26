@@ -25,6 +25,7 @@ final class DependencyContainer: Sendable {
     let authRepository: AuthRepository
     let mastersRepository: MastersRepository
     let vehicleRepository: VehicleRepository
+    let accessoryRepository: AccessoryRepository
     let couponRepository: CouponRepository
     let promotionRepository: PromotionRepository
   
@@ -61,6 +62,11 @@ final class DependencyContainer: Sendable {
         mastersRepository = MastersRepositoryImpl(remoteDataSource: mastersDataSource)
       
         vehicleRepository = VehicleRepositoryImpl()
+
+        let accessoriesRemoteDataSource = AccessoriesRemoteDataSource(api: apiClient)
+        accessoryRepository = AccessoryRepositoryImpl(
+            remoteDataSource: accessoriesRemoteDataSource
+        )
 
         let couponsRemoteDataSource = CouponsRemoteDataSource(api: apiClient)
         couponRepository = CouponRepositoryImpl(remoteDataSource: couponsRemoteDataSource)
@@ -165,6 +171,47 @@ final class DependencyContainer: Sendable {
         PromotionsBenefitsViewModel.make(
             promotionRepository: promotionRepository,
             vehicleRepository: PromotionVehicleRepositoryImpl()
+        )
+    }
+
+    func makeStoreViewModel() -> StoreViewModel {
+        StoreViewModel.make(repository: accessoryRepository)
+    }
+
+    func makeStoreAccessoryDetailViewModel(accessoryId: String) -> StoreAccessoryDetailViewModel {
+        StoreAccessoryDetailViewModel.make(accessoryId: accessoryId, repository: accessoryRepository)
+    }
+
+    func makeStoreCheckoutSummaryViewModel(accessoryId: String) -> StoreCheckoutSummaryViewModel {
+        StoreCheckoutSummaryViewModel.make(
+            accessoryId: accessoryId,
+            accessoryRepository: accessoryRepository,
+            couponRepository: couponRepository
+        )
+    }
+
+    func makeStoreCheckoutViewModel(
+        accessoryId: String,
+        discountCode: String,
+        appliedDiscount: Double
+    ) -> StoreCheckoutViewModel {
+        StoreCheckoutViewModel.make(
+            accessoryId: accessoryId,
+            discountCode: discountCode,
+            appliedDiscount: appliedDiscount
+        )
+    }
+
+    func makeStoreCheckoutResultViewModel(
+        accessoryId: String,
+        appliedDiscount: Double,
+        outcome: StorePaymentResult
+    ) -> StoreCheckoutResultViewModel {
+        StoreCheckoutResultViewModel.make(
+            accessoryId: accessoryId,
+            appliedDiscount: appliedDiscount,
+            outcome: outcome,
+            repository: accessoryRepository
         )
     }
 

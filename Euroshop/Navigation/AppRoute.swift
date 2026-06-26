@@ -13,6 +13,11 @@ enum AppRoute: Hashable {
     case appointmentHistoryDetailExpanded(detail: AppointmentHistoryDetail)
     case profile
     case promotions
+    case store
+    case storeAccessoryDetail(accessoryId: String)
+    case storeCheckoutSummary(accessoryId: String)
+    case storeCheckout(accessoryId: String, discountCode: String, appliedDiscount: Double)
+    case storeCheckoutResult(accessoryId: String, appliedDiscount: Double, outcome: StorePaymentResult)
     case discounts
     case help
     case settings
