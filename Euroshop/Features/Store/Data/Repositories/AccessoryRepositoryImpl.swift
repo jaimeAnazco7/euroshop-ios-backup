@@ -4,21 +4,18 @@ import Networking
 final class AccessoryRepositoryImpl: AccessoryRepository, @unchecked Sendable {
     private let remoteDataSource: (any AccessoriesRemoteDataSourceProtocol)?
     private let mockDataSource: AccessoryMockDataSource
-    private let assetsBaseURL: URL?
 
     private let firstPage = 1
     private let pageSize = 50
 
-    init(remoteDataSource: any AccessoriesRemoteDataSourceProtocol, assetsBaseURL: URL) {
+    init(remoteDataSource: any AccessoriesRemoteDataSourceProtocol) {
         self.remoteDataSource = remoteDataSource
         self.mockDataSource = AccessoryMockDataSource()
-        self.assetsBaseURL = AccessoryMapper.assetsBaseURL(from: assetsBaseURL)
     }
 
     private init(mockOnly: Bool) {
         self.remoteDataSource = nil
         self.mockDataSource = AccessoryMockDataSource()
-        self.assetsBaseURL = nil
         _ = mockOnly
     }
 
@@ -57,9 +54,7 @@ final class AccessoryRepositoryImpl: AccessoryRepository, @unchecked Sendable {
                 pageSize: pageSize,
                 filter: filter
             )
-            return (response.items ?? []).compactMap {
-                AccessoryMapper.toDomain($0, assetsBaseURL: assetsBaseURL)
-            }
+            return (response.items ?? []).compactMap { AccessoryMapper.toDomain($0) }
         } catch let error as NetworkError {
             throw AccessoriesErrorMapper.map(error)
         }

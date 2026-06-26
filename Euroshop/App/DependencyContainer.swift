@@ -65,8 +65,7 @@ final class DependencyContainer: Sendable {
 
         let accessoriesRemoteDataSource = AccessoriesRemoteDataSource(api: apiClient)
         accessoryRepository = AccessoryRepositoryImpl(
-            remoteDataSource: accessoriesRemoteDataSource,
-            assetsBaseURL: appConfigurationProvider.baseUrlApi
+            remoteDataSource: accessoriesRemoteDataSource
         )
 
         let couponsRemoteDataSource = CouponsRemoteDataSource(api: apiClient)

@@ -21,8 +21,8 @@ final class AccessoryMockDataSource: @unchecked Sendable {
             currencyLabel: "PEN",
             brandLabel: "Euroshop",
             modelLabel: "CX-5",
-            imageURL: nil,
-            imageURLs: [],
+            imagePath: nil,
+            imagePaths: [],
             categoryLabels: ["Llantas"],
             isInStock: true
         )
@@ -39,8 +39,8 @@ final class AccessoryMockDataSource: @unchecked Sendable {
             currencyLabel: "PEN",
             brandLabel: "Euroshop",
             modelLabel: nil,
-            imageURL: nil,
-            imageURLs: [],
+            imagePath: nil,
+            imagePaths: [],
             categoryLabels: ["Llantas"],
             isInStock: true
         )

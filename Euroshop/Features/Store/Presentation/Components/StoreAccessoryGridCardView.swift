@@ -88,7 +88,7 @@ struct StoreAccessoryGridCardView: View {
 
     @ViewBuilder
     private var accessoryImage: some View {
-        if let imageURL = accessory.imageURL {
+        if let imageURL = StoreRemoteImageURL.url(from: accessory.imagePath) {
             AsyncImage(url: imageURL) { phase in
                 switch phase {
                 case .success(let image):

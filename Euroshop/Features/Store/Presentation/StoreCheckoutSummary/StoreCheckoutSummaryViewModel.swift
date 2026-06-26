@@ -97,10 +97,10 @@ final class StoreCheckoutSummaryViewModel {
     }
 
     var productImageURL: URL? {
-        if let imageURL = accessory?.imageURL {
-            return imageURL
+        if let url = StoreRemoteImageURL.url(from: accessory?.imagePath) {
+            return url
         }
-        return accessory?.imageURLs.first
+        return accessory?.imagePaths.compactMap { StoreRemoteImageURL.url(from: $0) }.first
     }
 
     var subtotalAmount: Double {

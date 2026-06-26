@@ -52,8 +52,10 @@ final class StoreAccessoryDetailViewModel {
     var galleryItems: [GalleryItem] {
         guard let accessory else { return [] }
 
-        if !accessory.imageURLs.isEmpty {
-            return accessory.imageURLs.map { .remote($0) }
+        if !accessory.imagePaths.isEmpty {
+            return accessory.imagePaths.compactMap { path in
+                StoreRemoteImageURL.url(from: path).map { .remote($0) }
+            }
         }
 
         return AccessoryMockDefaults.detailGalleryAssetNames

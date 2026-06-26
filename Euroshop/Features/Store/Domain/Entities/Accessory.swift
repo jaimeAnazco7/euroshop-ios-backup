@@ -10,9 +10,10 @@ struct Accessory: Identifiable, Hashable, Sendable {
     let currencyLabel: String?
     let brandLabel: String?
     let modelLabel: String?
-    let imageURL: URL?
-    /// All gallery images (primary first). From API `imagenes[]`.
-    let imageURLs: [URL]
+    /// Raw `urlImagen` / gallery path from API (not prefixed in Data until backend confirms format).
+    let imagePath: String?
+    /// All gallery image paths (primary first). From API `imagenes[]`.
+    let imagePaths: [String]
     let categoryLabels: [String]
     let isInStock: Bool
 }
