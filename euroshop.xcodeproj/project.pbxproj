@@ -172,6 +172,19 @@
 		PR000200000000000000000C /* ProfileErrorMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000C /* ProfileErrorMapper.swift */; };
 		PR000200000000000000000D /* ProfileMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000D /* ProfileMockDataSource.swift */; };
 		PR000200000000000000000E /* ProfileRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000E /* ProfileRepositoryImpl.swift */; };
+		PR000200000000000000000F /* ProfileCatalogItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000000F /* ProfileCatalogItem.swift */; };
+		PR0002000000000000000010 /* ProfileUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000010 /* ProfileUpdate.swift */; };
+		PR0002000000000000000011 /* UpdateProfileRequestDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000011 /* UpdateProfileRequestDTO.swift */; };
+		PR0002000000000000000012 /* AddressEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000012 /* AddressEndpoint.swift */; };
+		PR0002000000000000000013 /* AddressRemoteDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000013 /* AddressRemoteDataSource.swift */; };
+		PR0002000000000000000014 /* LocationMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000014 /* LocationMapper.swift */; };
+		PR0002000000000000000015 /* AddressRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000015 /* AddressRepository.swift */; };
+		PR0002000000000000000016 /* AddressRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000016 /* AddressRepositoryImpl.swift */; };
+		PR0002000000000000000017 /* UpdateProfileUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000017 /* UpdateProfileUseCase.swift */; };
+		PR0002000000000000000018 /* GetLocationCatalogUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000018 /* GetLocationCatalogUseCase.swift */; };
+		PR0002000000000000000019 /* EditProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR0001000000000000000019 /* EditProfileView.swift */; };
+		PR000200000000000000001A /* EditProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000001A /* EditProfileViewModel.swift */; };
+		PR000200000000000000001B /* ProfileCatalogItem+DropdownOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = PR000100000000000000001B /* ProfileCatalogItem+DropdownOption.swift */; };
 		CP0002000000000000000001 /* Coupon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000001 /* Coupon.swift */; };
 		CP0002000000000000000002 /* CouponListTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000002 /* CouponListTab.swift */; };
 		CP0002000000000000000003 /* Coupon+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP0001000000000000000003 /* Coupon+Formatting.swift */; };
@@ -376,6 +389,19 @@
 		PR000100000000000000000C /* ProfileErrorMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileErrorMapper.swift; sourceTree = "<group>"; };
 		PR000100000000000000000D /* ProfileMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileMockDataSource.swift; sourceTree = "<group>"; };
 		PR000100000000000000000E /* ProfileRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRepositoryImpl.swift; sourceTree = "<group>"; };
+		PR000100000000000000000F /* ProfileCatalogItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCatalogItem.swift; sourceTree = "<group>"; };
+		PR0001000000000000000010 /* ProfileUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileUpdate.swift; sourceTree = "<group>"; };
+		PR0001000000000000000011 /* UpdateProfileRequestDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateProfileRequestDTO.swift; sourceTree = "<group>"; };
+		PR0001000000000000000012 /* AddressEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressEndpoint.swift; sourceTree = "<group>"; };
+		PR0001000000000000000013 /* AddressRemoteDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressRemoteDataSource.swift; sourceTree = "<group>"; };
+		PR0001000000000000000014 /* LocationMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationMapper.swift; sourceTree = "<group>"; };
+		PR0001000000000000000015 /* AddressRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressRepository.swift; sourceTree = "<group>"; };
+		PR0001000000000000000016 /* AddressRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressRepositoryImpl.swift; sourceTree = "<group>"; };
+		PR0001000000000000000017 /* UpdateProfileUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateProfileUseCase.swift; sourceTree = "<group>"; };
+		PR0001000000000000000018 /* GetLocationCatalogUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetLocationCatalogUseCase.swift; sourceTree = "<group>"; };
+		PR0001000000000000000019 /* EditProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileView.swift; sourceTree = "<group>"; };
+		PR000100000000000000001A /* EditProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileViewModel.swift; sourceTree = "<group>"; };
+		PR000100000000000000001B /* ProfileCatalogItem+DropdownOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileCatalogItem+DropdownOption.swift"; sourceTree = "<group>"; };
 		CP0001000000000000000001 /* Coupon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coupon.swift; sourceTree = "<group>"; };
 		CP0001000000000000000002 /* CouponListTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponListTab.swift; sourceTree = "<group>"; };
 		CP0001000000000000000003 /* Coupon+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Coupon+Formatting.swift"; sourceTree = "<group>"; };
@@ -1524,63 +1550,68 @@
 		BA0003000000000000000028 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
-				PR0003000000000000000001 /* Data */,
+				PRF0010000000000000000001 /* Data */,
 				BA0003000000000000000029 /* Domain */,
 				BA000300000000000000002A /* Presentation */,
 			);
 			path = Profile;
 			sourceTree = "<group>";
 		};
-		PR0003000000000000000001 /* Data */ = {
+		PRF0010000000000000000001 /* Data */ = {
 			isa = PBXGroup;
 			children = (
-				PR0003000000000000000002 /* DataSources */,
-				PR0003000000000000000003 /* DTOs */,
-				PR0003000000000000000004 /* Mappers */,
-				PR0003000000000000000005 /* Repositories */,
+				PRF0010000000000000000002 /* DataSources */,
+				PRF0010000000000000000003 /* DTOs */,
+				PRF0010000000000000000004 /* Mappers */,
+				PRF0010000000000000000005 /* Repositories */,
 			);
 			path = Data;
 			sourceTree = "<group>";
 		};
-		PR0003000000000000000002 /* DataSources */ = {
+		PRF0010000000000000000002 /* DataSources */ = {
 			isa = PBXGroup;
 			children = (
 				PR000100000000000000000D /* ProfileMockDataSource.swift */,
-				PR0003000000000000000006 /* Remote */,
+				PRF0010000000000000000006 /* Remote */,
 			);
 			path = DataSources;
 			sourceTree = "<group>";
 		};
-		PR0003000000000000000003 /* DTOs */ = {
+		PRF0010000000000000000003 /* DTOs */ = {
 			isa = PBXGroup;
 			children = (
 				PR0001000000000000000008 /* ProfileDetailResponseDTO.swift */,
+				PR0001000000000000000011 /* UpdateProfileRequestDTO.swift */,
 			);
 			path = DTOs;
 			sourceTree = "<group>";
 		};
-		PR0003000000000000000004 /* Mappers */ = {
+		PRF0010000000000000000004 /* Mappers */ = {
 			isa = PBXGroup;
 			children = (
 				PR000100000000000000000B /* ProfileMapper.swift */,
 				PR000100000000000000000C /* ProfileErrorMapper.swift */,
+				PR0001000000000000000014 /* LocationMapper.swift */,
 			);
 			path = Mappers;
 			sourceTree = "<group>";
 		};
-		PR0003000000000000000005 /* Repositories */ = {
+		PRF0010000000000000000005 /* Repositories */ = {
 			isa = PBXGroup;
 			children = (
 				PR000100000000000000000E /* ProfileRepositoryImpl.swift */,
+				PR0001000000000000000016 /* AddressRepositoryImpl.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
 		};
-		PR0003000000000000000006 /* Remote */ = {
+		PRF0010000000000000000006 /* Remote */ = {
 			isa = PBXGroup;
 			children = (
 				PR0001000000000000000009 /* ProfileEndpoint.swift */,
 				PR000100000000000000000A /* ProfileRemoteDataSource.swift */,
+				PR0001000000000000000012 /* AddressEndpoint.swift */,
+				PR0001000000000000000013 /* AddressRemoteDataSource.swift */,
 			);
 			path = Remote;
 			sourceTree = "<group>";
@@ -1589,9 +1620,9 @@
 			isa = PBXGroup;
 			children = (
 				BA000300000000000000002B /* Entities */,
-				PR0003000000000000000007 /* Repositories */,
-				PR0003000000000000000008 /* UseCases */,
-				PR0003000000000000000009 /* Errors */,
+				PRF0010000000000000000007 /* Repositories */,
+				PRF0010000000000000000008 /* UseCases */,
+				PRF0010000000000000000009 /* Errors */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -1601,8 +1632,27 @@
 			children = (
 				BA0001000000000000000025 /* ProfileView.swift */,
 				BA0001000000000000000026 /* ProfileViewModel.swift */,
+				PRF0030000000000000000001 /* EditProfile */,
+				PRF0030000000000000000002 /* Mappers */,
 			);
 			path = Presentation;
+			sourceTree = "<group>";
+		};
+		PRF0030000000000000000001 /* EditProfile */ = {
+			isa = PBXGroup;
+			children = (
+				PR0001000000000000000019 /* EditProfileView.swift */,
+				PR000100000000000000001A /* EditProfileViewModel.swift */,
+			);
+			path = EditProfile;
+			sourceTree = "<group>";
+		};
+		PRF0030000000000000000002 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				PR000100000000000000001B /* ProfileCatalogItem+DropdownOption.swift */,
+			);
+			path = Mappers;
 			sourceTree = "<group>";
 		};
 		BA000300000000000000002B /* Entities */ = {
@@ -1612,28 +1662,33 @@
 				PR0001000000000000000002 /* Profile+Formatting.swift */,
 				PR0001000000000000000003 /* ProfileVehicle.swift */,
 				PR0001000000000000000004 /* ProfileAppointment.swift */,
+				PR000100000000000000000F /* ProfileCatalogItem.swift */,
+				PR0001000000000000000010 /* ProfileUpdate.swift */,
 				BA0001000000000000000024 /* ProfileNotificationPreference.swift */,
 			);
 			path = Entities;
 			sourceTree = "<group>";
 		};
-		PR0003000000000000000007 /* Repositories */ = {
+		PRF0010000000000000000007 /* Repositories */ = {
 			isa = PBXGroup;
 			children = (
 				PR0001000000000000000005 /* ProfileRepository.swift */,
+				PR0001000000000000000015 /* AddressRepository.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
 		};
-		PR0003000000000000000008 /* UseCases */ = {
+		PRF0010000000000000000008 /* UseCases */ = {
 			isa = PBXGroup;
 			children = (
 				PR0001000000000000000006 /* GetProfileUseCase.swift */,
+				PR0001000000000000000017 /* UpdateProfileUseCase.swift */,
+				PR0001000000000000000018 /* GetLocationCatalogUseCase.swift */,
 			);
 			path = UseCases;
 			sourceTree = "<group>";
 		};
-		PR0003000000000000000009 /* Errors */ = {
+		PRF0010000000000000000009 /* Errors */ = {
 			isa = PBXGroup;
 			children = (
 				PR0001000000000000000007 /* ProfileError.swift */,
@@ -2038,6 +2093,19 @@
 				PR000200000000000000000C /* ProfileErrorMapper.swift in Sources */,
 				PR000200000000000000000D /* ProfileMockDataSource.swift in Sources */,
 				PR000200000000000000000E /* ProfileRepositoryImpl.swift in Sources */,
+				PR000200000000000000000F /* ProfileCatalogItem.swift in Sources */,
+				PR0002000000000000000010 /* ProfileUpdate.swift in Sources */,
+				PR0002000000000000000011 /* UpdateProfileRequestDTO.swift in Sources */,
+				PR0002000000000000000012 /* AddressEndpoint.swift in Sources */,
+				PR0002000000000000000013 /* AddressRemoteDataSource.swift in Sources */,
+				PR0002000000000000000014 /* LocationMapper.swift in Sources */,
+				PR0002000000000000000015 /* AddressRepository.swift in Sources */,
+				PR0002000000000000000016 /* AddressRepositoryImpl.swift in Sources */,
+				PR0002000000000000000017 /* UpdateProfileUseCase.swift in Sources */,
+				PR0002000000000000000018 /* GetLocationCatalogUseCase.swift in Sources */,
+				PR0002000000000000000019 /* EditProfileView.swift in Sources */,
+				PR000200000000000000001A /* EditProfileViewModel.swift in Sources */,
+				PR000200000000000000001B /* ProfileCatalogItem+DropdownOption.swift in Sources */,
 				WC0002000000000000000001 /* WorkshopServiceCategory.swift in Sources */,
 				WC0002000000000000000002 /* Workshop.swift in Sources */,
 				WC0002000000000000000003 /* WorkshopRepository.swift in Sources */,

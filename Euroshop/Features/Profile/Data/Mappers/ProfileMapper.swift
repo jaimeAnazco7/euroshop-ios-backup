@@ -14,13 +14,40 @@ enum ProfileMapper {
             additionalName: trimmedOrNil(dto.additionalName),
             paternalLastName: trimmedOrNil(dto.paternalLastName),
             maternalLastName: trimmedOrNil(dto.maternalLastName),
+            gender: mapCatalogItem(dto.gender),
+            birthDate: parseDate(dto.birthDate),
             email: trimmedOrNil(dto.email),
             phone: trimmedOrNil(dto.phone),
             address: trimmedOrNil(dto.address),
             documentNumber: trimmedOrNil(dto.documentNumber),
+            department: mapCatalogItem(dto.department),
+            province: mapCatalogItem(dto.province),
+            district: mapCatalogItem(dto.district),
             vehicles: vehicles,
             appointments: appointments
         )
+    }
+
+    static func toUpdateDTO(_ update: ProfileUpdate) -> UpdateProfileRequestDTO {
+        UpdateProfileRequestDTO(
+            firstName: trimmedOrNil(update.firstName),
+            additionalName: trimmedOrNil(update.additionalName),
+            paternalLastName: trimmedOrNil(update.paternalLastName),
+            maternalLastName: trimmedOrNil(update.maternalLastName),
+            genderId: trimmedOrNil(update.genderId),
+            birthDate: formatDate(update.birthDate),
+            email: trimmedOrNil(update.email),
+            phone: trimmedOrNil(update.phone),
+            address: trimmedOrNil(update.address),
+            districtId: trimmedOrNil(update.districtId),
+            provinceId: trimmedOrNil(update.provinceId),
+            departmentId: trimmedOrNil(update.departmentId)
+        )
+    }
+
+    private static func mapCatalogItem(_ dto: ProfileCatalogItemResponseDTO?) -> ProfileCatalogItem? {
+        guard let dto else { return nil }
+        return LocationMapper.toDomain(dto)
     }
 
     private static func mapVehicle(_ dto: ProfileVehicleResponseDTO) -> ProfileVehicle? {
@@ -50,6 +77,13 @@ enum ProfileMapper {
         guard let value else { return nil }
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : trimmed
+    }
+
+    private static func formatDate(_ date: Date?) -> String? {
+        guard let date else { return nil }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter.string(from: date)
     }
 
     private static func parseDate(_ value: String?) -> Date? {

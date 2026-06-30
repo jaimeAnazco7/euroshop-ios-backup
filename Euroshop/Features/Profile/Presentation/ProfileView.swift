@@ -31,19 +31,6 @@ struct ProfileView: View {
         static let toggleKnob: CGFloat = 24
     }
 
-    /// Figma tokens (L-06).
-    private enum FigmaColor {
-        static let name = Color(hex: "#28303F")
-        static let cardTitle = Color(hex: "#101828")
-        static let cardSubtitle = Color(hex: "#6A7282")
-        static let rowIconBackground = Color(hex: "#F0F0F0")
-        static let rowDivider = Color(hex: "#F3F4F6")
-        static let toggleOnTrack = Color(hex: "#151B27")
-        static let toggleOffTrack = Color(hex: "#D1D5DC")
-        static let inactiveDot = Color(hex: "#DDE2E5")
-        static let activeDot = Color(hex: "#0C0E10")
-    }
-
     var body: some View {
         ZStack(alignment: .topLeading) {
             theme.colors.background
@@ -116,7 +103,7 @@ struct ProfileView: View {
             Text(viewModel.displayName)
                 .font(theme.typography.title2)
                 .fontWeight(.bold)
-                .foregroundStyle(FigmaColor.name)
+                .foregroundStyle(theme.colors.textPrimary)
 
             if let errorMessage = viewModel.errorMessage {
                 Text(errorMessage)
@@ -124,6 +111,29 @@ struct ProfileView: View {
                     .foregroundStyle(theme.colors.textSecondary)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
+            }
+
+            if let profile = viewModel.profile {
+                NavigationLink {
+                    EditProfileView(
+                        viewModel: DependencyContainer.shared.makeEditProfileViewModel(profile: profile),
+                        onSaved: {
+                            Task { await viewModel.load() }
+                        }
+                    )
+                } label: {
+                    Text("Editar perfil")
+                        .font(theme.typography.bodyMedium)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(theme.colors.dark.base)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 10)
+                        .background(theme.colors.surface)
+                        .clipShape(Capsule())
+                        .shadow(color: Color.black.opacity(0.08), radius: 6, x: 0, y: 2)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Editar perfil")
             }
 
             profilePagerDots
@@ -139,11 +149,11 @@ struct ProfileView: View {
                 .scaledToFill()
         } else {
             Circle()
-                .fill(FigmaColor.rowIconBackground)
+                .fill(theme.colors.surfaceVariant)
                 .overlay {
                     Image(systemName: "person.fill")
                         .font(.system(size: 44))
-                        .foregroundStyle(FigmaColor.cardSubtitle)
+                        .foregroundStyle(theme.colors.textSecondary)
                 }
         }
     }
@@ -156,11 +166,11 @@ struct ProfileView: View {
                     .renderingMode(.template)
                     .scaledToFit()
                     .frame(width: 16, height: 16)
-                    .foregroundStyle(FigmaColor.name)
+                    .foregroundStyle(theme.colors.textPrimary)
             } else {
                 Image(systemName: "camera.fill")
                     .font(.system(size: 14))
-                    .foregroundStyle(FigmaColor.name)
+                    .foregroundStyle(theme.colors.textPrimary)
             }
         }
         .frame(width: Metrics.cameraButtonSize, height: Metrics.cameraButtonSize)
@@ -173,13 +183,13 @@ struct ProfileView: View {
     private var profilePagerDots: some View {
         HStack(spacing: 4) {
             Capsule()
-                .fill(FigmaColor.activeDot)
+                .fill(theme.colors.dark.darkest)
                 .frame(width: 32, height: 6)
             Capsule()
-                .fill(FigmaColor.inactiveDot)
+                .fill(theme.colors.grey.light)
                 .frame(width: 14, height: 6)
             Capsule()
-                .fill(FigmaColor.inactiveDot)
+                .fill(theme.colors.grey.light)
                 .frame(width: 14, height: 6)
         }
     }
@@ -189,18 +199,18 @@ struct ProfileView: View {
             Text("Preferencias de notificaciones")
                 .font(theme.typography.bodyLarge)
                 .fontWeight(.bold)
-                .foregroundStyle(FigmaColor.cardTitle)
+                .foregroundStyle(theme.colors.dark.darkest)
 
             Text("Personaliza qué tipo de notificaciones deseas recibir")
                 .font(theme.typography.bodySmall)
-                .foregroundStyle(FigmaColor.cardSubtitle)
+                .foregroundStyle(theme.colors.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(spacing: 0) {
                 ForEach(Array(ProfileNotificationPreference.allCases.enumerated()), id: \.element.id) { index, preference in
                     if index > 0 {
                         Divider()
-                            .overlay(FigmaColor.rowDivider)
+                            .overlay(theme.colors.divider)
                     }
                     notificationRow(preference)
                 }
@@ -221,10 +231,10 @@ struct ProfileView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(preference.title)
                     .font(theme.typography.bodyLarge)
-                    .foregroundStyle(FigmaColor.cardTitle)
+                    .foregroundStyle(theme.colors.dark.darkest)
                 Text(preference.subtitle)
                     .font(theme.typography.bodySmall)
-                    .foregroundStyle(FigmaColor.cardSubtitle)
+                    .foregroundStyle(theme.colors.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 8)
@@ -236,7 +246,7 @@ struct ProfileView: View {
     private func rowIcon(for preference: ProfileNotificationPreference) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(FigmaColor.rowIconBackground)
+                .fill(theme.colors.surfaceVariant)
                 .frame(width: Metrics.rowIconBoxWidth, height: Metrics.rowIconBoxHeight)
 
             if UIImage(named: preference.iconAssetName) != nil {
@@ -245,11 +255,11 @@ struct ProfileView: View {
                     .renderingMode(.template)
                     .scaledToFit()
                     .frame(width: 20, height: 20)
-                    .foregroundStyle(FigmaColor.name)
+                    .foregroundStyle(theme.colors.textPrimary)
             } else {
                 Image(systemName: systemSymbol(for: preference))
                     .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(FigmaColor.name)
+                    .foregroundStyle(theme.colors.textPrimary)
             }
         }
     }
@@ -275,7 +285,7 @@ struct ProfileView: View {
         } label: {
             ZStack(alignment: isOn.wrappedValue ? .trailing : .leading) {
                 Capsule()
-                    .fill(isOn.wrappedValue ? FigmaColor.toggleOnTrack : FigmaColor.toggleOffTrack)
+                    .fill(isOn.wrappedValue ? theme.colors.dark.darkest : theme.colors.grey.base)
                     .frame(width: Metrics.toggleWidth, height: Metrics.toggleHeight)
                 Circle()
                     .fill(theme.colors.surface)

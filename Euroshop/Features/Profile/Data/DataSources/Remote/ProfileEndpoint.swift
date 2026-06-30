@@ -3,6 +3,7 @@ import Networking
 
 enum ProfileEndpoint {
     case profile
+    case updateUser(UpdateProfileRequestDTO)
 }
 
 extension ProfileEndpoint: Endpoint {
@@ -10,11 +11,18 @@ extension ProfileEndpoint: Endpoint {
         switch self {
         case .profile:
             return "/me/perfil"
+        case .updateUser:
+            return "/me/usuario"
         }
     }
 
     var method: HTTPMethod {
-        .GET
+        switch self {
+        case .profile:
+            return .GET
+        case .updateUser:
+            return .PUT
+        }
     }
 
     var headers: [String: String]? {
@@ -26,7 +34,12 @@ extension ProfileEndpoint: Endpoint {
     }
 
     var body: (any Encodable)? {
-        nil
+        switch self {
+        case .profile:
+            return nil
+        case .updateUser(let body):
+            return body
+        }
     }
 
     var requiresAuth: Bool {

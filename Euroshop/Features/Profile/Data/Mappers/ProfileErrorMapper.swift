@@ -1,7 +1,10 @@
 import Networking
 
 enum ProfileErrorMapper {
-    static func map(_ error: NetworkError) -> ProfileError {
+    static func map(
+        _ error: NetworkError,
+        fallbackMessage: String = "No se pudo completar la operación."
+    ) -> ProfileError {
         switch error {
         case .unathorized, .forbidden:
             return .unauthorized
@@ -11,9 +14,9 @@ enum ProfileErrorMapper {
             return .networkUnavailable
         case .api(let apiError):
             let message = apiError.message?.trimmingCharacters(in: .whitespacesAndNewlines)
-            return .unknown(message?.isEmpty == false ? message! : "No se pudo cargar el perfil.")
+            return .unknown(message?.isEmpty == false ? message! : fallbackMessage)
         default:
-            return .unknown("No se pudo cargar el perfil.")
+            return .unknown(fallbackMessage)
         }
     }
 }

@@ -27,6 +27,28 @@ final class ProfileRepositoryImpl: ProfileRepository, @unchecked Sendable {
         return await mockDataSource.fetchProfile()
     }
 
+    func updateProfile(_ update: ProfileUpdate) async throws {
+        if let remoteDataSource {
+            return try await updateOnRemote(remoteDataSource, update: update)
+        }
+        await mockDataSource.updateProfile(update)
+    }
+
+    private func updateOnRemote(
+        _ remote: any ProfileRemoteDataSourceProtocol,
+        update: ProfileUpdate
+    ) async throws {
+        do {
+            let request = ProfileMapper.toUpdateDTO(update)
+            let success = try await remote.updateProfile(request: request)
+            guard success else {
+                throw ProfileError.unknown("No se pudo actualizar el perfil.")
+            }
+        } catch let error as NetworkError {
+            throw ProfileErrorMapper.map(error, fallbackMessage: "No se pudo actualizar el perfil.")
+        }
+    }
+
     private func fetchFromRemote(
         _ remote: any ProfileRemoteDataSourceProtocol
     ) async throws -> Profile {
@@ -37,7 +59,7 @@ final class ProfileRepositoryImpl: ProfileRepository, @unchecked Sendable {
             }
             return profile
         } catch let error as NetworkError {
-            throw ProfileErrorMapper.map(error)
+            throw ProfileErrorMapper.map(error, fallbackMessage: "No se pudo cargar el perfil.")
         }
     }
 }
