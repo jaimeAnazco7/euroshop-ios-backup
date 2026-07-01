@@ -124,6 +124,32 @@ struct RootView: View {
             PromotionsBenefitsView(
                 viewModel: DependencyContainer.shared.makePromotionsBenefitsViewModel()
             )
+        case .store:
+            StoreView(viewModel: DependencyContainer.shared.makeStoreViewModel())
+        case .storeAccessoryDetail(let accessoryId):
+            StoreAccessoryDetailView(
+                viewModel: DependencyContainer.shared.makeStoreAccessoryDetailViewModel(accessoryId: accessoryId)
+            )
+        case .storeCheckoutSummary(let accessoryId):
+            StoreCheckoutSummaryView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutSummaryViewModel(accessoryId: accessoryId)
+            )
+        case .storeCheckout(let accessoryId, let discountCode, let appliedDiscount):
+            StoreCheckoutView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutViewModel(
+                    accessoryId: accessoryId,
+                    discountCode: discountCode,
+                    appliedDiscount: appliedDiscount
+                )
+            )
+        case .storeCheckoutResult(let accessoryId, let appliedDiscount, let outcome):
+            StoreCheckoutResultView(
+                viewModel: DependencyContainer.shared.makeStoreCheckoutResultViewModel(
+                    accessoryId: accessoryId,
+                    appliedDiscount: appliedDiscount,
+                    outcome: outcome
+                )
+            )
         case .discounts:
             MyCouponsView(
                 viewModel: DependencyContainer.shared.makeMyCouponsViewModel()

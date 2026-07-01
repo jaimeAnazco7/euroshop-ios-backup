@@ -197,6 +197,47 @@
 		CP000200000000000000000A /* CouponCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000A /* CouponCardView.swift */; };
 		CP000200000000000000000B /* MyCouponsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000B /* MyCouponsView.swift */; };
 		CP000200000000000000000C /* MyCouponsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000C /* MyCouponsViewModel.swift */; };
+		ST0002000000000000000001 /* AccessoryDetailResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000001 /* AccessoryDetailResponseDTO.swift */; };
+		ST0002000000000000000002 /* AccessoryPagedResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000002 /* AccessoryPagedResponseDTO.swift */; };
+		ST0002000000000000000003 /* AccessoriesEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000003 /* AccessoriesEndpoint.swift */; };
+		ST0002000000000000000004 /* AccessoriesRemoteDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000004 /* AccessoriesRemoteDataSource.swift */; };
+		ST0002000000000000000005 /* AccessoryMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000005 /* AccessoryMapper.swift */; };
+		ST0002000000000000000006 /* AccessoriesErrorMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000006 /* AccessoriesErrorMapper.swift */; };
+		ST0002000000000000000007 /* AccessoryMockDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000007 /* AccessoryMockDefaults.swift */; };
+		ST0002000000000000000008 /* AccessoryMockDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000008 /* AccessoryMockDataSource.swift */; };
+		ST0002000000000000000009 /* AccessoryRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000009 /* AccessoryRepositoryImpl.swift */; };
+		ST000200000000000000000A /* AccessoriesError.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000A /* AccessoriesError.swift */; };
+		ST000200000000000000000B /* Accessory.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000B /* Accessory.swift */; };
+		ST000200000000000000000C /* AccessoryListFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000C /* AccessoryListFilter.swift */; };
+		ST000200000000000000000D /* Accessory+Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000D /* Accessory+Formatting.swift */; };
+		ST000200000000000000000E /* AccessoryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000E /* AccessoryRepository.swift */; };
+		ST000200000000000000000F /* GetAccessoriesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000000F /* GetAccessoriesUseCase.swift */; };
+		ST0002000000000000000010 /* AccessoryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000010 /* AccessoryCardView.swift */; };
+		ST0002000000000000000011 /* StoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000011 /* StoreView.swift */; };
+		ST0002000000000000000012 /* StoreViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000012 /* StoreViewModel.swift */; };
+		ST0002000000000000000013 /* StoreCatalogFilterOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000013 /* StoreCatalogFilterOption.swift */; };
+		ST0002000000000000000014 /* StoreFilterChipRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000014 /* StoreFilterChipRowView.swift */; };
+		ST0002000000000000000015 /* StoreAccessoryGridCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000015 /* StoreAccessoryGridCardView.swift */; };
+		ST0002000000000000000016 /* GetAccessoryDetailUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000016 /* GetAccessoryDetailUseCase.swift */; };
+		ST0002000000000000000018 /* StoreAccessoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000018 /* StoreAccessoryDetailView.swift */; };
+		ST0002000000000000000019 /* StoreAccessoryDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000019 /* StoreAccessoryDetailViewModel.swift */; };
+		ST000200000000000000001A /* StoreAccessoryImageGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001A /* StoreAccessoryImageGalleryView.swift */; };
+		ST000200000000000000001B /* StoreCheckoutMockDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001B /* StoreCheckoutMockDefaults.swift */; };
+		ST000200000000000000001C /* StoreCheckoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001C /* StoreCheckoutView.swift */; };
+		ST000200000000000000001D /* StoreCheckoutViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001D /* StoreCheckoutViewModel.swift */; };
+		ST000200000000000000001E /* StoreCheckoutSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000001E /* StoreCheckoutSummaryView.swift */; };
+		ST0002000000000000000020 /* StorePaymentResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000020 /* StorePaymentResult.swift */; };
+		ST0002000000000000000021 /* StoreCheckoutResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000021 /* StoreCheckoutResultView.swift */; };
+		ST0002000000000000000022 /* StoreCheckoutResultViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000022 /* StoreCheckoutResultViewModel.swift */; };
+		ST0002000000000000000026 /* StoreCheckoutOrderSummaryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000026 /* StoreCheckoutOrderSummaryCardView.swift */; };
+		ST0002000000000000000027 /* StoreCheckoutBenefitTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000027 /* StoreCheckoutBenefitTab.swift */; };
+		ST0002000000000000000028 /* StoreCheckoutCouponSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000028 /* StoreCheckoutCouponSelection.swift */; };
+		ST0002000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0001000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift */; };
+		ST000200000000000000002A /* StoreCheckoutSummaryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002A /* StoreCheckoutSummaryViewModel.swift */; };
+		ST000200000000000000002B /* StoreCheckoutPromotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002B /* StoreCheckoutPromotion.swift */; };
+		ST000200000000000000002C /* StoreCheckoutPromotionCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002C /* StoreCheckoutPromotionCardView.swift */; };
+		ST000200000000000000002D /* StoreCheckoutCouponSelectedBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002D /* StoreCheckoutCouponSelectedBannerView.swift */; };
+		ST000200000000000000002E /* StoreRemoteImageURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST000100000000000000002E /* StoreRemoteImageURL.swift */; };
 		CP000200000000000000000D /* CouponDetailResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000D /* CouponDetailResponseDTO.swift */; };
 		CP000200000000000000000E /* CouponPagedResponseDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000E /* CouponPagedResponseDTO.swift */; };
 		CP000200000000000000000F /* CouponsEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP000100000000000000000F /* CouponsEndpoint.swift */; };
@@ -414,6 +455,47 @@
 		CP000100000000000000000A /* CouponCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponCardView.swift; sourceTree = "<group>"; };
 		CP000100000000000000000B /* MyCouponsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyCouponsView.swift; sourceTree = "<group>"; };
 		CP000100000000000000000C /* MyCouponsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyCouponsViewModel.swift; sourceTree = "<group>"; };
+		ST0001000000000000000001 /* AccessoryDetailResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryDetailResponseDTO.swift; sourceTree = "<group>"; };
+		ST0001000000000000000002 /* AccessoryPagedResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryPagedResponseDTO.swift; sourceTree = "<group>"; };
+		ST0001000000000000000003 /* AccessoriesEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoriesEndpoint.swift; sourceTree = "<group>"; };
+		ST0001000000000000000004 /* AccessoriesRemoteDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoriesRemoteDataSource.swift; sourceTree = "<group>"; };
+		ST0001000000000000000005 /* AccessoryMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryMapper.swift; sourceTree = "<group>"; };
+		ST0001000000000000000006 /* AccessoriesErrorMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoriesErrorMapper.swift; sourceTree = "<group>"; };
+		ST0001000000000000000007 /* AccessoryMockDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryMockDefaults.swift; sourceTree = "<group>"; };
+		ST0001000000000000000008 /* AccessoryMockDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryMockDataSource.swift; sourceTree = "<group>"; };
+		ST0001000000000000000009 /* AccessoryRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryRepositoryImpl.swift; sourceTree = "<group>"; };
+		ST000100000000000000000A /* AccessoriesError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoriesError.swift; sourceTree = "<group>"; };
+		ST000100000000000000000B /* Accessory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Accessory.swift; sourceTree = "<group>"; };
+		ST000100000000000000000C /* AccessoryListFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryListFilter.swift; sourceTree = "<group>"; };
+		ST000100000000000000000D /* Accessory+Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Accessory+Formatting.swift"; sourceTree = "<group>"; };
+		ST000100000000000000000E /* AccessoryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryRepository.swift; sourceTree = "<group>"; };
+		ST000100000000000000000F /* GetAccessoriesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAccessoriesUseCase.swift; sourceTree = "<group>"; };
+		ST0001000000000000000010 /* AccessoryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessoryCardView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000011 /* StoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000012 /* StoreViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreViewModel.swift; sourceTree = "<group>"; };
+		ST0001000000000000000013 /* StoreCatalogFilterOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCatalogFilterOption.swift; sourceTree = "<group>"; };
+		ST0001000000000000000014 /* StoreFilterChipRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreFilterChipRowView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000015 /* StoreAccessoryGridCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreAccessoryGridCardView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000016 /* GetAccessoryDetailUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAccessoryDetailUseCase.swift; sourceTree = "<group>"; };
+		ST0001000000000000000018 /* StoreAccessoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreAccessoryDetailView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000019 /* StoreAccessoryDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreAccessoryDetailViewModel.swift; sourceTree = "<group>"; };
+		ST000100000000000000001A /* StoreAccessoryImageGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreAccessoryImageGalleryView.swift; sourceTree = "<group>"; };
+		ST000100000000000000001B /* StoreCheckoutMockDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutMockDefaults.swift; sourceTree = "<group>"; };
+		ST000100000000000000001C /* StoreCheckoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutView.swift; sourceTree = "<group>"; };
+		ST000100000000000000001D /* StoreCheckoutViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutViewModel.swift; sourceTree = "<group>"; };
+		ST000100000000000000001E /* StoreCheckoutSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSummaryView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000020 /* StorePaymentResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorePaymentResult.swift; sourceTree = "<group>"; };
+		ST0001000000000000000021 /* StoreCheckoutResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutResultView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000022 /* StoreCheckoutResultViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutResultViewModel.swift; sourceTree = "<group>"; };
+		ST0001000000000000000026 /* StoreCheckoutOrderSummaryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutOrderSummaryCardView.swift; sourceTree = "<group>"; };
+		ST0001000000000000000027 /* StoreCheckoutBenefitTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutBenefitTab.swift; sourceTree = "<group>"; };
+		ST0001000000000000000028 /* StoreCheckoutCouponSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutCouponSelection.swift; sourceTree = "<group>"; };
+		ST0001000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutBenefitTabPickerView.swift; sourceTree = "<group>"; };
+		ST000100000000000000002A /* StoreCheckoutSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutSummaryViewModel.swift; sourceTree = "<group>"; };
+		ST000100000000000000002B /* StoreCheckoutPromotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutPromotion.swift; sourceTree = "<group>"; };
+		ST000100000000000000002C /* StoreCheckoutPromotionCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutPromotionCardView.swift; sourceTree = "<group>"; };
+		ST000100000000000000002D /* StoreCheckoutCouponSelectedBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreCheckoutCouponSelectedBannerView.swift; sourceTree = "<group>"; };
+		ST000100000000000000002E /* StoreRemoteImageURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreRemoteImageURL.swift; sourceTree = "<group>"; };
 		CP000100000000000000000D /* CouponDetailResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponDetailResponseDTO.swift; sourceTree = "<group>"; };
 		CP000100000000000000000E /* CouponPagedResponseDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponPagedResponseDTO.swift; sourceTree = "<group>"; };
 		CP000100000000000000000F /* CouponsEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouponsEndpoint.swift; sourceTree = "<group>"; };
@@ -701,6 +783,7 @@
 				AB0003000000000000000001 /* Appointments */,
 				AH0003000000000000000001 /* AppointmentHistory */,
 				CP0003000000000000000001 /* Coupons */,
+				ST0003000000000000000001 /* Store */,
 				HP0003000000000000000001 /* Help */,
 				PR0003000000000000000001 /* Promotions */,
 			);
@@ -1834,6 +1917,198 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
+		ST0003000000000000000001 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				ST0003000000000000000002 /* Data */,
+				ST0003000000000000000008 /* Domain */,
+				ST000300000000000000000D /* Presentation */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000002 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000007 /* AccessoryMockDefaults.swift */,
+				ST000100000000000000001B /* StoreCheckoutMockDefaults.swift */,
+				ST0003000000000000000003 /* DataSources */,
+				ST0003000000000000000006 /* DTOs */,
+				ST0003000000000000000007 /* Mappers */,
+				ST0003000000000000000005 /* Repositories */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000003 /* DataSources */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000008 /* AccessoryMockDataSource.swift */,
+				ST0003000000000000000004 /* Remote */,
+			);
+			path = DataSources;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000004 /* Remote */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000003 /* AccessoriesEndpoint.swift */,
+				ST0001000000000000000004 /* AccessoriesRemoteDataSource.swift */,
+			);
+			path = Remote;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000005 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000009 /* AccessoryRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000006 /* DTOs */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000001 /* AccessoryDetailResponseDTO.swift */,
+				ST0001000000000000000002 /* AccessoryPagedResponseDTO.swift */,
+			);
+			path = DTOs;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000007 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000005 /* AccessoryMapper.swift */,
+				ST0001000000000000000006 /* AccessoriesErrorMapper.swift */,
+			);
+			path = Mappers;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000008 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				ST0003000000000000000009 /* Entities */,
+				ST000300000000000000000A /* Errors */,
+				ST000300000000000000000B /* Repositories */,
+				ST000300000000000000000C /* UseCases */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000009 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000000B /* Accessory.swift */,
+				ST000100000000000000000C /* AccessoryListFilter.swift */,
+				ST000100000000000000000D /* Accessory+Formatting.swift */,
+				ST0001000000000000000013 /* StoreCatalogFilterOption.swift */,
+				ST0001000000000000000020 /* StorePaymentResult.swift */,
+				ST0001000000000000000027 /* StoreCheckoutBenefitTab.swift */,
+				ST0001000000000000000028 /* StoreCheckoutCouponSelection.swift */,
+				ST000100000000000000002B /* StoreCheckoutPromotion.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000A /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000000A /* AccessoriesError.swift */,
+			);
+			path = Errors;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000B /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000000E /* AccessoryRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000C /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000000F /* GetAccessoriesUseCase.swift */,
+				ST0001000000000000000016 /* GetAccessoryDetailUseCase.swift */,
+			);
+			path = UseCases;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000D /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				ST000300000000000000000F /* Components */,
+				ST000300000000000000000E /* Store */,
+				ST0003000000000000000010 /* StoreAccessoryDetail */,
+				ST0003000000000000000011 /* StoreCheckout */,
+				ST0003000000000000000013 /* StoreCheckoutSummary */,
+				ST0003000000000000000014 /* StoreCheckoutResult */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000E /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000011 /* StoreView.swift */,
+				ST0001000000000000000012 /* StoreViewModel.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000010 /* StoreAccessoryDetail */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000018 /* StoreAccessoryDetailView.swift */,
+				ST0001000000000000000019 /* StoreAccessoryDetailViewModel.swift */,
+			);
+			path = StoreAccessoryDetail;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000011 /* StoreCheckout */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000001C /* StoreCheckoutView.swift */,
+				ST000100000000000000001D /* StoreCheckoutViewModel.swift */,
+			);
+			path = StoreCheckout;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000013 /* StoreCheckoutSummary */ = {
+			isa = PBXGroup;
+			children = (
+				ST000100000000000000001E /* StoreCheckoutSummaryView.swift */,
+				ST000100000000000000002A /* StoreCheckoutSummaryViewModel.swift */,
+			);
+			path = StoreCheckoutSummary;
+			sourceTree = "<group>";
+		};
+		ST0003000000000000000014 /* StoreCheckoutResult */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000021 /* StoreCheckoutResultView.swift */,
+				ST0001000000000000000022 /* StoreCheckoutResultViewModel.swift */,
+			);
+			path = StoreCheckoutResult;
+			sourceTree = "<group>";
+		};
+		ST000300000000000000000F /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				ST0001000000000000000010 /* AccessoryCardView.swift */,
+				ST0001000000000000000014 /* StoreFilterChipRowView.swift */,
+				ST0001000000000000000015 /* StoreAccessoryGridCardView.swift */,
+				ST000100000000000000001A /* StoreAccessoryImageGalleryView.swift */,
+				ST0001000000000000000026 /* StoreCheckoutOrderSummaryCardView.swift */,
+				ST0001000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift */,
+				ST000100000000000000002C /* StoreCheckoutPromotionCardView.swift */,
+				ST000100000000000000002D /* StoreCheckoutCouponSelectedBannerView.swift */,
+				ST000100000000000000002E /* StoreRemoteImageURL.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		WC0003000000000000000001 /* Workshops */ = {
 			isa = PBXGroup;
 			children = (
@@ -2173,6 +2448,47 @@
 				CP000200000000000000000A /* CouponCardView.swift in Sources */,
 				CP000200000000000000000B /* MyCouponsView.swift in Sources */,
 				CP000200000000000000000C /* MyCouponsViewModel.swift in Sources */,
+				ST0002000000000000000001 /* AccessoryDetailResponseDTO.swift in Sources */,
+				ST0002000000000000000002 /* AccessoryPagedResponseDTO.swift in Sources */,
+				ST0002000000000000000003 /* AccessoriesEndpoint.swift in Sources */,
+				ST0002000000000000000004 /* AccessoriesRemoteDataSource.swift in Sources */,
+				ST0002000000000000000005 /* AccessoryMapper.swift in Sources */,
+				ST0002000000000000000006 /* AccessoriesErrorMapper.swift in Sources */,
+				ST0002000000000000000007 /* AccessoryMockDefaults.swift in Sources */,
+				ST0002000000000000000008 /* AccessoryMockDataSource.swift in Sources */,
+				ST0002000000000000000009 /* AccessoryRepositoryImpl.swift in Sources */,
+				ST000200000000000000000A /* AccessoriesError.swift in Sources */,
+				ST000200000000000000000B /* Accessory.swift in Sources */,
+				ST000200000000000000000C /* AccessoryListFilter.swift in Sources */,
+				ST000200000000000000000D /* Accessory+Formatting.swift in Sources */,
+				ST000200000000000000000E /* AccessoryRepository.swift in Sources */,
+				ST000200000000000000000F /* GetAccessoriesUseCase.swift in Sources */,
+				ST0002000000000000000010 /* AccessoryCardView.swift in Sources */,
+				ST0002000000000000000011 /* StoreView.swift in Sources */,
+				ST0002000000000000000012 /* StoreViewModel.swift in Sources */,
+				ST0002000000000000000013 /* StoreCatalogFilterOption.swift in Sources */,
+				ST0002000000000000000014 /* StoreFilterChipRowView.swift in Sources */,
+				ST0002000000000000000015 /* StoreAccessoryGridCardView.swift in Sources */,
+				ST0002000000000000000016 /* GetAccessoryDetailUseCase.swift in Sources */,
+				ST0002000000000000000018 /* StoreAccessoryDetailView.swift in Sources */,
+				ST0002000000000000000019 /* StoreAccessoryDetailViewModel.swift in Sources */,
+				ST000200000000000000001A /* StoreAccessoryImageGalleryView.swift in Sources */,
+				ST000200000000000000001B /* StoreCheckoutMockDefaults.swift in Sources */,
+				ST000200000000000000001C /* StoreCheckoutView.swift in Sources */,
+				ST000200000000000000001D /* StoreCheckoutViewModel.swift in Sources */,
+				ST000200000000000000001E /* StoreCheckoutSummaryView.swift in Sources */,
+				ST0002000000000000000020 /* StorePaymentResult.swift in Sources */,
+				ST0002000000000000000021 /* StoreCheckoutResultView.swift in Sources */,
+				ST0002000000000000000022 /* StoreCheckoutResultViewModel.swift in Sources */,
+				ST0002000000000000000026 /* StoreCheckoutOrderSummaryCardView.swift in Sources */,
+				ST0002000000000000000027 /* StoreCheckoutBenefitTab.swift in Sources */,
+				ST0002000000000000000028 /* StoreCheckoutCouponSelection.swift in Sources */,
+				ST0002000000000000000029 /* StoreCheckoutBenefitTabPickerView.swift in Sources */,
+				ST000200000000000000002A /* StoreCheckoutSummaryViewModel.swift in Sources */,
+				ST000200000000000000002B /* StoreCheckoutPromotion.swift in Sources */,
+				ST000200000000000000002C /* StoreCheckoutPromotionCardView.swift in Sources */,
+				ST000200000000000000002D /* StoreCheckoutCouponSelectedBannerView.swift in Sources */,
+				ST000200000000000000002E /* StoreRemoteImageURL.swift in Sources */,
 				CP000200000000000000000D /* CouponDetailResponseDTO.swift in Sources */,
 				CP000200000000000000000E /* CouponPagedResponseDTO.swift in Sources */,
 				CP000200000000000000000F /* CouponsEndpoint.swift in Sources */,

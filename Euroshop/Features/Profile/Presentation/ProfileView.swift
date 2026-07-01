@@ -136,6 +136,14 @@ struct ProfileView: View {
                 .accessibilityLabel("Editar perfil")
             }
 
+            if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+                    .font(theme.typography.bodySmall)
+                    .foregroundStyle(theme.colors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+            }
+
             profilePagerDots
         }
         .frame(maxWidth: .infinity)
